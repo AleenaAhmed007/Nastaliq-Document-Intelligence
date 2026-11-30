@@ -26,6 +26,11 @@ eval_ocr.py normalisation) or both drop it (exclude / illegible). Disagreements 
 `conflict` and are left out of evaluation until adjudicated. Adjudication: build a sheet with
     python scripts/make_review_sheet.py --pred <pred.tsv> --only data/annotations/review_conflicts.tsv --name val_adjudication --batches 1
 and fill it; any sheet whose file name contains "adjudication" overrides the other reviews.
+
+Merging one split's sheets keeps the rows of every other split already in verified_lines.tsv,
+e.g. the test/test_unseen merge:
+    python scripts/merge_review.py data/review/test_review_b*.xlsx data/review/test_unseen_review_b*.xlsx \
+        data/review/test_adjudication_b1.xlsx data/review/test_unseen_adjudication_b1.xlsx
 """
 import argparse
 import datetime
@@ -130,6 +135,8 @@ def main():
     ap.add_argument("sheets", nargs="*", help="default: data/review/*.xlsx")
     ap.add_argument("--lines", default=os.path.join(P.PROCESSED_DIR, "lines.tsv"))
     ap.add_argument("--out-dir", default=os.path.join("data", "annotations"))
+    ap.add_argument("--replace-all", action="store_true",
+                    help="rewrite verified_lines.tsv from these sheets only (drops rows of other splits)")
     args = ap.parse_args()
     sheets = args.sheets or sorted(glob.glob(os.path.join("data", "review", "*.xlsx")))
     sheets = [s for s in sheets if not os.path.basename(s).startswith("~$")]   # Excel lock files
@@ -197,10 +204,24 @@ def main():
                     "lines_sha256": lines_sha}
 
     os.makedirs(args.out_dir, exist_ok=True)
-    with open(os.path.join(args.out_dir, "verified_lines.tsv"), "w", encoding="utf-8", newline="") as f:
+    out_path = os.path.join(args.out_dir, "verified_lines.tsv")
+    # Keep rows of splits that none of the given sheets cover (e.g. merging only the test sheets
+    # must not drop the val rows already in verified_lines.tsv). --replace-all restores the old behaviour.
+    kept = {}
+    if not args.replace_all and os.path.exists(out_path):
+        merged_splits = {r["split"] for r in out.values()}
+        for r in read_tsv(out_path):
+            cid = os.path.splitext(os.path.basename(r["crop"]))[0]
+            if r["split"] not in merged_splits and cid not in out:
+                kept[cid] = r
+        if kept:
+            print("kept %d existing rows of splits not in these sheets: %s"
+                  % (len(kept), dict(Counter(r["split"] for r in kept.values()))))
+    rows = {**kept, **out}
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write("\t".join(OUT_COLS) + "\n")
-        for cid in sorted(out):
-            f.write("\t".join(out[cid][c] for c in OUT_COLS) + "\n")
+        for cid in sorted(rows):
+            f.write("\t".join(rows[cid].get(c, "") for c in OUT_COLS) + "\n")
     with open(os.path.join(args.out_dir, "review_conflicts.tsv"), "w", encoding="utf-8", newline="") as f:
         cols = ["crop", "page_id", "split", "original_text", "reviews"]
         f.write("\t".join(cols) + "\n")
