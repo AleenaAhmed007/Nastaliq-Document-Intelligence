@@ -1,0 +1,201 @@
+n	sheet	crop	status	verdict	note	verified_text
+0	test_review_b1.xlsx	AJK_0401_p01_L34	gold_ok	ok		-12
+1	test_review_b1.xlsx	AJK_0014_p01_L14	corrected	ok		2- کنٹرولر امتحانات سکولز بورڈ ہذا
+2	test_review_b1.xlsx	AJK_0134_p01_L34	gold_ok	ok		-10
+3	test_review_b1.xlsx	AJK_0005_p01_L30	gold_ok	ok		بورڈ میں وصولی کی آخری تاریخ
+4	test_review_b1.xlsx	AJK_0075_p01_L13	corrected	ok		16-12-2025 تا 13-01-2026 (ریگولر/پرائیویٹ امیدواران)
+5	test_review_b1.xlsx	AJK_0075_p01_L15	gold_ok	ok		19-01-2026
+6	test_review_b1.xlsx	AJK_0075_p01_L114	corrected	ok		01 امتحان ثانوی سیکنڈ اینول 2025ء وماقبل شامل امتحان ہوکر کمپارٹمنٹ حاصل کرنے والے امیدواران، مکمل فیل ہونے والے امیدواران، فریش امیدواران، اور مکمل پاس ہوکر بہتری نمبرات کے
+7	test_review_b1.xlsx	AJK_0005_p01_L47	utrnet_ok	ok		نقل بالا بخدمت:
+8	test_review_b1.xlsx	AJK_0401_p01_L16	corrected	ok		پرنسپل صاحبان / صاحبات کالجز / ہائیر سیکنڈری سکولز آزادکشمیر۔
+9	test_review_b1.xlsx	AJK_0330_p01_L26	utrnet_ok	error	اسٹیشن line: میرپورامظفرآباد (slash read as ا), دی→وی	اسٹیشن ڈائریکٹر صاحب آزادکشمیر ریڈیومیرپورامظفرآباد،نمائندہ پی، ٹی، دی/نیوز ایجنسی اے پی سی ساجد پلازہ میرپور
+10	test_review_b1.xlsx	AJK_0401_p01_L21	gold_ok	ok		-6
+11	test_review_b1.xlsx	AJK_0330_p01_L23	utrnet_ok	ok		3۔
+12	test_review_b1.xlsx	AJK_0330_p01_L14	gold_ok	ok		146-
+13	test_review_b1.xlsx	AJK_0330_p01_L32	corrected	ok		نیوز آڈیٹرصاحب 90 FM میرپور
+14	test_review_b1.xlsx	AJK_0049_p02_L31	corrected	ok		مینول رجسٹریشن ریٹرن www.ajkbise.edu.pk سے Download آپشن PDF فارمیٹ سے پرنٹ آؤٹ کی جائے۔
+15	test_review_b1.xlsx	AJK_0075_p01_L12	gold_ok	ok		1_سنگل فیس
+16	test_review_b1.xlsx	AJK_0005_p01_L01	corrected	unsure	53 vs 63?	53
+17	test_review_b1.xlsx	AJK_0067_p01_L16	utrnet_ok	ok		جاری شدہ شیڈول میں کسی قسم کی ترمیم نہ ہوگی۔
+18	test_review_b1.xlsx	AJK_0005_p01_L51	corrected	ok		4- سسٹم انالسٹ صاحبہ بورڈ ہذا
+19	test_review_b1.xlsx	AJK_0401_p01_L25	gold_ok	ok		-8
+20	test_review_b2.xlsx	AJK_0329_p01_L01	utrnet_ok	ok		آزاد جموں وکشمیر انٹر میڈیٹ وثانوی تعلیمی بورڈ میرپور
+21	test_review_b2.xlsx	AJK_0051_p01_L18	utrnet_ok	ok		3۔ڈسٹرکٹ انفارمیشن آفیسرصاحب میرپور برائے اشاعت بطورخبر۔
+22	test_review_b2.xlsx	AJK_0133_p01_L07	corrected	ok		جائیں گی۔ امیدواران ترمیم شدہ عملی رول نمبر سلپس بورڈ کی ویب سائیٹ www.ajkbise.edu.pk یا
+23	test_review_b2.xlsx	AJK_0187_p01_L90	gold_ok	ok		1270
+24	test_review_b2.xlsx	AJK_0133_p01_L25	utrnet_ok	error	انفاریشن → انفارمیشن	ڈسٹرکٹ انفاریشن آفیسرصاحب میرپوربغرض اشاعت درقومی اخبارات بطورخبر۔
+25	test_review_b2.xlsx	AJK_0066_p01_L08	corrected	unsure	جزیٹ vs جنریٹ? (small print)	پڑتال کروانی مقصود ہوگی اتنی رقم کا جزیٹ کیا جائے گا۔ چالان کیٹیگری SSC - Paper Rechecking ہو، جو کہ ون بل پہ
+26	test_review_b2.xlsx	AJK_0003_p01_L38	utrnet_ok	ok		دوسرا مرحلہ
+27	test_review_b2.xlsx	AJK_0187_p01_L64	utrnet_ok	ok		ٹوٹل
+28	test_review_b2.xlsx	AJK_0187_p01_L31	gold_ok	ok		فیس
+29	test_review_b2.xlsx	AJK_0187_p01_L60	utrnet_ok	ok		کمپوزٹ
+30	test_review_b2.xlsx	AJK_0187_p01_L86	gold_ok	ok		500
+31	test_review_b2.xlsx	AJK_0003_p01_L14	gold_ok	error	رویے → روپے	-/2935رویے فی امیدوار
+32	test_review_b2.xlsx	AJK_0010_p01_L43	gold_ok	ok		SSC2026/Notification
+33	test_review_b2.xlsx	AJK_0133_p01_L34	gold_ok	ok		-10
+34	test_review_b2.xlsx	AJK_0066_p01_L40	gold_ok	error	D/navee-t/inter-sec → D/naveed/inter sec	D/navee-t/inter-sec/Application(A-4)(21)-350
+35	test_review_b2.xlsx	AJK_0051_p01_L01	gold_ok	ok		آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور
+36	test_review_b2.xlsx	AJK_0010_p01_L36	utrnet_ok	error	میریور → میرپور	9۔صدرصاحب کشمیر پریس کلب میریور۔
+37	test_review_b2.xlsx	AJK_0003_p01_L34	gold_ok	error	رویے → روپے	-/5875رویے فی امیدوار
+38	test_review_b2.xlsx	AJK_0051_p01_L08	utrnet_ok	minor	کا رروائی (space inside word)	خلاف تحت ضابطہ محکمانہ کا رروائی کے لیےتحریک کی جائے گی۔
+39	test_review_b2.xlsx	AJK_0133_p01_L08	corrected	ok		www.ajkbise.net سے اپنے رول نمبر کی مدد سے ڈاؤن لوڈ کر سکیں گے۔ رول نمبر سلپ کا پرنٹ حاصل کرنے کے بعد سلپ پر درج
+40	test_review_b3.xlsx	AJK_0247_p02_L59	corrected	minor	missing / after تقسیم	31۔ داخلی تقسیم نوٹس بورڈ/ آفس کاپی۔
+41	test_review_b3.xlsx	AJK_0002_p01_L30	corrected	ok		اجازت نہ ہوگی۔
+42	test_review_b3.xlsx	AJK_0247_p01_L02	corrected	ok		جملہ متعلقین کو مطلع کیا جاتا ہے کہ امتحان ثانوی فرسٹ اینول 2024ء کا آغاز (جماعت نہم دہم/کمپوزٹ) یکم مارچ 2024ء سے ہونا متوقع ہے۔
+43	test_review_b3.xlsx	AJK_0313_p01_L21	gold_ok	ok		_4
+44	test_review_b3.xlsx	AJK_0313_p01_L39	corrected	ok		ایم ۔ حبیب / ☆
+45	test_review_b3.xlsx	AJK_0313_p01_L19	gold_ok	ok		-3
+46	test_review_b3.xlsx	AJK_0247_p02_L55	utrnet_ok	ok		26۔ پروگرام منیجر صاحب بورڈ۔
+47	test_review_b3.xlsx	AJK_0313_p01_L03	corrected	ok		ترمیمی نوٹیفیکیشن
+48	test_review_b3.xlsx	AJK_0313_p01_L01	gold_ok	ok		3D/Notification Special Exam Fee 2021
+49	test_review_b3.xlsx	AJK_0247_p01_L92	gold_ok	ok		1270
+50	test_review_b3.xlsx	AJK_0247_p02_L37	corrected	ok		13۔ جناب سیکریٹری بورڈ۔
+51	test_review_b3.xlsx	AJK_0313_p01_L13	utrnet_ok	ok		نقل بالا بخدمت:
+52	test_review_b3.xlsx	AJK_0247_p01_L111	gold_ok	ok		گے۔ ڈبل رجسٹریشن کروانا تحت قواعد غیر قانونی اور قابل مواخذہ ہے۔
+53	test_review_b3.xlsx	AJK_0247_p01_L06	gold_ok	ok		وصول ہونے کی آخری تاریخ
+54	test_review_b3.xlsx	AJK_0247_p01_L86	gold_ok	ok		1770
+55	test_review_b3.xlsx	AJK_0012_p01_L08	gold_ok	ok		Payment قابل قبول ہوگی۔
+56	test_review_b3.xlsx	AJK_0002_p01_L23	gold_ok	ok		14-12-2026
+57	test_review_b3.xlsx	AJK_0247_p02_L10	corrected	ok		Online رول نمبر سلپس حاصل کریں گے۔
+58	test_review_b3.xlsx	AJK_0247_p02_L27	utrnet_ok	ok		3- پرائیویٹ سیکریٹری صاحب ہمراہ جناب چیف سیکریٹری آزادحکومت ریاست جموں وکشمیر مظفرآباد۔
+59	test_review_b3.xlsx	AJK_0247_p01_L52	gold_ok	ok		3040
+60	test_review_b4.xlsx	AJK_0323_p01_L04	corrected	ok		جملہ متعلقین کی اطلاع کے لئے مشتہر کیا جاتا ہے کہ آزاد جموں وکشمیر انٹرمیڈیٹ و ثانوی تعلیمی بورڈ میرپور کے زیر اہتمام
+61	test_review_b4.xlsx	AJK_0187_p02_L52	utrnet_ok	error	اصدر/بوائزاگرلز: slashes read as ا	21۔صدر معلمین صاحبان اصدر معلمات صاحبات بوائزاگرلزہائی سکولز آزادکشمیر
+62	test_review_b4.xlsx	AJK_0052_p01_L23	corrected	ok		5۔سسٹم انالسٹ صاحبہ شعبہ کمپیوٹر بورڈ ہذا بغرض Upload بطورخبر۔
+63	test_review_b4.xlsx	AJK_0187_p02_L32	utrnet_ok	error	کالجز اسکولز → کالجز/سکولز	4۔ جناب سیکریٹری تعلیمات کالجز اسکولز آزادحکومت ریاست جموں وکشمیر مظفرآباد۔
+64	test_review_b4.xlsx	AJK_0030_p01_L22	utrnet_ok	ok		تیسرامرحلہ
+65	test_review_b4.xlsx	AJK_0274_p01_L08	exclude	ok		
+66	test_review_b4.xlsx	AJK_0030_p01_L28	corrected	error	21-09-26 → 21/09/26 (slashes)	21-09-26
+67	test_review_b4.xlsx	AJK_0323_p01_L10	corrected	ok		امیدوار کو رزلٹ کارڈ نہ ملے تو نتیجہ کی اشاعت کے بعد 45 دن کے اندر اندر درخواست بنام راقم (کنٹرولر امتحانات
+68	test_review_b4.xlsx	AJK_0274_p01_L58	gold_ok	ok		(xii)
+69	test_review_b4.xlsx	AJK_0323_p01_L12	corrected	ok		مبلغ =/1000 روپے HBL کے بورڈ اکونٹ/ ڈاکخانہ میں جمع کروا کر اصل چالان/منی آرڈر رسید معہ =/20 روپے کے
+70	test_review_b4.xlsx	AJK_0059_p01_L28	corrected	error	مردانہ/ازنانہ → مردانہ/زنانہ	4۔ ناظم اعلیٰ تعلیمات (DPI) سکولز مردانہ/ازنانہ مظفر آباد۔
+71	test_review_b4.xlsx	AJK_0274_p01_L33	gold_ok	ok		(iv)
+72	test_review_b4.xlsx	AJK_0059_p01_L18	utrnet_ok	ok		علاوہ دیگر ایسے مضامین جن کے عملی امتحانات ہوتے ہیں حسب سابق طریقہ کار(روٹین) کےمطابق ہی ہوں گے۔
+73	test_review_b4.xlsx	AJK_0274_p01_L81	gold_ok	ok		(i)
+74	test_review_b4.xlsx	AJK_0059_p01_L01	utrnet_ok	ok		آزادجموں وکشمیرانٹر میڈیٹ وثانوی تعلیمی بورڈ میرپور
+75	test_review_b4.xlsx	AJK_0401_p02_L22	gold_ok	ok		Office:
+76	test_review_b4.xlsx	AJK_0052_p01_L11	corrected	ok		کرتے ہوئے مطلوبہ درستی کروائیں۔ اگر کسی وجہ سے کوئی اُمیدوار کا (Record not Found) آرہا ہے تو اس صورت میں داخلہ
+77	test_review_b4.xlsx	AJK_0274_p01_L34	corrected	error	جمع کرنے → مرتب کرنے	آن لائن رجسٹریشن ریٹرن جمع کرنے سے پہلے ادارہ کے تمام طلبا وطالبات جو کہ رجسٹر کرنے مطلوب ہیں، کے درج ذیل کوائف ادارہ کے پاس ہونے ضروری ہیں۔
+78	test_review_b4.xlsx	AJK_0187_p02_L05	corrected	ok		10 تبدیلی مرکز فیس-/3000 روپے، تبدیلی گروپ فیس-/3000 روپے اور تبدیلی مضمون-/1500 روپے فی مضمون مقرر ہے۔ تبدیلی گروپ/مضامین کا پروسیس Online ہوگا اور داخلہ فیس جمع
+79	test_review_b4.xlsx	AJK_0030_p01_L40	corrected	ok		9۔ نیوزآڈیٹر صاحب 90 FM میرپور
+80	test_review_b5.xlsx	AJK_0036_p01_L03	gold_ok	ok		پریس ریلیز:
+81	test_review_b5.xlsx	AJK_0322_p01_L34	corrected	ok		14۔ آفس ریکارڈ/ مسل متعلقہ/ نوٹس بورڈ۔
+82	test_review_b5.xlsx	AJK_0036_p01_L33	corrected	ok		6۔ ریجنل ڈائریکٹر صاحب آزادکشمیر ریڈیو میرپور / مظفرآباد، نمائندہ پی، ٹی، وی/نیوز ایجنسی اے پی سی ساجد پلازہ میرپور
+83	test_review_b5.xlsx	AJK_0075_p02_L38	utrnet_ok	ok		1۔ جناب سیکریٹری ہمراہ جناب صدرآزادجموں وکشمیر مظفرآباد۔
+84	test_review_b5.xlsx	AJK_0107_p01_L06	corrected	error	ادائیگ یکیلے garbled; edu.pk/net order swapped	خواہشمند امیدواران بورڈ ہذا کی ویب سائٹ www.ajkbise.net یا www.ajkbise.edu.pk سے رجوع کریں۔ امتحانی فیس کی ادائیگ یکیلے
+85	test_review_b5.xlsx	AJK_0107_p01_L80	corrected	error	batch → batches	وائز batches بنائیں گے۔ ادارہ اپنی مرضی سے ایک یا ایک سے زائد batch بنا سکتا ہے۔ batch بنانے کے بعد صرف کمپیوٹرائزڈ چالان پر ہی فیس جمع کروانا ہوگی۔
+86	test_review_b5.xlsx	AJK_0107_p01_L85	corrected	unsure	ریونیو لسٹ spelling?	سربراہان ادارہ جات فارم داخلہ کی ہارڈ کاپیز کے ساتھ فیس داخلہ کے چالان کی بورڈ کاپی اور ایڈمشن ریونیو لسٹ کا پرنٹ بہرصورت ارسال کریں۔
+87	test_review_b5.xlsx	AJK_0065_p01_L38	corrected	error	علی پلازہ → لعل پلازہ	14۔ نیوز ایڈیٹر صاحب FM ریڈیو بالائی منزل علی پلازہ سیکٹر ایف ون میرپور بطور خبر۔
+88	test_review_b5.xlsx	AJK_0072_p01_L15	gold_ok	ok		2
+89	test_review_b5.xlsx	AJK_0070_p01_L31	utrnet_ok	ok		4۔ ڈسٹرکٹ انفارمیشن آفیسرصاحب میرپور برائے اشاعت بطورخبر۔
+90	test_review_b5.xlsx	AJK_0107_p01_L73	corrected	ok		ii- آفیسر کمانڈنگ (صرف فوجی اُمیدواران کے لیے) iii- سپرنٹنڈنٹ جیل (صرف قیدیوں کے لیے)
+91	test_review_b5.xlsx	AJK_0075_p02_L69	corrected	ok		27۔ نمائندہ صاحب روزنامہ جنگ/نوائے وقت/پاکستان/خبریں/صحافت/اوصاف/جناح/دن/آواز/
+92	test_review_b5.xlsx	AJK_0075_p02_L04	corrected	ok		11 فارم داخلہ فیڈ کرتے ہوئے کوائف غلط فیڈ ہونے کی صورت میں -/1000 روپے درستی فیس جمع کروا کر فارم داخلہ پر ہاتھ سے درستی کرتے ہوئے فارم داخلہ اور چالان فیس ارسال کی جائیں۔ جبکہ
+93	test_review_b5.xlsx	AJK_0107_p01_L87	gold_ok	error	CamScanner watermark kept as gold_ok (should be exclude)	CS trunned with Constrains
+94	test_review_b5.xlsx	AJK_0070_p01_L23	utrnet_ok	minor	وقاصاحمد missing space	(وقاصاحمد)
+95	test_review_b5.xlsx	AJK_0036_p01_L34	corrected	ok		7۔ ڈسٹرکٹ انفارمیشن آفیسر صاحب میرپور بغرض اشاعت بطور خبر درقومی اخبارات
+96	test_review_b5.xlsx	AJK_0107_p01_L27	corrected	ok		سنگل فیس کے ساتھ ہارڈ کا پیز کی وصولی کی آخری تاریخ 10-10-2025 تک
+97	test_review_b5.xlsx	AJK_0072_p01_L28	gold_ok	ok		7
+98	test_review_b5.xlsx	AJK_0070_p01_L25	utrnet_ok	error	9000993384 → 05827-960004	9000993384
+99	test_review_b5.xlsx	AJK_0070_p01_L16	gold_ok	ok		02-02-2026
+100	test_review_b6.xlsx	AJK_0013_p01_L28	gold_ok	ok		05827-960006
+101	test_review_b6.xlsx	AJK_0049_p01_L46	corrected	error	Devanagari 'केट' in text; ییتیم → یتیم	فیس جرمانہ لاگو ہوگا۔ مہاجرین امیدواران کے مہاجر کارڈ، اسپیشل (نابینا/ گونگے بہرے) امیدواران کے متعلقہ ڈسٹرکٹ ہیڈ کوارٹر سے جاری شدہ میڈیکل سرٹیفकेट اور ییتیم امیدواران کے والد کا ڈیتھ سرٹیفکیٹ اور فارم ب کی تصدیق
+102	test_review_b6.xlsx	AJK_0029_p01_L27	corrected	ok		7- ڈسٹرکٹ انفارمیشن آفیسر صاحب میرپور بغرض اشاعت درقومی اخبارات بطورخبر۔
+103	test_review_b6.xlsx	AJK_0053_p01_L28	gold_ok	ok		29-04-2026
+104	test_review_b6.xlsx	AJK_0049_p01_L49	corrected	error	ربڑانچ → /برانچ	اگر کوئی رجسٹرڈ ادارہ ربڑانچ کے طلباء/طالبات کو اپنے طالب علم ظاہر کرکے رجسٹریشن ریٹرن ارسال کرنے کے جرم کا مرتکب پایا گیا تو اس ادارہ کی رجسٹریشن منسوخ کردی جائے گی۔ ادارہ کو مبلغ -/35000 روپے فی سیشن جرمانہ ادا
+105	test_review_b6.xlsx	AJK_0053_p01_L26	gold_ok	ok		24-04-2026
+106	test_review_b6.xlsx	AJK_0013_p01_L11	gold_ok	ok		نوعیت لیب
+107	test_review_b6.xlsx	AJK_0053_p01_L62	gold_ok	unsure	النہ vs السنہ?	النہ شرقیہ = (ادیب/ فاضل)
+108	test_review_b6.xlsx	AJK_0049_p01_L64	gold_ok	ok		(i)
+109	test_review_b6.xlsx	AJK_0013_p01_L14	gold_ok	ok		مخلوط
+110	test_review_b6.xlsx	AJK_0262_p01_L42	utrnet_ok	ok		9۔
+111	test_review_b6.xlsx	AJK_0049_p01_L67	corrected	error	tail duplicated, 'روپے فیس' missing	ریٹرن کی ہارڈ کاپی ok/لاک کرنے کے بعد درستی کے لئے فیس مبلغ -/1000 روپے فی کوائف درستی جبکہ تصویر کی درستی فیس -/1500 روپے، تبدیلی مضمون -/1500 روپے اور گروپ تبدیلی فیس -/3000 روپے ریٹرن کی ہارڈ کاپی ok/لاک کرنے کے بعد
+112	test_review_b6.xlsx	AJK_0049_p01_L48	corrected	ok		حساب سے جرمانہ وصول کیا جائے گا۔ جنرل شیڈول میں فیڈ انفرادی امیدوار کی ریٹرن فیس بروقت وصول نہ ہونے پر رجسٹریشن فیس کے علاوہ تحت ضابطہ جرمانہ روپے فی بیچ وصول کیا جائے گا۔
+113	test_review_b6.xlsx	AJK_0061_p01_L13	corrected	minor	slash misplaced	نمبر/ بورڈ رجسٹریشن
+114	test_review_b6.xlsx	AJK_0262_p01_L06	gold_ok	ok		توسیع شدہ شیڈول حسب ذیل ہے۔
+115	test_review_b6.xlsx	AJK_0262_p01_L21	utrnet_ok	ok		کنٹرولر امتحانات کالجز
+116	test_review_b6.xlsx	AJK_0053_p01_L72	corrected	ok		نقل بالا بخدمت:
+117	test_review_b6.xlsx	AJK_0262_p01_L36	utrnet_ok	ok		6۔
+118	test_review_b6.xlsx	AJK_0053_p01_L74	corrected	ok		4- ڈیٹا سپروائزر صاحب شعبہ کمپیوٹر بغرض ترسیل خبر بذریعہ E-mail ۔5۔ فوکل پرسن بورڈ ہذا۔ 6۔ صدر APSCA صاحب ۔
+119	test_review_b6.xlsx	AJK_0061_p01_L17	corrected	ok		کنٹرولر امتحانات کالجز بورڈ ہذا
+120	test_review_b7.xlsx	AJK_0301_p01_L19	gold_ok	ok		نقل بالا بخدمت:
+121	test_review_b7.xlsx	AJK_0107_p02_L35	corrected	ok		5 جناب سیکریٹری ایلیمنٹری و سیکنڈری ایجوکیشن آزاد حکومت ریاست جموں وکشمیر مظفر آباد۔
+122	test_review_b7.xlsx	AJK_0274_p02_L07	utrnet_ok	error	UTRNet garbage accepted (اتحان, ددم, 2223)	اتحان پارٹ ددم سیکنڈاینول 2223ء میں ریگولرطور پر شامل ہونے کی اجازت ہوگی۔
+123	test_review_b7.xlsx	AJK_0189_p01_L03	gold_ok	ok		05827-960038
+124	test_review_b7.xlsx	AJK_0038_p01_L03	gold_ok	error	spaced letters; جمول → جموں	آ ز ا د جمول وکشمیر بور ڈ آ ف ا نٹر میڈیٹ اینڈ سیکنڈری ایجو کیشن میرپور
+125	test_review_b7.xlsx	AJK_0274_p02_L11	utrnet_ok	error	UTRNet garbage accepted	رحسڑیشن ریٹرن الگ ہے مرب کرکے صرارزلٹ کارڈز اوررجسریشن نیس مشروططور پرارسال کی جاے۔ اتحان تانوی سیکنڈاینول 223ء پاس کرلینے کی صورت میں رجسڑیشن
+126	test_review_b7.xlsx	AJK_0274_p02_L51	gold_ok	ok		-2
+127	test_review_b7.xlsx	AJK_0107_p02_L03	corrected	error	بلغ = 1000 → مبلغ =/1000	اور بعد میں گروپ / مضمون کو کوئی دیگر درستگی کروانی مقصود ہوگی تو ایسی صورت میں درستگی فیس بلغ = 1000 روپے جمع کروا کر اصل فیس چالان کی بورڈ کاپی ہمراہ درخواست ارسال کریں
+128	test_review_b7.xlsx	AJK_0189_p01_L14	corrected	ok		رول نمبر لکھیں اور 5050 پر Send کردیں۔
+129	test_review_b7.xlsx	AJK_0189_p01_L11	corrected	ok		ویب سائٹ پر Upload کردیا جائے گا۔
+130	test_review_b7.xlsx	AJK_0274_p02_L48	utrnet_ok	error	UTRNet garbage accepted	جناب پرنسل سیکرنری صراہ جناب دزیراعلم آزادمکومت دیاست مموں وکشمیر مظفر آباد۔
+131	test_review_b7.xlsx	AJK_0107_p02_L46	corrected	ok		15 ڈسٹرکٹ ایجوکیشن آفیسر صاحبان/صاحبات (سیکنڈری) آزادکشمیر (میرپور/بھمبر/کوٹلی/مظفرآباد/ہٹیاں بالا/نیلم/سدھنوتی/پونچھ/باغ/حویلی کہوٹہ)۔
+132	test_review_b7.xlsx	AJK_0107_p02_L13	corrected	ok		12 تبدیلی گروپ فیس -/3000 روپے اور تبدیلی مضامین -/1500 روپے فی مضمون مقررہے۔ تبدیلی گروپ /مضامین کا پروسیس Online ہوگا اور داخلہ فیس جمع
+133	test_review_b7.xlsx	AJK_0189_p01_L16	corrected	ok		پاس شدہ اصل رزلٹ کارڈ واپس کرنے کی صورت میں ہی نیا بہتری نمبرات والا رزلٹ کارڈ جاری کیا جائیگا۔ پاس رزلٹ کارڈ گم ہونے کی صورت
+134	test_review_b7.xlsx	AJK_0274_p02_L53	gold_ok	ok		-3
+135	test_review_b7.xlsx	AJK_0031_p01_L03	corrected	error	P.R/Siraj/press release → D/siraj / press release	P.R/Siraj/press release
+136	test_review_b7.xlsx	AJK_0189_p01_L24	gold_ok	ok		نقل بالابخدمت:
+137	test_review_b7.xlsx	AJK_0274_p02_L57	gold_ok	ok		-5
+138	test_review_b7.xlsx	AJK_0107_p02_L18	corrected	ok		14 ریگولر طلباء و طالبات کی رول نمبر سلپس امتحان کے آغاز سے ایک ہفتہ قبل سربراہان ادارہ جات اپنے ادارہ کے Online Account سے حاصل کرسکیں گے۔ تاہم پرائیویٹ
+139	test_review_b7.xlsx	AJK_0049_p02_L79	gold_ok	ok		-12
+140	test_unseen_review_b1.xlsx	FBR_0683_p09_L08	gold_ok	ok		رہے ہیں جن کی تخصیص (I) میں
+141	test_unseen_review_b1.xlsx	FBR_0684_p01_L03	utrnet_ok	ok		(ریونیوڈویژن)
+142	test_unseen_review_b1.xlsx	FBR_0683_p09_L14	gold_ok	ok		45(1)
+143	test_unseen_review_b1.xlsx	FBR_0683_p01_L20	utrnet_ok	ok		شناخت کرنا اوران کی انویسٹی گیشن کرنا؛
+144	test_unseen_review_b1.xlsx	FBR_0676_p03_L11	corrected	ok		میٹھا کرنے والے مادہ پر مشتمل یا لذت بخش یا اجافی پھلوں، مغزوں یا
+145	test_unseen_review_b1.xlsx	FBR_0683_p08_L28	gold_ok	ok		19
+146	test_unseen_review_b1.xlsx	FBR_0683_p02_L19	gold_ok	ok		(3)
+147	test_unseen_review_b1.xlsx	FBR_0683_p09_L27	gold_ok	ok		جائیں۔
+148	test_unseen_review_b1.xlsx	FBR_0676_p05_L27	gold_ok	ok		اور
+149	test_unseen_review_b1.xlsx	FBR_0683_p02_L12	utrnet_ok	error	انویسٹی کیشن → انویسٹی گیشن	انٹیلی جنس اینڈ انویسٹی کیشن
+150	test_unseen_review_b1.xlsx	FBR_0676_p10_L20	utrnet_ok	ok		آمیز / ڈائقہ دار ہو؛ آئسن (مصنوعی برف) اور سنو (قدرتی
+151	test_unseen_review_b1.xlsx	FBR_0683_p06_L26	gold_ok	ok		کیا گیا اگر وہ ان علاقوں میں رہ
+152	test_unseen_review_b1.xlsx	FBR_0683_p02_L15	utrnet_ok	ok		دائرہ کار
+153	test_unseen_review_b1.xlsx	FBR_0676_p10_L21	gold_ok	ok		برف)۔
+154	test_unseen_review_b1.xlsx	FBR_0673_p01_L17	gold_ok	ok		(3)
+155	test_unseen_review_b1.xlsx	FBR_0683_p01_L17	corrected	ok		d) فیڈرل ایکسائز ڈیوٹی کی چوری کے رجحانات پر نظر رکھنا اور ریونیو کی مد میں ہونے والے نقصان کے حوالے سے انکوائری اور انویسٹی گیشن
+156	test_unseen_review_b1.xlsx	FBR_0683_p02_L02	utrnet_ok	ok		ریونیو کےہیڈکوارٹر اور فیلڈ فار میشنزکومزید کارروائی کےلیے فراہم کرنا؛ اور
+157	test_unseen_review_b1.xlsx	FBR_0683_p01_L18	corrected	ok		e) فیڈرل ایکسائز ایکٹ، 2005ء اور اس کے تحت بننے والے قواعد کی رو سے اشیاء کو ضبط کرنے کا اختیار استعمال کرنا؛
+158	test_unseen_review_b1.xlsx	FBR_0676_p04_L20	corrected	error	لیسنہر → بستہ	لیسنہر۔
+159	test_unseen_review_b1.xlsx	FBR_0679_p01_L25	gold_ok	ok		د ستخط شدہ(محمد نیر شفیق)سیکریٹری (قانون و طریقہ کار)
+160	test_unseen_review_b2.xlsx	FBR_0676_p02_L27	utrnet_ok	ok		گھونگھوں کے آٹے، موٹے آٹے اورگولیاں جو انسانی استعمال کے
+161	test_unseen_review_b2.xlsx	FBR_0676_p08_L27	utrnet_ok	ok		نہ کی گئی یا کہیں اورشامل نہ ہوں۔
+162	test_unseen_review_b2.xlsx	FBR_0678_p01_L10	corrected	ok		مورخہ 5۔جون 2006ء میں درج ذیل مزید ترمیم کی جائے گی، یعنی:۔
+163	test_unseen_review_b2.xlsx	FBR_0678_p01_L06	utrnet_ok	ok		نوٹیفکیشن
+164	test_unseen_review_b2.xlsx	FBR_0683_p10_L14	corrected	error	text duplicated	24، 25، 26، 30 اور گیشن لاہور کی طرف سے ان | 24، 25، 26، 30 اور گیشن لاہور کی طرف سے ان
+165	test_unseen_review_b2.xlsx	FBR_0676_p02_L18	gold_ok	ok		خواہ نہ یکائے گئے ہوں، قشری /خولدار جانور، خول میں، بھاپ
+166	test_unseen_review_b2.xlsx	FBR_0676_p08_L28	utrnet_ok	ok		ڈبل روٹی، پیسٹری، کیکس، بسکٹس اوربیکر کی دیگر چیزیں، خواہ کوکو
+167	test_unseen_review_b2.xlsx	FBR_0683_p03_L25	gold_ok	ok		طبقات جن کا الگ سے ذکر نہیں
+168	test_unseen_review_b2.xlsx	FBR_0676_p02_L20	utrnet_ok	ok		خشک شدہ، نمک لگے /نمک آمیز، یانمکین محلول میں محفوظ کردہ
+169	test_unseen_review_b2.xlsx	FBR_0683_p10_L22	gold_ok	ok		25
+170	test_unseen_review_b2.xlsx	FBR_0683_p07_L30	gold_ok	ok		راچی
+171	test_unseen_review_b2.xlsx	FBR_0678_p01_L01	gold_ok	ok		22
+172	test_unseen_review_b2.xlsx	FBR_0675_p01_L12	utrnet_ok	ok		دستخط شدہ
+173	test_unseen_review_b2.xlsx	FBR_0676_p08_L24	utrnet_ok	ok		دانے کی صورت میں یافلیکس کی صورت میں مختلف عملوں سے
+174	test_unseen_review_b2.xlsx	FBR_0678_p01_L17	utrnet_ok	ok		(محمد زاہد)
+175	test_unseen_review_b2.xlsx	FBR_0676_p02_L07	corrected	ok		بے ہڈی قتلے اور مچھلی کا دیگر گوشت۔
+176	test_unseen_review_b2.xlsx	FBR_0683_p10_L12	corrected	error	table columns garbled/duplicated	ایڈیشنل ڈائریکٹر – III، انٹیلی جنس اینڈ انویسٹی | دفعہ 21A، 22، 23، ایڈیشنل کمشنر (ان لینڈ | ایڈیشنل ڈائریکٹر – III، انٹیلی
+177	test_unseen_review_b2.xlsx	FBR_0683_p07_L16	utrnet_ok	ok		ایبٹ آباد کی حدود میں کاروبارکر
+178	test_unseen_review_b2.xlsx	FBR_0683_p10_L04	gold_ok	ok		لاہور
+179	test_unseen_review_b2.xlsx	FBR_0683_p07_L08	gold_ok	ok		(II) ایسے تمام افراد یا افراد کے
+180	test_unseen_review_b3.xlsx	FBR_0682_p01_L04	gold_ok	ok		(ریونیو ڈویژن)
+181	test_unseen_review_b3.xlsx	FBR_0683_p05_L32	gold_ok	ok		طرف سے پاکستان کی علاقائی
+182	test_unseen_review_b3.xlsx	FBR_0682_p01_L07	gold_ok	ok		(کسٹمز)
+183	test_unseen_review_b3.xlsx	FBR_0676_p05_L07	gold_ok	ok		ہوں؛ ساگودانہ کا گودا(PCT)کوڈز 0714.3000اور
+184	test_unseen_review_b3.xlsx	FBR_0676_p09_L12	corrected	ok		منجمند، ہیڈنگ (مد) 20.06 کی مصنوعات کے علاوہ
+185	test_unseen_review_b3.xlsx	FBR_0683_p05_L16	gold_ok	ok		کی گئی ہے۔
+186	test_unseen_review_b3.xlsx	FBR_0683_p08_L35	gold_ok	ok		8
+187	test_unseen_review_b3.xlsx	FBR_0676_p06_L20	gold_ok	ok		آڑو (آڑو)
+188	test_unseen_review_b3.xlsx	FBR_0683_p08_L16	gold_ok	ok		18
+189	test_unseen_review_b3.xlsx	FBR_0676_p05_L02	gold_ok	error	0712.3300ک → 0712.3300 کے	PCT کوڈ 0712.3300ک)۔
+190	test_unseen_review_b3.xlsx	FBR_0676_p09_L26	corrected	ok		پھلوں کے جوس/رس (بشمول انگور کا شیرہ) اور سبزیوں کے
+191	test_unseen_review_b3.xlsx	FBR_0676_p06_L14	gold_ok	ok		املی
+192	test_unseen_review_b3.xlsx	FBR_0677_p01_L12	gold_ok	ok		(c)شق(vii) کی ذیلی(c) کو درج ذیل سے بدل دیاجائے گا، یعنی:۔
+193	test_unseen_review_b3.xlsx	FBR_0676_p01_L09	corrected	ok		اختیارات بروئے کار لاتے ہوئے اور نوٹیفکیشن نمبر S.R.O.640(1)/2018، مورخہ 24۔مئی 2018ء کو منسوخ
+194	test_unseen_review_b3.xlsx	FBR_0683_p05_L20	gold_ok	ok		انویسٹی گیشن (IR)، حیدر آباد
+195	test_unseen_review_b3.xlsx	FBR_0676_p05_L05	utrnet_ok	ok		نشاستے اور انسولین کی بہت سی زیادہ مقدار ہو، تازہ، یخ بستہ، منجمند
+196	test_unseen_review_b3.xlsx	FBR_0683_p05_L09	utrnet_ok	ok		بہاولپورکے ریجنل ٹیکس آفسز کی
+197	test_unseen_review_b3.xlsx	FBR_0677_p01_L01	gold_ok	ok		21
+198	test_unseen_review_b3.xlsx	FBR_0676_p06_L16	gold_ok	ok		سیب
+199	test_unseen_review_b3.xlsx	FBR_0676_p05_L30	corrected	ok		سیب، ناشپاتیاں اور بہیاں، تازہ (ماسوائے PCT کوڈ
