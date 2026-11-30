@@ -51,6 +51,7 @@ MODELS = ["gemini-flash-lite-latest", "gemini-3.8-flash"]
 IMG_DIR = os.path.join(ROOT, "data", "interim", "images")
 CACHE_DIR = os.path.join(ROOT, "data", "annotations", "gemini_cache")
 PREV_DIR = os.path.join(ROOT, "data", "previews")
+EXPORT_FULL_PATH = os.path.join(ROOT, "data", "annotations", "export_full.json")
 EXPORT_PATH = os.path.join(ROOT, "data", "annotations", "export.json")
 
 os.makedirs(CACHE_DIR, exist_ok=True)
