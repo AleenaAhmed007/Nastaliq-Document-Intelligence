@@ -638,10 +638,25 @@ so these are upper bounds. Reports: `results/ocr/final_test_unverified.report.md
 
 1. Fill the prepared sheets: `data/review/val_adjudication_b1.xlsx` (15 conflicts; read the two reviews in
    `data/annotations/review_conflicts.tsv`) and `data/review/val_rereview_b4_b1.xlsx` (343 lines).
-2. Verify the `test` line text with the prepared sheets (`data/review/test_review_b1.xlsx` … `b7.xlsx`, 140 lines
-   double-reviewed), then `test_unseen`. Rescore the existing prediction
-   files with `eval_ocr.py --verified`, without re-tuning.
-3. Decide whether fine-tuning is worthwhile. This needs more training lines than the current 601.
+2. ~~Verify the `test` / `test_unseen` line text~~ **Done** (§12.10): 3,330 usable verified lines. Next, rescore
+   the existing prediction files with `eval_ocr.py --verified`, without re-tuning.
+3. Confirm the 14 lines in `data/annotations/gt_audit/needs_human_check.tsv`.
+4. Decide whether fine-tuning is worthwhile. This needs more training lines than the current 601.
+
+### 12.10 Verified test / test_unseen ground truth
+
+Full details: `docs/04_test_ground_truth_verification.md`.
+
+- All 3,369 test and test_unseen lines were reviewed in 10 sheets, then checked against the crop images.
+  Random audits found that 16.7% ± 4% of the first-pass lines still had real errors (garbled UTRNet output
+  accepted as correct, reversed dates, slashes read as `ا`, wrong words), so the whole set was re-checked.
+- **1,132 lines corrected**; 4 reviewer conflicts adjudicated; 24 watermark or stray-mark lines excluded.
+- A fresh 100-line random sample after the fixes had **0 real errors** (93 exact, 6 dot/space differences fixed,
+  1 too blurry), so the remaining real-error rate is estimated below about 3%.
+- `verified_lines.tsv`: test + test_unseen 3,330 usable, 39 excluded/illegible, 0 conflicts; val unchanged.
+  Inter-reviewer agreement 97.8% on 185 double-reviewed lines.
+- `merge_review.py` now keeps rows of splits that are not being merged, so a test-only merge no longer
+  deletes the val rows.
 
 ---
 
@@ -687,7 +702,8 @@ flowchart TD
 | 9. Line-Text Verification (val) | ✅ Complete | 1,067 verified lines (b1–b3); b4 excluded; 15 conflicts open (§12.5) |
 | 9b. Verified OCR Evaluation (val) | ✅ Complete | UTRNet w800 15.2% CER (10.4% Urdu-only), final hybrid 14.5%, original gold 16.2% (§12.6) |
 | 9c. Frozen OCR config + test run | ✅ Complete | Hybrid 23.1% (test) / 16.4% (test_unseen) vs unverified reference (§12.8) |
-| 9d. Test line-text verification | 🔜 Planned | Sheets prepared for `test`; then rescore with `--verified` (§12.9) |
+| 9d. Test line-text verification | ✅ Complete | 3,330 verified test/test_unseen lines; 1,132 corrected; final audit 0/100 real errors (§12.10) |
+| 9e. Rescore test with verified text | 🔜 Next | `eval_ocr.py --verified` on the frozen predictions |
 | 10. Layout Model Training | 🔜 Planned | YOLO / LayoutLMv3 on 11,765 layout boxes |
 | 11. Field Extraction & Metrics | 🔜 Planned | Field F1 & Layout mAP evaluation; final test-set OCR run |
 

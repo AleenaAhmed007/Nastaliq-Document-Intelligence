@@ -465,3 +465,6 @@ data/processed/lines/
 # UTRNet baseline: third-party clone + weights and its separate venv (see scripts/ocr_utrnet.py)
 third_party/
 .venv-utrnet/
+
+# contact sheets from make_gt_check_sheets.py (regenerable)
+data/review/gt_check/
