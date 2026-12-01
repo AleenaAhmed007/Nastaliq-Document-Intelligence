@@ -2,18 +2,19 @@
 """
 gemini_batch_annotate.py
 ========================
-Uses Gemini Vision API (gemini-3.5-flash-lite / gemini-3-flash-preview) to detect precise
-bounding boxes and extract clean Nastaliq text for all 550 auto-annotated pages.
+Uses Gemini Vision API (gemini-flash-lite-latest / gemini-3.8-flash) to detect precise
+bounding boxes and extract clean Nastaliq text for auto-annotated pages.
 
 Features:
 - Dual API keys with automatic fallback & rotation
-- Model fallback (gemini-3.5-flash-lite -> gemini-3-flash-preview)
+- Model fallback (gemini-flash-lite-latest -> gemini-3.8-flash)
 - Caches raw Gemini JSON responses in data/annotations/gemini_cache/<page_id>.json (resumable)
 - Parallel worker pool with rate limit handling (429 exponential backoff)
 - Bounding box clamp and validation
 - Replaces the auto-annotated entries (everything after the 239 gold tasks) in export.json
 - Redraws visual previews in data/previews/<page_id>_annotated.png
 - Automatically runs export_to_json.py to update outcomes.json, all_pages.jsonl, and report.txt
+- Supports --pages for targeting specific pages and --force to rerun/bypass cache
 """
 
 import os
@@ -21,12 +22,16 @@ import sys
 import time
 import json
 import base64
+import argparse
+import zipfile
 import requests
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = "Nastaliq-Document-Intelligence"
+# Dynamic repository root
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 API_KEYS = [
     os.getenv("GEMINI_API_KEY", ""),
     os.getenv("GEMINI_API_KEY_FALLBACK", "")
@@ -34,19 +39,30 @@ API_KEYS = [
 API_KEYS = [k.strip() for k in API_KEYS if k.strip()]
 if not API_KEYS:
     # Fallback to local keys file if present (not committed)
-    key_file = os.path.join(ROOT, ".gemini_keys")
-    if os.path.exists(key_file):
-        with open(key_file, "r") as f:
-            API_KEYS = [line.strip() for line in f if line.strip() and not line.startswith("#")]
-MODELS = ["gemini-3.5-flash-lite", "gemini-3-flash-preview"]
+    for kf in [os.path.join(ROOT, ".gemini_keys"), ".gemini_keys"]:
+        if os.path.exists(kf):
+            with open(kf, "r", encoding="utf-8") as f:
+                API_KEYS = [line.strip() for line in f if line.strip() and not line.startswith("#")]
+            if API_KEYS:
+                break
+
+MODELS = ["gemini-flash-lite-latest", "gemini-3.8-flash"]
 
 IMG_DIR = os.path.join(ROOT, "data", "interim", "images")
 CACHE_DIR = os.path.join(ROOT, "data", "annotations", "gemini_cache")
 PREV_DIR = os.path.join(ROOT, "data", "previews")
+EXPORT_FULL_PATH = os.path.join(ROOT, "data", "annotations", "export_full.json")
 EXPORT_PATH = os.path.join(ROOT, "data", "annotations", "export.json")
 
 os.makedirs(CACHE_DIR, exist_ok=True)
 os.makedirs(PREV_DIR, exist_ok=True)
+
+# Ensure cache is unzipped if needed
+zip_cache = os.path.join(ROOT, "data", "annotations", "gemini_cache.zip")
+if os.path.exists(zip_cache) and len(os.listdir(CACHE_DIR)) == 0:
+    print("Unzipping gemini_cache.zip into cache directory...", flush=True)
+    with zipfile.ZipFile(zip_cache, "r") as z:
+        z.extractall(os.path.join(ROOT, "data", "annotations"))
 
 PROMPT = """Analyze this Urdu official notice document page.
 Detect the layout and return a valid JSON object containing a list of 'regions'.
@@ -98,19 +114,19 @@ def get_font(size):
     for name in ["arialbd.ttf", "arial.ttf", "DejaVuSans-Bold.ttf"]:
         try:
             return ImageFont.truetype(name, size)
-        except:
+        except Exception:
             pass
     return ImageFont.load_default()
 
-def call_gemini_vision(pid):
+def call_gemini_vision(pid, force=False, resolution=1536):
     cache_file = os.path.join(CACHE_DIR, f"{pid}.json")
-    if os.path.exists(cache_file):
+    if not force and os.path.exists(cache_file):
         try:
             with open(cache_file, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 if data.get("regions"):
                     return pid, data
-        except:
+        except Exception:
             pass
 
     img_path = os.path.join(IMG_DIR, f"{pid}.png")
@@ -120,17 +136,17 @@ def call_gemini_vision(pid):
     try:
         img = Image.open(img_path).convert("RGB")
         W, H = img.size
-        scale = 1024.0 / max(W, H)
+        scale = float(resolution) / max(W, H)
         nw, nh = int(W * scale), int(H * scale)
-        img_resized = img.resize((nw, nh), Image.Resampling.BILINEAR)
+        img_resized = img.resize((nw, nh), Image.Resampling.LANCZOS)
 
         temp_path = os.path.join(CACHE_DIR, f"temp_{pid}.jpg")
-        img_resized.save(temp_path, "JPEG", quality=85)
+        img_resized.save(temp_path, "JPEG", quality=90)
         with open(temp_path, "rb") as f:
             b64_img = base64.b64encode(f.read()).decode("utf-8")
         try:
             os.remove(temp_path)
-        except:
+        except Exception:
             pass
 
         payload = {
@@ -141,7 +157,8 @@ def call_gemini_vision(pid):
                 ]
             }],
             "generationConfig": {
-                "response_mime_type": "application/json"
+                "response_mime_type": "application/json",
+                "temperature": 0.0
             }
         }
 
@@ -149,9 +166,13 @@ def call_gemini_vision(pid):
         for model in MODELS:
             for key in API_KEYS:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+                headers = {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": key
+                }
                 for attempt in range(3):
                     try:
-                        r = requests.post(url, json=payload, timeout=45)
+                        r = requests.post(url, json=payload, headers=headers, timeout=60)
                         if r.status_code == 200:
                             res = r.json()
                             text = res["candidates"][0]["content"]["parts"][0]["text"]
@@ -257,7 +278,7 @@ def draw_preview(img, results, out_path):
         try:
             bb = label_font.getbbox(short)
             tw, th = bb[2] - bb[0] + 8, bb[3] - bb[1] + 6
-        except:
+        except Exception:
             tw, th = 60, 24
         tag_y = max(0, y1 - th - 2)
         draw.rectangle([x1, tag_y, x1 + tw, tag_y + th], fill=color)
@@ -272,34 +293,48 @@ def draw_preview(img, results, out_path):
 
     vis.save(out_path, "PNG")
 
-
 def main():
-    print("Loading export.json...", flush=True)
-    with open(EXPORT_PATH, "r", encoding="utf-8") as f:
+    parser = argparse.ArgumentParser(description="Gemini Vision batch annotation pipeline")
+    parser.add_argument("--pages", type=str, default="", help="Comma-separated list of page_ids to annotate/rerun")
+    parser.add_argument("--force", action="store_true", help="Force re-querying Gemini and overwrite cache")
+    parser.add_argument("--resolution", type=int, default=1536, help="Image resize max dimension (default 1536)")
+    parser.add_argument("--workers", type=int, default=4, help="Number of concurrent workers")
+    args = parser.parse_args()
+
+    print("Loading export_full.json...", flush=True)
+    with open(EXPORT_FULL_PATH, "r", encoding="utf-8") as f:
         all_tasks = json.load(f)
 
+    # By default, first 239 tasks are gold
     gold_tasks = all_tasks[:239]
     auto_tasks = all_tasks[239:]
-    print(f"Total tasks: {len(all_tasks)} (Gold: {len(gold_tasks)}, Auto to process: {len(auto_tasks)})", flush=True)
+    auto_pids = {t["data"]["page_id"] for t in auto_tasks}
 
-    pids_to_process = [t["data"]["page_id"] for t in auto_tasks]
+    selected_pids = None
+    if args.pages.strip():
+        selected_pids = set(p.strip() for p in args.pages.split(",") if p.strip())
+        pids_to_process = [pid for pid in selected_pids if pid in auto_pids]
+        print(f"Targeted mode: {len(pids_to_process)} pages selected from auto set ({args.pages})", flush=True)
+    else:
+        pids_to_process = [t["data"]["page_id"] for t in auto_tasks]
+
     already_done = 0
     for pid in pids_to_process:
         cf = os.path.join(CACHE_DIR, f"{pid}.json")
-        if os.path.exists(cf):
+        if os.path.exists(cf) and not args.force:
             already_done += 1
 
-    print(f"Already cached: {already_done} / {len(pids_to_process)}", flush=True)
-    print(f"Remaining to request: {len(pids_to_process) - already_done}", flush=True)
+    print(f"Total tasks: {len(all_tasks)} (Gold: {len(gold_tasks)}, Auto total: {len(auto_tasks)})", flush=True)
+    print(f"To process: {len(pids_to_process)} (Already cached: {already_done}, Remaining to request: {len(pids_to_process) - already_done})", flush=True)
     print(f"Starting Gemini Vision API detection with {len(API_KEYS)} keys...", flush=True)
 
     results_by_pid = {}
     completed_count = 0
     total = len(pids_to_process)
 
-    # Use 4 concurrent workers to avoid burst rate limits
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        futures = {executor.submit(call_gemini_vision, pid): pid for pid in pids_to_process}
+    max_workers = min(args.workers, max(1, len(pids_to_process)))
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = {executor.submit(call_gemini_vision, pid, args.force, args.resolution): pid for pid in pids_to_process}
         for fut in as_completed(futures):
             pid, data = fut.result()
             completed_count += 1
@@ -313,19 +348,29 @@ def main():
 
     for p_idx, task in enumerate(auto_tasks, 1):
         pid = task["data"]["page_id"]
+        # If running targeted and this page was not processed, preserve existing
+        if selected_pids and pid not in selected_pids:
+            updated_auto_tasks.append(task)
+            continue
+
         g_data = results_by_pid.get(pid)
+        if not g_data:
+            # Check cache if not in memory
+            cf = os.path.join(CACHE_DIR, f"{pid}.json")
+            if os.path.exists(cf):
+                try:
+                    with open(cf, "r", encoding="utf-8") as f:
+                        g_data = json.load(f)
+                except Exception:
+                    pass
 
         img_path = os.path.join(IMG_DIR, f"{pid}.png")
-        if not os.path.exists(img_path):
+        if not os.path.exists(img_path) or not g_data or not g_data.get("regions"):
             updated_auto_tasks.append(task)
             continue
 
         img = Image.open(img_path)
         W, H = img.size
-
-        if not g_data or not g_data.get("regions"):
-            updated_auto_tasks.append(task)
-            continue
 
         results = []
         reg_idx = 1
@@ -392,7 +437,7 @@ def main():
         task_copy["annotations"] = [{
             "id": task["id"],
             "created_at": "2026-11-15T15:00:00.000000Z",
-            "updated_at": "2026-11-15T15:00:00.000000Z",
+            "updated_at": "2026-11-29T12:00:00.000000Z",
             "result": results,
         }]
         updated_auto_tasks.append(task_copy)
@@ -400,8 +445,8 @@ def main():
         # Draw visual preview
         out_prev = os.path.join(PREV_DIR, f"{pid}_annotated.png")
         draw_preview(img, results, out_prev)
-        if p_idx % 50 == 0 or p_idx == len(auto_tasks):
-            print(f"  [{p_idx}/{len(auto_tasks)}] previews drawn & tasks formatted", flush=True)
+        if selected_pids or p_idx % 50 == 0 or p_idx == len(auto_tasks):
+            print(f"  [{p_idx}/{len(auto_tasks)}] preview drawn & task formatted for {pid}", flush=True)
 
     print("Merging with Gold tasks...", flush=True)
     full_dataset = gold_tasks + updated_auto_tasks
@@ -413,10 +458,17 @@ def main():
 
     # Re-run export_to_json.py
     print("\nRunning export_to_json.py to update outcomes.json, all_pages.jsonl, and report.txt...", flush=True)
+    python_exe = sys.executable
+    if "WindowsApps" in python_exe:
+        for candidate in [r"C:\Users\ToqirDar\AppData\Local\Python\bin\python.exe", "python"]:
+            if os.path.exists(candidate):
+                python_exe = candidate
+                break
+
     export_script = os.path.join(ROOT, "scripts", "export_to_json.py")
     out_dir = os.path.join(ROOT, "data", "processed")
     cmd = [
-        sys.executable,
+        python_exe,
         export_script,
         "--export", EXPORT_PATH,
         "--out", out_dir,
@@ -428,7 +480,17 @@ def main():
     except Exception as e:
         print(f"Warning: could not run export_to_json.py: {e}", flush=True)
 
-    print("\n=== All 789 pages annotated with Gemini Vision & verified! ===", flush=True)
+    # Re-generate review sheets
+    review_script = os.path.join(ROOT, "scripts", "make_annotation_review_sheet.py")
+    if os.path.exists(review_script):
+        print("\nRegenerating test_annotation_review.xlsx...", flush=True)
+        try:
+            subprocess.run([python_exe, review_script, "--split", "test"], check=True)
+            print("test_annotation_review.xlsx regenerated successfully!", flush=True)
+        except Exception as e:
+            print(f"Warning: could not run make_annotation_review_sheet.py: {e}", flush=True)
+
+    print("\n=== Gemini Vision batch annotation finished! ===", flush=True)
 
 if __name__ == "__main__":
     main()
