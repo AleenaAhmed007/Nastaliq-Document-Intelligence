@@ -615,22 +615,32 @@ on Urdu-only lines; the frozen hybrid with Tesseract for digit and English lines
 
 The configuration (`results/ocr/frozen_config.json`: UTRNet-Large width 800 with per-line seed, Tesseract `eng`,
 hybrid rules A + B) was frozen on verified val, then run once on `test` (2,546 lines) and `test_unseen` (823 lines,
-FBR). Nothing was changed afterwards. The line text of these splits is **not yet verified**, so the scores below use
-the original annotation. On val, that reference made UTRNet w800 look about 21% CER where verified text gave 15.2%,
-so these are upper bounds. Reports: `results/ocr/final_test_unverified.report.md`,
-`results/ocr/final_test_unseen_unverified.report.md`.
+FBR). Nothing was changed afterwards. The first scoring used the original annotation and is kept as a superseded
+record (`final_test_unverified.report.md`, `final_test_unseen_unverified.report.md`: hybrid 23.1% / 16.4%).
 
-| System (CER, unverified reference) | test | test_unseen |
-|---|---|---|
-| UTRNet-Large w800 | 25.6% | 17.7% |
-| Tesseract `urd+eng` | 70.0% | 67.1% |
-| Tesseract `eng` | 87.8% | 88.3% |
-| **Final hybrid** | **23.1%** | **16.4%** |
+**Verified re-scoring (12.8b).** Once the test / test_unseen text was verified (§12.10), the same saved predictions were
+re-scored with `eval_ocr.py --verified`. No model, threshold, routing or post-processing was changed. The 14 lines in
+`data/annotations/gt_audit/needs_human_check.tsv` are excluded (filtered copy:
+`results/ocr/verified_lines_excl_pending14.tsv`; `verified_lines.tsv` itself is untouched). test: 2,546 lines minus 31
+excluded, 8 illegible and 14 pending = 2,493 scored; test_unseen: 823 scored. Reports:
+`results/ocr/final_test_verified.report.md`, `results/ocr/final_test_unseen_verified.report.md`.
 
-- The frozen hybrid is best on both splits. Urdu groups are unchanged by routing (Urdu-only: test 17.9%,
-  test_unseen 7.4%).
-- On digit-only / English-only lines the hybrid (20–26%) is far better than UTRNet (62–89%) but still 3–11 points
-  behind Tesseract alone. Some such lines get a few Urdu letters from UTRNet and a Tesseract confidence below 70.
+| System (verified reference) | test CER | WER | exact | test_unseen CER | WER | exact |
+|---|---|---|---|---|---|---|
+| UTRNet-Large w800 | 15.7% | 51.3% | 19.9% | 14.7% | 35.5% | 39.0% |
+| Tesseract `urd+eng` | 69.6% | 96.2% | 12.4% | 66.1% | 91.1% | 9.8% |
+| Tesseract `eng` | 88.4% | 99.1% | 13.0% | 88.5% | 97.8% | 9.8% |
+| **Final hybrid** | **13.8%** | **49.6%** | **28.8%** | **13.8%** | **35.2%** | **41.3%** |
+| Original annotation (reference) | 18.0% | 57.0% | 28.0% | 9.5% | 28.8% | 42.2% |
+
+Hybrid CER by content, test / test_unseen: Urdu only 6.9% / 4.3%; Urdu + digits 14.6% / 14.6%; Urdu + English
+20.8% / 26.2%; digits only 20.0% / 14.4%; English only 19.2% / 3.8%. On test digit-only lines Tesseract alone (19.0%)
+is slightly better than the hybrid (20.0%).
+
+- The frozen hybrid is best OCR system on both splits. Urdu-only lines (verified): test 6.9%, test_unseen 4.3%.
+- On test_unseen the original annotation (9.5% CER) is closer to the verified text than any OCR system (13.8%).
+- On digit-only / English-only test lines the hybrid (19–20%) is far better than UTRNet (65–87%) but still up to
+  3 points behind Tesseract alone. Some such lines get a few Urdu letters from UTRNet and a Tesseract confidence below 70.
   This gap is reported, not tuned on test.
 - The UTRNet test runs used a venv rebuilt on this machine. It reproduced 30/30 val predictions exactly.
 
@@ -701,9 +711,9 @@ flowchart TD
 | 8. OCR Baselines (val) | ✅ Complete | UTRNet-Large w400/w800 (deterministic), Tesseract, hybrid (§12) |
 | 9. Line-Text Verification (val) | ✅ Complete | 1,067 verified lines (b1–b3); b4 excluded; 15 conflicts open (§12.5) |
 | 9b. Verified OCR Evaluation (val) | ✅ Complete | UTRNet w800 15.2% CER (10.4% Urdu-only), final hybrid 14.5%, original gold 16.2% (§12.6) |
-| 9c. Frozen OCR config + test run | ✅ Complete | Hybrid 23.1% (test) / 16.4% (test_unseen) vs unverified reference (§12.8) |
+| 9c. Frozen OCR config + test run | ✅ Complete | Hybrid 23.1% / 16.4% vs unverified reference (superseded by 9e; §12.8) |
 | 9d. Test line-text verification | ✅ Complete | 3,330 verified test/test_unseen lines; 1,132 corrected; final audit 0/100 real errors (§12.10) |
-| 9e. Rescore test with verified text | 🔜 Next | `eval_ocr.py --verified` on the frozen predictions |
+| 9e. Rescore test with verified text | ✅ Complete | Hybrid 13.8% CER on test (2,493 lines) and 13.8% on test_unseen (823); 14 pending lines excluded (§12.8) |
 | 10. Layout Model Training | 🔜 Planned | YOLO / LayoutLMv3 on 11,765 layout boxes |
 | 11. Field Extraction & Metrics | 🔜 Planned | Field F1 & Layout mAP evaluation; final test-set OCR run |
 
