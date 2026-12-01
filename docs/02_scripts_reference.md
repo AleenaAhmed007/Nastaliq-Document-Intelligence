@@ -28,7 +28,6 @@ export.json → make_annotation_review_sheet.py → (human review of boxes/field
 | Script | Purpose |
 |---|---|
 | `configs/labelstudio_config.xml`, `docs/annotation_guide.md` | Interface (9 labels, text boxes, flags) and annotator rules |
-| `auto_annotate_remaining.py` | First heuristic attempt for 550 pages (superseded) |
 | `gemini_batch_annotate.py` | Gemini Vision boxes + Urdu text; key rotation, model fallback, resumable cache, previews. **`--pages ID…` and `--force`** re-run chosen pages ignoring the cache; `--resolution` (default 1536). Keys come from env vars or the git-ignored `.gemini_keys`, sent in a header, never in git |
 | `export_to_json.py` | Label Studio export → per-page JSON, `all_pages.jsonl`, `report.txt`. **`--crops`** also rewrites `lines.tsv` and all line crops; run without it to leave the line data alone (note it then writes `line crops: 0` in `report.txt`) |
 | `draw_annotations.py` | Colour-coded boxes → `data/previews/` |
