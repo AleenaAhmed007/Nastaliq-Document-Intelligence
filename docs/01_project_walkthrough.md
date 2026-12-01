@@ -94,12 +94,13 @@ Verified val results: reviewers changed **80%** of lines (original gold = 16.2% 
 Hybrid rules and settings were tuned **only on verified val**, written to `results/ocr/frozen_config.json`, then
 `test` (2,546 lines) and `test_unseen` (823 lines) were run **once**.
 
-| System (CER, unverified reference) | test | test_unseen |
-|---|---|---|
-| UTRNet w800 | 25.6% | 17.7% |
-| Final hybrid | **23.1%** | **16.4%** |
+| System (CER) | test, unverified (old) | test_unseen, unverified (old) | test, verified | test_unseen, verified |
+|---|---|---|---|---|
+| UTRNet w800 | 25.6% | 17.7% | 15.7% | 14.7% |
+| Final hybrid | 23.1% | 16.4% | **13.8%** | **13.8%** |
 
-These are **upper bounds**: test line text is still the unverified gold.
+The old columns were upper bounds (unverified gold). The verified columns re-score the same saved predictions against
+the verified text, excluding 14 lines still awaiting a human check.
 
 ## Phase 8: Sheets prepared
 `test_review_b1…b7.xlsx` (140 lines double-reviewed), `val_adjudication_b1.xlsx` (15 conflicts),

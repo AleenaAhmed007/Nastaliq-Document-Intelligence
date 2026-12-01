@@ -4,7 +4,7 @@ Turn scanned Urdu notices (Nastaliq script) into structured records. For every p
 **date, department, subject and reference number**, and links each value to its exact region in the original
 image so a human can verify it.
 
-> Course Project, Group 2. Current stage: **Line OCR frozen on 1,067 human-verified val lines and run once on test** (val: UTRNet-Large 15.2% CER, 10.4% on Urdu-only lines; frozen UTRNet + Tesseract hybrid 14.5%. Test / test_unseen: hybrid 23.1% / 16.4% against the still-unverified reference). See [Results on human-verified val](#results-on-human-verified-val).
+> Course Project, Group 2. Current stage: **Line OCR frozen on 1,067 human-verified val lines and run once on test** (val: UTRNet-Large 15.2% CER, 10.4% on Urdu-only lines; frozen UTRNet + Tesseract hybrid 14.5%. Test / test_unseen re-scored on verified text: hybrid 13.8% / 13.8%). See [Results on human-verified val](#results-on-human-verified-val).
 
 ---
 
@@ -512,35 +512,52 @@ cd scripts; python combine_ocr.py ../results/ocr/utrnet_large_w800_test_det.tsv 
 python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --out results/ocr/final_test_unverified.report.md
 ```
 
-Reports: [`final_test_unverified.report.md`](results/ocr/final_test_unverified.report.md),
-[`final_test_unseen_unverified.report.md`](results/ocr/final_test_unseen_unverified.report.md).
+Superseded first scoring (original, unverified text): [`final_test_unverified.report.md`](results/ocr/final_test_unverified.report.md),
+[`final_test_unseen_unverified.report.md`](results/ocr/final_test_unseen_unverified.report.md) (hybrid 23.1% / 16.4%).
 
-| System (CER vs unverified reference) | test (2,541 lines*) | test_unseen (823) |
+**Verified re-scoring** (same frozen predictions, no retraining, tuning, re-routing or post-processing; scored against
+`data/annotations/verified_lines.tsv`, minus the 14 lines in `data/annotations/gt_audit/needs_human_check.tsv`, see
+`results/ocr/verified_lines_excl_pending14.tsv`):
+
+```powershell
+python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --verified results/ocr/verified_lines_excl_pending14.tsv --out results/ocr/final_test_verified.report.md
+python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_unseen_det.tsv results/ocr/tesseract_urd-eng_test_unseen.tsv results/ocr/tesseract_eng_test_unseen.tsv results/ocr/hybrid_final_test_unseen.tsv --verified results/ocr/verified_lines_excl_pending14.tsv --out results/ocr/final_test_unseen_verified.report.md
+```
+
+Reports: [`final_test_verified.report.md`](results/ocr/final_test_verified.report.md),
+[`final_test_unseen_verified.report.md`](results/ocr/final_test_unseen_verified.report.md).
+
+| System (verified reference) | test CER / WER / exact (2,493 lines*) | test_unseen CER / WER / exact (823) |
 |---|---|---|
-| UTRNet-Large, width 800 | 25.6% | 17.7% |
-| Tesseract `urd+eng` | 70.0% | 67.1% |
-| Tesseract `eng` | 87.8% | 88.3% |
-| **Final hybrid (frozen)** | **23.1%** | **16.4%** |
+| UTRNet-Large, width 800 | 15.7% / 51.3% / 19.9% | 14.7% / 35.5% / 39.0% |
+| Tesseract `urd+eng` | 69.6% / 96.2% / 12.4% | 66.1% / 91.1% / 9.8% |
+| Tesseract `eng` | 88.4% / 99.1% / 13.0% | 88.5% / 97.8% / 9.8% |
+| **Final hybrid (frozen)** | **13.8% / 49.6% / 28.8%** | **13.8% / 35.2% / 41.3%** |
+| Original annotation (for reference) | 18.0% / 57.0% / 28.0% | 9.5% / 28.8% / 42.2% |
 
-\* 5 test lines have a suspect reference (CJK characters or punctuation only) and are listed, not scored.
+\* 2,546 test lines minus 31 excluded, 8 illegible and the 14 pending-confirmation lines.
 
-| Content (final hybrid) | test lines | test CER | test_unseen lines | test_unseen CER |
+| Content (final hybrid, verified) | test lines | test CER | test_unseen lines | test_unseen CER |
 |---|---|---|---|---|
-| Urdu only | 897 | 17.9% | 467 | 7.4% |
-| Urdu + digits | 685 | 23.9% | 61 | 16.2% |
-| Urdu + English | 287 | 29.2% | 172 | 28.1% |
-| Digits only | 517 | 24.0% (Tesseract alone 20.8%) | 105 | 24.9% (Tesseract alone 14.1%) |
-| English only | 149 | 26.0% (Tesseract alone 17.4%) | 17 | 19.8% (Tesseract alone 17.2%) |
+| Urdu only | 894 | 6.9% | 467 | 4.3% |
+| Urdu + digits | 722 | 14.6% | 67 | 14.6% |
+| Urdu + English | 285 | 20.8% | 176 | 26.2% |
+| Digits only | 490 | 20.0% (Tesseract alone 19.0%) | 99 | 14.4% (Tesseract alone 14.4%) |
+| English only | 102 | 19.2% (Tesseract alone 15.9%) | 13 | 3.8% (Tesseract alone 4.2%) |
 
-Findings (provisional until the test text is verified):
+Findings (on verified text; test and test_unseen answer keys were reviewed and audited, see
+`docs/04_test_ground_truth_verification.md`; 14 lines still await a human check and are excluded):
 - **The frozen hybrid is the best system on both held-out splits**, as on val. The routing changed no Urdu group's
   score; on digit and English lines it cuts UTRNet's 62–89% CER to 20–26%.
 - **It generalises to the unseen FBR issuer.** test_unseen is born-digital, and Urdu-only lines reach 7.4% CER.
 - **Routing still misses some digit / English lines.** Tesseract alone beats the hybrid there by 3–11 points:
   UTRNet writes a few Urdu letters on such lines, and Tesseract's confidence stays below 70. This is a known gap,
   not something to tune on test.
-- `test` (AJK, 56% scans) is harder than val, also against its unverified reference. Whether that is the documents or
-  the reference can only be settled by verifying the text.
+- Verified scoring lowered the test CER (hybrid 23.1% to 13.8%): most of the old gap was reference error, not OCR error.
+  test (13.8%) and val (14.5%) are now close.
+- On `test_unseen` (clean FBR PDFs) the original annotation (9.5% CER) is closer to the verified text than the OCR
+  (13.8%), so there the OCR does not beat the machine-written text. Digit and English lines are where the OCR is weakest
+  (Urdu + English 26.2%).
 
 Verification sheets for `test` are prepared (`python scripts/make_review_sheet.py --pred
 results/ocr/utrnet_large_w800_test_det.tsv --split test --batches 7 --overlap 140`; 7 files of about 385 lines,

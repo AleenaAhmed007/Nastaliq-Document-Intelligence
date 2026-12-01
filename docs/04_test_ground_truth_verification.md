@@ -148,12 +148,14 @@ python scripts/merge_review.py data/review/test_review_b*.xlsx data/review/test_
 
 ## 7. What this means for the OCR results
 
-The scores in `PROJECT_DOCUMENTATION.md` §12.8 (hybrid 23.1% test / 16.4% test_unseen) were
-measured against the **unverified** reference and are upper bounds. They should now be re-scored
-against the verified text without changing the frozen configuration:
+The first scores in `PROJECT_DOCUMENTATION.md` §12.8 (hybrid 23.1% test / 16.4% test_unseen) used the
+**unverified** reference. The frozen predictions were re-scored against the verified text without changing the
+configuration, excluding the 14 pending lines (`results/ocr/final_test_verified.report.md`,
+`final_test_unseen_verified.report.md`): hybrid **13.8% CER on test (2,493 lines) and 13.8% on test_unseen (823)**.
+Command:
 
 ```bash
-python scripts/eval_ocr.py results/ocr/<final_test_prediction>.tsv --verified
+python scripts/eval_ocr.py results/ocr/<final_test_prediction>.tsv --verified results/ocr/verified_lines_excl_pending14.tsv
 ```
 
 Because the first review accepted garbled UTRNet output on many lines, UTRNet was partly being

@@ -59,12 +59,13 @@
 | val (1,067 lines) | human-verified | UTRNet-Large w800 | **15.2%** (10.4% Urdu-only) |
 | val | human-verified | Final hybrid | **14.5%** |
 | val | human-verified | Original gold vs verified | 16.2% |
-| test (2,546 lines) | unverified | Final hybrid | 23.1% |
-| test_unseen (823 lines) | unverified | Final hybrid | 16.4% |
+| test (2,493 lines) | human-verified (14 pending lines excluded) | Final hybrid | 13.8% |
+| test_unseen (823 lines) | human-verified | Final hybrid | 13.8% |
+| test / test_unseen | unverified (superseded) | Final hybrid | 23.1% / 16.4% |
 
 ## Known limitations
 - 343 val lines (b4) and 15 reviewer conflicts unverified; agreement measured on only 38 lines.
-- Test and test_unseen line text unverified, so those scores are upper bounds.
+- 14 test lines still await a human check and are excluded from the verified test scores.
 - Reviewers saw UTRNet's width-400 output.
 - 550 of 789 page annotations are machine-generated; the 3 corrected test pages are not yet human-verified.
 - 17 FBR pages have no body box (probably later pages of multi-page SROs; unconfirmed).
