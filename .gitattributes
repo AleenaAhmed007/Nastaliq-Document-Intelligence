@@ -1,0 +1,3 @@
+# Keep data files byte-identical on every OS (lines.tsv hash is recorded in review manifests)
+*.tsv   text eol=lf
+*.jsonl text eol=lf
