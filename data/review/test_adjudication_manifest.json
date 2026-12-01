@@ -1,0 +1,18 @@
+{
+ "created_at": "2026-11-30T20:16:40",
+ "split": "test",
+ "lines_tsv": "data\\processed\\lines.tsv",
+ "lines_tsv_sha256": "e19ecd419a1f4f4ef9288ef0ac727835655f95c522d9dc39711f201a59af15e2",
+ "git_commit": "93fb4dc1bd5fe217e91c5b74a78e00f44ce48cba",
+ "pred_file": "results/ocr/utrnet_large_w800_test_det.tsv",
+ "pred_sha256": "6304f93aee4ae1166c75b4aaa277959de8fccadbbcfe8c05284bd325905e707b",
+ "only": "data/annotations/review_conflicts.tsv",
+ "seed": 0,
+ "overlap": [],
+ "files": {
+  "test_adjudication_b1.xlsx": [
+   "lines/AJK_0051_p01_L23.png",
+   "lines/AJK_0066_p01_L04.png"
+  ]
+ }
+}

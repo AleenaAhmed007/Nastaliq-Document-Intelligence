@@ -1,0 +1,15 @@
+crop	reason
+AJK_0049_p02_L48	multi-line crop with partial lines; text not verifiable
+AJK_0247_p01_L03	crop spans 4 partial lines incl. table header; text start/end not verifiable
+AJK_0247_p01_L117	crop shows parts of 3 lines (03, 04 and a third); GT covers only line 04
+AJK_0075_p02_L65	long line, tail after مظفرآباد not fully verified
+AJK_0053_p01_L65	signature only; date 5/3/2026 not clearly visible
+AJK_0061_p01_L11	crop spans several regions (signature, number, date, other text); GT 30-01-2026 incomplete
+AJK_0049_p02_L02	rotated number next to (iv): 64 or 49?
+AJK_0107_p02_L06	small blurry print, wording near ادائگی/مجاز unverified
+AJK_0107_p02_L07	small blurry print, not verifiable
+AJK_0107_p02_L09	small blurry print, not verifiable
+AJK_0107_p02_L10	small blurry print, not verifiable
+AJK_0107_p02_L36	word after نسواں/ unclear (ٹیکنیکل?)
+AJK_0189_p01_L19	first word cut at crop edge (متعلقہ?)
+AJK_0274_p02_L01	rotated page number beside (iv): 17?

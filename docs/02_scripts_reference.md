@@ -58,7 +58,9 @@ Normalisation: Arabic yeh/kaf/heh → Urdu, Urdu/Arabic digits → ASCII, diacri
 | Script | Purpose |
 |---|---|
 | `make_review_sheet.py` | Excel sheets for **text lines** (crop, gold, UTRNet prediction, reviewer columns); `--batches`, `--overlap`, `--only` |
-| `merge_review.py` | Filled sheets → `verified_lines.tsv`, `review_agreement.json`, `review_conflicts.tsv`; original text always comes from `lines.tsv` |
+| `merge_review.py` | Filled sheets → `verified_lines.tsv`, `review_agreement.json`, `review_conflicts.tsv`; original text always comes from `lines.tsv`. Keeps rows of splits not in the given sheets (`--replace-all` to drop them) |
+| `make_gt_check_sheets.py` | Numbered contact sheets of line crops + index of current verified text, for checking ground truth against images (`--split`, `--sample`, `--crops`) |
+| `apply_gt_fixes.py` | Applies JSON fix files (`data/review/gt_fixes/`) to every review sheet containing the crop; `--dry-run`. See `docs/04_test_ground_truth_verification.md` |
 | `make_annotation_review_sheet.py` | Excel sheet for **page-level annotations**: preview image, annotator (gold / gemini / "gemini, hand-corrected"), department / reference / date / subject, box counts, reviewer columns. `--split test` (default) or `test_unseen`. Edit its `HAND_CORRECTED` set when more Gemini pages are fixed by hand |
 
 Line statuses: `gold_ok`, `utrnet_ok`, `corrected`, `exclude`, `illegible`.
@@ -70,7 +72,9 @@ Line statuses: `gold_ok`, `utrnet_ok`, `corrected`, `exclude`, `illegible`.
 | `data/annotations/export.json` / `export_full.json` | Label Studio-format annotations, all 789 pages |
 | `data/processed/pages/*.json`, `all_pages.jsonl`, `outcomes.json` | Clean per-page records |
 | `data/processed/lines.tsv` | 5,407 lines (crop path, bbox, original gold text); hash recorded in review manifests |
-| `data/annotations/verified_lines.tsv` | 1,067 human-verified val lines |
+| `data/annotations/verified_lines.tsv` | Human-verified line text: val 1,067 usable, test + test_unseen 3,330 usable |
+| `data/annotations/gt_audit/` | Ground-truth audit samples and the 14-line human-check list |
+| `data/review/gt_fixes/` | JSON record of every test ground-truth correction |
 | `results/ocr/*.tsv`, `*.report.md` | Predictions and evaluation reports (`final_*` are the headline ones) |
 | `results/ocr/frozen_config.json` | Frozen OCR configuration |
 | `data/review/*.xlsx` | Review sheets and manifests (lines and pages) |
