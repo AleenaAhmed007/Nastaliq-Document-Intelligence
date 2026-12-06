@@ -435,6 +435,8 @@ FodyWeavers.xsd
 build/
 # optional OCR line crops (export_to_json.py --crops)
 data/processed/lines/
+# word-by-word pipeline outputs (scripts/run_word_by_word.py)
+results/word_ocr/
 # intermediate raw API cache
 data/annotations/gemini_cache/
 .gemini_keys

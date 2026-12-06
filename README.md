@@ -228,6 +228,21 @@ Get-Content data/processed/report.txt
 
 ---
 
+## Full pipeline: line OCR + word evidence (branch `WordByWord`)
+
+**Recommended:** `line_align` = line-level hybrid OCR + word-box alignment/evidence
+(not “word-level OCR recognition”). **Experimental:** `--mode word`.
+Details: [`docs/05_word_by_word_pipeline.md`](docs/05_word_by_word_pipeline.md).
+
+```powershell
+pip install opencv-python-headless
+.venv-utrnet\Scripts\python -m pip install opencv-python-headless
+# Full stack: OCR + evidence JSON + overlay + CER/raw WER/WER_tolerant
+.venv-utrnet\Scripts\python scripts/run_full_pipeline.py --page AJK_0150_p01
+```
+
+Outputs: `results/word_ocr/full_pipeline/` (`index.json`, `metrics.json`, `REPORT.md`, per-page `result.json` + `words/` + `overlay.png`).
+
 ## OCR baseline: UTRNet
 
 [UTRNet](https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition) (ICDAR 2023, HRNet + DBiLSTM + CTC)

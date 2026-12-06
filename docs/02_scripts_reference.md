@@ -41,8 +41,13 @@ export.json → make_annotation_review_sheet.py → (human review of boxes/field
 | `ocr_tesseract.py` | Tesseract 5 single-line mode, outputs word confidence | `--lang urd+eng`/`eng`, `--tessdata` |
 | `postprocess_ocr.py` | Restore digit-group order in dates | `--out` |
 | `combine_ocr.py` | Hybrid: Tesseract `eng` if UTRNet has no Urdu letter (A) or Tesseract confidence ≥ 70 with a Latin letter/digit (B); decided from predictions only | `--min-conf 70` |
+| `run_full_pipeline.py` | **Full pipeline**: OCR + word evidence + overlay + CER/raw WER/WER_tolerant report. Default `--mode line_align`. See `docs/05_word_by_word_pipeline.md` | `--page`, `--split`, `--mode`, `--imgW`, `--llm`, `--no-eval` |
+| `run_word_by_word.py` | OCR + word evidence only (no bundled eval report) | `--page`, `--split`, `--mode line_align\|word` |
+| `eval_word_ocr.py` | Score `result.json` → CER, CER_nosp, raw WER, WER_tolerant | one or more `result.json` paths |
+| `word_pipeline/` | Library: preprocess, detect, line_ocr/align, word_ocr, validate, fields, LLM | import from `scripts/` |
+| `configs/word_pipeline.json` | Frozen recommended settings + presentation wording | read by `run_full_pipeline.py` |
 
-All write the same TSV (`crop, page_id, split, type, pred`) so `eval_ocr.py` can compare any systems on identical lines.
+All line-OCR scripts write the same TSV (`crop, page_id, split, type, pred`) so `eval_ocr.py` can compare any systems on identical lines.
 
 ## Evaluation
 
