@@ -9,3 +9,5 @@ numpy
 label-studio
 # OCR review sheets + evaluation tests (make_review_sheet.py, merge_review.py, test_eval_ocr.py)
 openpyxl
+# Word-by-word pipeline (scripts/run_word_by_word.py)
+opencv-python-headless

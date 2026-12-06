@@ -1,0 +1,51 @@
+{
+  "name": "nastaliq_word_evidence_pipeline",
+  "recommended_mode": "line_align",
+  "presentation": "line-level OCR with word-level alignment and evidence (not word-level OCR recognition)",
+  "line_align": {
+    "utrnet_imgW": 800,
+    "tess_lang": "eng",
+    "hybrid_min_conf": 70,
+    "description": "Frozen UTRNet-Large w800 + Tesseract eng hybrid on each text line; tokens aligned to word boxes for evidence crops"
+  },
+  "word": {
+    "utrnet_imgW": 400,
+    "tess_lang": "eng",
+    "experimental": true,
+    "description": "True per-word crops through UTRNet/Tesseract; weaker because current UTRNet weights are line-trained"
+  },
+  "eval": {
+    "metrics": ["CER", "CER_nosp", "WER", "WER_tolerant", "char_accuracy", "word_accuracy_tolerant"],
+    "note": "Always report raw WER and WER_tolerant; Urdu spacing inflates raw WER (frozen hybrid verified val: CER 14.5%, WER 53.8%)"
+  },
+  "stages": [
+    "1_input",
+    "2_preprocess_opencv",
+    "3_line_and_word_detect",
+    "4_word_crop",
+    "5_script_route",
+    "6_recognize_line_align_or_word",
+    "7_word_output",
+    "8_validate",
+    "9_optional_llm_correction",
+    "10_reading_order",
+    "11_field_extract",
+    "12_structured_json_evidence",
+    "13_overlay_preview",
+    "14_eval_cer_wer"
+  ],
+  "optional_features": {
+    "llm_correction": {
+      "status": "implemented_optional",
+      "enable_flag": "--llm",
+      "module": "scripts/word_pipeline/llm_correct.py",
+      "requires": "Gemini API key via GEMINI_API_KEY or .gemini_keys",
+      "default": false,
+      "note": "Not part of the default smoke-test path; enable explicitly and compare before/after CER/WER before claiming impact"
+    },
+    "english_to_urdu_translation": {
+      "status": "not_implemented",
+      "note": "Out of scope for current OCR pipeline. Add as a separate post-OCR stage and evaluate independently after OCR metrics are solid"
+    }
+  }
+}

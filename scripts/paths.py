@@ -40,6 +40,11 @@ ALL_PAGES_FULL   = os.path.join(PROCESSED_DIR, "all_pages_full.jsonl")
 # data/previews: annotation overlays for visual QA
 PREVIEWS_DIR     = os.path.join("data", "previews")
 
+# results: OCR + word-evidence pipeline
+RESULTS_DIR      = os.path.join("results")
+WORD_OCR_DIR     = os.path.join(RESULTS_DIR, "word_ocr")
+WORD_PIPELINE_CFG = os.path.join("configs", "word_pipeline.json")
+
 
 def abspath(rel):
     """Resolve a repo-relative path to an absolute one."""

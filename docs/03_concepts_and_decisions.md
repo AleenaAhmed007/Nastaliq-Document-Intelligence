@@ -70,5 +70,8 @@
 - 17 FBR pages have no body box (probably later pages of multi-page SROs; unconfirmed).
 - 20 test-split dates are written in words and 2 pages store "مورخہ" inside the date text; Field F1 needs a
   normalisation rule.
-- Layout detection, field extraction, Field F1 and mAP are **not built yet**.
+- Field extraction + Field F1 / projection layout mAP@0.5 are scored in
+  `scripts/eval_fields_layout.py` (8 verified val pages; see
+  `results/word_ocr/fields_layout_priority4/REPORT.md`). No trained layout detector yet —
+  mAP uses OpenCV projection lines vs gold `text_line` boxes.
 - UTRNet's licence is non-commercial (CC BY-NC-SA).
