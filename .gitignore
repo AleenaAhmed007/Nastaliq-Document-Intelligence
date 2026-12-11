@@ -468,3 +468,19 @@ third_party/
 
 # contact sheets from make_gt_check_sheets.py (regenerable)
 data/review/gt_check/
+
+# synthetic OCR data (regenerable with scripts/synth_render.py)
+data/synthetic/
+data/interim_web/images/
+data/raw/documents/new_candidates/
+data/raw/documents/excluded_candidates/
+pack/
+notebooks/work_colab/
+
+# fine-tuned model checkpoints (large; keep out of git)
+models/**/*.pt
+models/**/*.pth
+
+# single-page OCR runs: keep text and tables, not the cut line crops
+results/single/*/lines/
+results/single/*/*/lines/
