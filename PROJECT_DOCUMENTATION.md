@@ -650,7 +650,8 @@ is slightly better than the hybrid (20.0%).
    `data/annotations/review_conflicts.tsv`) and `data/review/val_rereview_b4_b1.xlsx` (343 lines).
 2. ~~Verify the `test` / `test_unseen` line text~~ **Done** (§12.10): 3,330 usable verified lines. Next, rescore
    the existing prediction files with `eval_ocr.py --verified`, without re-tuning.
-3. Confirm the 14 lines in `data/annotations/gt_audit/needs_human_check.tsv`.
+3. ~~Confirm the 14 lines in `data/annotations/gt_audit/needs_human_check.tsv`~~ **Done 2026-12-05**: 12 excluded, 2
+   corrected; test re-scored on 2,495 lines with the same result (`results/ocr/final_test_verified_v2.report.md`).
 4. Decide whether fine-tuning is worthwhile. This needs more training lines than the current 601.
 
 ### 12.10 Verified test / test_unseen ground truth
