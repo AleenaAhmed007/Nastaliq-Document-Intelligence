@@ -1,0 +1,819 @@
+crop	page_id	split	type	pred	source	why
+lines/FBR_0673_p01_L01.png	FBR_0673_p01	test_unseen		7	primary	-
+lines/FBR_0673_p01_L02.png	FBR_0673_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0673_p01_L03.png	FBR_0673_p01	test_unseen		وزارت مالیات، اقتصادی امور اور ریونیو و شماریات	primary	-
+lines/FBR_0673_p01_L04.png	FBR_0673_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0673_p01_L05.png	FBR_0673_p01	test_unseen		اسلام آباد، 31- جنوری،2019	primary	-
+lines/FBR_0673_p01_L06.png	FBR_0673_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0673_p01_L07.png	FBR_0673_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0673_p01_L08.png	FBR_0673_p01	test_unseen		So/D/10209- کسٹمز ایکٹ، H56999 بابت1969) کی دفعہ 19 کے تحت حاصل اختیارات بروئے کار	primary	-
+lines/FBR_0673_p01_L09.png	FBR_0673_p01	test_unseen		لاتے ہوئے، وفاقی حکومت، اس ایکٹ کے پہلے شیڈول کے تحت ذیل کی جدول کے کالم(2) میں صراحت کردہ گڈز کو جو	primary	-
+lines/FBR_0673_p01_L10.png	FBR_0673_p01	test_unseen		مذکورہ جدول کے کالم(3) میں صراحت کردہ FBI ہیڈنگز (مدوں) کے تحت آتی ہیں پر قابل عائد تمام کسٹمز ڈیوٹی سے	primary	-
+lines/FBR_0673_p01_L11.png	FBR_0673_p01	test_unseen		مسثنیٰ کر دیاہے،یعنی	primary	-
+lines/FBR_0673_p01_L12.png	FBR_0673_p01	test_unseen		جدول	primary	-
+lines/FBR_0673_p01_L13.png	FBR_0673_p01	test_unseen		تفصیل	primary	-
+lines/FBR_0673_p01_L14.png	FBR_0673_p01	test_unseen		FBtکوڈ	primary	-
+lines/FBR_0673_p01_L15.png	FBR_0673_p01	test_unseen		نمبر شمار	primary	-
+lines/FBR_0673_p01_L16.png	FBR_0673_p01	test_unseen		(1)	primary	-
+lines/FBR_0673_p01_L17.png	FBR_0673_p01	test_unseen		(3)	primary	-
+lines/FBR_0673_p01_L18.png	FBR_0673_p01	test_unseen		(2)	primary	-
+lines/FBR_0673_p01_L19.png	FBR_0673_p01	test_unseen		کپاس، ڈھنی یاد ھنکی نہ گئی ہو	primary	-
+lines/FBR_0673_p01_L20.png	FBR_0673_p01	test_unseen		1	primary	-
+lines/FBR_0673_p01_L21.png	FBR_0673_p01	test_unseen		5.21	primary	-
+lines/FBR_0673_p01_L22.png	FBR_0673_p01	test_unseen		2 کپاس، ڈھنی یاڈ ھنکی گئی	primary	-
+lines/FBR_0673_p01_L23.png	FBR_0673_p01	test_unseen		22.23	primary	-
+lines/FBR_0673_p01_L24.png	FBR_0673_p01	test_unseen		یہ نوٹیفکیشن یکم فروری 2019 سے30-جون2019 تک نافذ العمل رہے گا۔	primary	-
+lines/FBR_0673_p01_L25.png	FBR_0673_p01	test_unseen		2-	primary	-
+lines/FBR_0673_p01_L26.png	FBR_0673_p01	test_unseen		[C.No.3(30)TAR-1/2017]	fallback	A'
+lines/FBR_0673_p01_L27.png	FBR_0673_p01	test_unseen		ڈاکٹر جواد اویس آغا)	primary	-
+lines/FBR_0673_p01_L28.png	FBR_0673_p01	test_unseen		ایڈیشنل سیکریٹری	primary	-
+lines/FBR_0674_p01_L01.png	FBR_0674_p01	test_unseen		6	primary	-
+lines/FBR_0674_p01_L02.png	FBR_0674_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0674_p01_L03.png	FBR_0674_p01	test_unseen		وزارت مالیات، اقتصادی امور اور ریونیوو شماریات	primary	-
+lines/FBR_0674_p01_L04.png	FBR_0674_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0674_p01_L05.png	FBR_0674_p01	test_unseen		اسلام آباد، 31- جنوری،2019	primary	-
+lines/FBR_0674_p01_L06.png	FBR_0674_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0674_p01_L07.png	FBR_0674_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0674_p01_L08.png	FBR_0674_p01	test_unseen		S/,/02019ہ کسٹمز ایکٹ، HCS9999 بابت 1969) کی دفعہ 18 کی ذیلی دفعہ(6) کے تحت حاصل	primary	-
+lines/FBR_0674_p01_L09.png	FBR_0674_p01	test_unseen		اختیارات بروئے کار لاتے ہوئے،وفاقی حکومت ہدایت کرتی ہے کہ اس کے نوٹیفکیشن نمبرSo.RD/88020218،	primary	-
+lines/FBR_0674_p01_L10.png	FBR_0674_p01	test_unseen		مورخہ24- مئی،2018 میں درج ذیل مزید ترمیم کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0674_p01_L11.png	FBR_0674_p01	test_unseen		مذکورہ بالا نوٹیفکیشن میں، شق (iii) میں ترکیب BII کوڈز" کے بعد ترکیب "5225،22221 "شامل کی جائے گی۔	primary	-
+lines/FBR_0674_p01_L12.png	FBR_0674_p01	test_unseen		2- یہ نوٹیفکیشن یکم فروری2019 کو اور30جون2019 تک نافذ العمل ہو گا۔	primary	-
+lines/FBR_0674_p01_L13.png	FBR_0674_p01	test_unseen		[C.No.1(1)2015-CB]	fallback	A'
+lines/FBR_0674_p01_L14.png	FBR_0674_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0674_p01_L15.png	FBR_0674_p01	test_unseen		(ڈاکٹر جو اد اویس آغا)	primary	-
+lines/FBR_0674_p01_L16.png	FBR_0674_p01	test_unseen		ایڈیشنل سیکریٹری	primary	-
+lines/FBR_0675_p01_L01.png	FBR_0675_p01	test_unseen		20	primary	-
+lines/FBR_0675_p01_L02.png	FBR_0675_p01	test_unseen		وزارت مالیاحکو،ریو نیو اوتر اقتصادی امور	primary	-
+lines/FBR_0675_p01_L03.png	FBR_0675_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0675_p01_L04.png	FBR_0675_p01	test_unseen		اسلام آباد،3- اکتوبر،2018	primary	-
+lines/FBR_0675_p01_L05.png	FBR_0675_p01	test_unseen		نوٹیفکیشن 	primary	-
+lines/FBR_0675_p01_L06.png	FBR_0675_p01	test_unseen		5/,//1208- کسٹمز ایکٹ، PBS9999 بابت 1969) کی دفعہ 18 کی ذیلی دفعہ (3) کے تحت حاصل	primary	-
+lines/FBR_0675_p01_L07.png	FBR_0675_p01	test_unseen		اختیارات بروئے کار لاتے ہوئے،وفاقی حکومت ہدایت کرتی ہے کہ اس کے نوٹیفکیشن نمبر So.RD/882218،	primary	-
+lines/FBR_0675_p01_L08.png	FBR_0675_p01	test_unseen		مورخہ24- مئی2018ء میں درج ذیل مزید ترمیم کی جائے گی یعنی:۔	primary	-
+lines/FBR_0675_p01_L09.png	FBR_0675_p01	test_unseen		مذکورہ بالا نوٹیفکیشن میں، جدول میں، کالم(1) میں نمبر شمار72 اور کالموں(32(2) اور(4) میں اُن سے متعلقہ اندراجات	primary	-
+lines/FBR_0675_p01_L10.png	FBR_0675_p01	test_unseen		حذف ہو جائیں گے۔	primary	-
+lines/FBR_0675_p01_L11.png	FBR_0675_p01	test_unseen		[C.No.6(2)2014-CB-Pt-I1I]	fallback	A'
+lines/FBR_0675_p01_L12.png	FBR_0675_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0675_p01_L13.png	FBR_0675_p01	test_unseen		(محمد زاہد)	primary	-
+lines/FBR_0675_p01_L14.png	FBR_0675_p01	test_unseen		ایڈیشنل سیکریٹری	primary	-
+lines/FBR_0676_p01_L01.png	FBR_0676_p01	test_unseen		23	primary	-
+lines/FBR_0676_p01_L02.png	FBR_0676_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0676_p01_L03.png	FBR_0676_p01	test_unseen		وزارت مالیات، ریونیو اور اقتصادی امور	primary	-
+lines/FBR_0676_p01_L04.png	FBR_0676_p01	test_unseen		(ریونیوڈوپژن)	primary	-
+lines/FBR_0676_p01_L05.png	FBR_0676_p01	test_unseen		اسلام آباد،16- اکتوبر،2018	primary	-
+lines/FBR_0676_p01_L06.png	FBR_0676_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0676_p01_L07.png	FBR_0676_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0676_p01_L08.png	FBR_0676_p01	test_unseen		5o./1/2208- کسٹمز ایکٹ، HBS9999 بابت 1969) کی دفعہ 18 کی ذیلی دفعہ(1) کے تحت حاصل	primary	-
+lines/FBR_0676_p01_L09.png	FBR_0676_p01	test_unseen		اختیارات بروئے کار لاتے ہوئے اور نوٹیفکیشن نمبر SoRD/808، مورخہ 24- مئی2018ء کو منسوخ	primary	-
+lines/FBR_0676_p01_L10.png	FBR_0676_p01	test_unseen		کرتے ہوئے،وفاقی حکومت ذیل کی جدول کے کالم(3)میں صراحت کردہ گڈز / اشیاء جو مذکورہ ایکٹ کے پہلے شیڈول کے	primary	-
+lines/FBR_0676_p01_L11.png	FBR_0676_p01	test_unseen		FBIکوڈ جس کی صراحت مذکورہ جدول کے کالم(2) میں کی گئی ہے کی ذیل میں آتی ہیں کی درآمد پر اُس(جدول) کے کالم	primary	-
+lines/FBR_0676_p01_L12.png	FBR_0676_p01	test_unseen		(4)میں صراحت کر دہ شرحوں سے ریگولیٹری ڈیوٹی(محصول)عائد کرتی ہے: یعنی:۔	primary	-
+lines/FBR_0676_p01_L13.png	FBR_0676_p01	test_unseen		جدول	primary	-
+lines/FBR_0676_p01_L14.png	FBR_0676_p01	test_unseen		تفصیل	primary	-
+lines/FBR_0676_p01_L15.png	FBR_0676_p01	test_unseen		ریگولیٹری ڈیوٹی	primary	-
+lines/FBR_0676_p01_L16.png	FBR_0676_p01	test_unseen		نمبر شمار	primary	-
+lines/FBR_0676_p01_L17.png	FBR_0676_p01	test_unseen		FBtکوڈ	primary	-
+lines/FBR_0676_p01_L18.png	FBR_0676_p01	test_unseen		(محصول) کی شرح	primary	-
+lines/FBR_0676_p01_L19.png	FBR_0676_p01	test_unseen		(v)	primary	-
+lines/FBR_0676_p01_L20.png	FBR_0676_p01	test_unseen		(2)	primary	-
+lines/FBR_0676_p01_L21.png	FBR_0676_p01	test_unseen		(1)	primary	-
+lines/FBR_0676_p01_L22.png	FBR_0676_p01	test_unseen		(1)	primary	-
+lines/FBR_0676_p01_L23.png	FBR_0676_p01	test_unseen		(3)	primary	-
+lines/FBR_0676_p01_L24.png	FBR_0676_p01	test_unseen		خالص نسل کے نسل افزاجانور/حیو انات۔	primary	-
+lines/FBR_0676_p01_L25.png	FBR_0676_p01	test_unseen		زندہ پولٹری یعنی گھریلو مرغ مرغیوں کی (گیلس ڈومیسٹیکس) نوع	primary	-
+lines/FBR_0676_p01_L26.png	FBR_0676_p01	test_unseen		کے پرندے ، بطخیں، راج ہنس، ٹرکیز (ییلو/فیل مرغ) اور گنی	primary	-
+lines/FBR_0676_p01_L27.png	FBR_0676_p01	test_unseen		فاؤلنر (چتکبرے مرغ)(ماسوائے چکن(چوزوں) کی جدی / آبادی	primary	-
+lines/FBR_0676_p01_L28.png	FBR_0676_p01	test_unseen		نسل aaeseeeeeo/eooo)) کے)-	primary	-
+lines/FBR_0676_p01_L29.png	FBR_0676_p01	test_unseen		دیگر	primary	-
+lines/FBR_0676_p01_L30.png	FBR_0676_p01	test_unseen		طوطوں کی اقسام (بشمول طوطے،چھوٹے (لمبیدم والے طوطوے	primary	-
+lines/FBR_0676_p01_L31.png	FBR_0676_p01	test_unseen		(پیراکیٹس) میکاز/میکاؤز (امریکی طوطوے اور کاکاتوے /کلغی	primary	-
+lines/FBR_0676_p01_L32.png	FBR_0676_p01	test_unseen		دارطوطے)۔	primary	-
+lines/FBR_0676_p01_L33.png	FBR_0676_p01	test_unseen		بلاہڈی	primary	-
+lines/FBR_0676_p02_L01.png	FBR_0676_p02	test_unseen		24	primary	-
+lines/FBR_0676_p02_L02.png	FBR_0676_p02	test_unseen		بیل و گائے کی نسل کے حانوروں کا تازہ بایخ بستہ۔	primary	-
+lines/FBR_0676_p02_L03.png	FBR_0676_p02	test_unseen		زندہ مچھلیاں /مچھلی۔	primary	-
+lines/FBR_0676_p02_L04.png	FBR_0676_p02	test_unseen		مچھلی /مجھلیاں تازہ یایخ بستہ بہ اخراج ہیڈنگ (مد002.06 کے	primary	-
+lines/FBR_0676_p02_L05.png	FBR_0676_p02	test_unseen		مچھلی کے بے ہڈی قتلے اور مچھلی کا دیگر گوشت۔	primary	-
+lines/FBR_0676_p02_L06.png	FBR_0676_p02	test_unseen		مچھلی/ مچھلیاں، منجمند بہ اخراج ہیڈنگ (مد00,.6 کے مچھلی کے	primary	-
+lines/FBR_0676_p02_L07.png	FBR_0676_p02	test_unseen		پے ہڈی قتلے اور مچھلی کا دیگر گوشت۔	primary	-
+lines/FBR_0676_p02_L08.png	FBR_0676_p02	test_unseen		مچھلی کے بے ہڈی قتلے اور مچھلی کا دیگر گوشت (خواہ قیمہ کیا گیا ہو	primary	-
+lines/FBR_0676_p02_L09.png	FBR_0676_p02	test_unseen		خواہ نہیں) تازہ،یخ بستہ یا منجمند۔	primary	-
+lines/FBR_0676_p02_L10.png	FBR_0676_p02	test_unseen		مچھلی/مچھلیاں، خشک شدہ، نمک لگی/نمک آمیز نمکین محلول میں	primary	-
+lines/FBR_0676_p02_L11.png	FBR_0676_p02	test_unseen		محفوظ کی گئی؛ دھونی دی گئی خواہ دھونی دہی کے عمل سے پہلے یا	primary	-
+lines/FBR_0676_p02_L12.png	FBR_0676_p02	test_unseen		دوران یکائی گئی ہو خواہ نہیں، مچھالی کا سفوف/ آٹا، موٹا آٹا اور	primary	-
+lines/FBR_0676_p02_L13.png	FBR_0676_p02	test_unseen		گولیاں جو انسانی استعمال کے لیے موزوں ہوں۔	primary	-
+lines/FBR_0676_p02_L14.png	FBR_0676_p02	test_unseen		قشری/خولد ارجانورخواہ خول میں ہوں خواہ نہ ہوں،زندہ تازہ،یخ	primary	-
+lines/FBR_0676_p02_L15.png	FBR_0676_p02	test_unseen		بستہ، منجمند، خشک شدہ، نمک لگے/نمک آمیز ، نمکین محلول میں	primary	-
+lines/FBR_0676_p02_L16.png	FBR_0676_p02	test_unseen		محفوظ کردہ؛ دھونی دیے گئے قشری(خولد ار جانور، خواہ خول میں	primary	-
+lines/FBR_0676_p02_L17.png	FBR_0676_p02	test_unseen		ہوں خواہ نہ ہوں، خو اہ دھونی دہی عمل سے قبل یا دوران یکائے گئے	primary	-
+lines/FBR_0676_p02_L18.png	FBR_0676_p02	test_unseen		خواہ نہ یکائے گئے ہوں، قشری /خولد ار جانور، خول میں، بھاپ	primary	-
+lines/FBR_0676_p02_L19.png	FBR_0676_p02	test_unseen		کاری کے ذریعے یایانی میں ابال کریکائے گئے خواہ یک بستہ، منجمند،	primary	-
+lines/FBR_0676_p02_L20.png	FBR_0676_p02	test_unseen		خشک شدہ، نمک لگے/نمک آمیز، یا نمکین محلول میں محفوظ کردہ	primary	-
+lines/FBR_0676_p02_L21.png	FBR_0676_p02	test_unseen		ہوں خواہ نہ ہوں، قشری/خولد ارجانوروں کے آٹے یاموٹے یسے	primary	-
+lines/FBR_0676_p02_L22.png	FBR_0676_p02	test_unseen		آٹے اور گولیاں جو انسانی استعمال کے لیے موزوں ہوں۔	primary	-
+lines/FBR_0676_p02_L23.png	FBR_0676_p02	test_unseen		گھونگھے، خواہ خول میں ہوں خواہ نہ ہوں، زندہ، تازہ، یخ بستہ،	primary	-
+lines/FBR_0676_p02_L24.png	FBR_0676_p02	test_unseen		منجمند، خشک شدہ،نمک لگے/نمک آمیز ، نمکین محلول میں محفوظ	primary	-
+lines/FBR_0676_p02_L25.png	FBR_0676_p02	test_unseen		کردہ؛ دھونی دیے گھونگھے، خواہ خول میں ہوں خواہ نہ ہوں، دھونی	primary	-
+lines/FBR_0676_p02_L26.png	FBR_0676_p02	test_unseen		دہی عمل سے پہلے یا دوران یکائے گئے ہوں خواہ نہ یکائے گئے ہوں؛	primary	-
+lines/FBR_0676_p02_L27.png	FBR_0676_p02	test_unseen		گھونگھوں کے آٹے، موٹے آٹے اور گولیاں جو انسانی استعمال کے	primary	-
+lines/FBR_0676_p02_L28.png	FBR_0676_p02	test_unseen		لیے موزوں ہوں۔	primary	-
+lines/FBR_0676_p02_L29.png	FBR_0676_p02	test_unseen		آبی غیر فقاریہ/بے ریڑھ جانور قشری /خولد ار جانوروں اور	primary	-
+lines/FBR_0676_p02_L30.png	FBR_0676_p02	test_unseen		گھونگھوں کے علاوہ، زندہ، تازہ، یخ بستہ، منجمند، خشک شدہ،نمک	primary	-
+lines/FBR_0676_p03_L01.png	FBR_0676_p03	test_unseen		25	primary	-
+lines/FBR_0676_p03_L02.png	FBR_0676_p03	test_unseen		لگے/نمک آمیز ، نمکین محلول میں محفوظ کردہ؛ دھونی دپے گئے غیر	primary	-
+lines/FBR_0676_p03_L03.png	FBR_0676_p03	test_unseen		فقاریہ/بے ریڑھ جانور قشری/خولد ار جانوروں اور گھونگھوں	primary	-
+lines/FBR_0676_p03_L04.png	FBR_0676_p03	test_unseen		کے علاوہ، خواہ دھونی دہی عمل سے قبل یا دوران یکائے گئے ہوں یا	primary	-
+lines/FBR_0676_p03_L05.png	FBR_0676_p03	test_unseen		نہ یکائے گئے ہوں؛ آبی جانوروں کے قشری/خولد ار جانوروں اور	primary	-
+lines/FBR_0676_p03_L06.png	FBR_0676_p03	test_unseen		گھونگھوں کے علاوہ کے آٹے، موٹے آٹے اور گولیاں جو انسانی	primary	-
+lines/FBR_0676_p03_L07.png	FBR_0676_p03	test_unseen		استعمال کے لیے موزوں ہوں۔	primary	-
+lines/FBR_0676_p03_L08.png	FBR_0676_p03	test_unseen		دودھ اور بالائی ، مرتکز یا چینی یا میٹھے کرنے والے دیگر مادے پر	primary	-
+lines/FBR_0676_p03_L09.png	FBR_0676_p03	test_unseen		لسی، جماہو ادودھ اور بالائی، یوگرٹ / دہی، کیفر اور دیگر خمیر شدہ یا	primary	-
+lines/FBR_0676_p03_L10.png	FBR_0676_p03	test_unseen		ترشہ شدہ دودھ اور بالائی، خواہ مرتکز ہو خواہ نہ ہو، یا اضافی چینی یا	primary	-
+lines/FBR_0676_p03_L11.png	FBR_0676_p03	test_unseen		میٹھا کرنے والے مادہ پر مشتمل یالذت بخش یا اجافی پھلوں، مغزوں یا	primary	-
+lines/FBR_0676_p03_L12.png	FBR_0676_p03	test_unseen		کو کو پر مشتمل	primary	-
+lines/FBR_0676_p03_L13.png	FBR_0676_p03	test_unseen		عرق شیر/ماء الجبن کا پاؤڈر۔	primary	-
+lines/FBR_0676_p03_L14.png	FBR_0676_p03	test_unseen		مکھن اور دودھ سے حاصل کردہ دیگر چکنائیاں اور روغن؛ ڈیری	primary	-
+lines/FBR_0676_p03_L15.png	FBR_0676_p03	test_unseen		سپریڈ( چیڑنے والی ڈیری مصنوعات)۔	primary	-
+lines/FBR_0676_p03_L16.png	FBR_0676_p03	test_unseen		پنپر اور دہی۔	primary	-
+lines/FBR_0676_p03_L17.png	FBR_0676_p03	test_unseen		پرندوں کے انڈے، خول میں تازہ، محفوظ کردہ یا یکے ہوئے	primary	-
+lines/FBR_0676_p03_L18.png	FBR_0676_p03	test_unseen		(ماسوائے FIIکو 444000010 کے)-	primary	-
+lines/FBR_0676_p03_L19.png	FBR_0676_p03	test_unseen		گھریلومرغ(گیلس ڈومیسٹی کس)( چکن) نوع کے پرندوکا۔	primary	-
+lines/FBR_0676_p03_L20.png	FBR_0676_p03	test_unseen		پرندوں کے انڈے جوخول میں نہ ہوں اور انڈے کی زر دیاں تازہ،	primary	-
+lines/FBR_0676_p03_L21.png	FBR_0676_p03	test_unseen		خشک شدہ، بھاپ کاری یا یانی میں ابالنے کے ذریعے یکائے گئے،	primary	-
+lines/FBR_0676_p03_L22.png	FBR_0676_p03	test_unseen		جمائے ہوئے منجمند یا بصورت دیگر محفوظ کردہ خواہ چینی یا میٹھا	primary	-
+lines/FBR_0676_p03_L23.png	FBR_0676_p03	test_unseen		کرنے والے دیگرمادے پر مشتمل ہوں خواہ نہ ہوں۔	primary	-
+lines/FBR_0676_p03_L24.png	FBR_0676_p03	test_unseen		قدرتی شہد۔	primary	-
+lines/FBR_0676_p03_L25.png	FBR_0676_p03	test_unseen		حانوروں سے حاصل کردہ خوردنی مصنوعات جن کی صراحت کہیں	primary	-
+lines/FBR_0676_p03_L26.png	FBR_0676_p03	test_unseen		اور نہ کی گئی ہویا کہیں اور شامل نہ ہوں۔	primary	-
+lines/FBR_0676_p03_L27.png	FBR_0676_p03	test_unseen		یصلے/یوتھیاں، گنٹھیاں، گنٹھی دار جڑیں، زمین دوز تنے؛ پھولوں	primary	-
+lines/FBR_0676_p03_L28.png	FBR_0676_p03	test_unseen		کے کرونے (Ceol)) اور جڑ نماتنے زندہ مگربے نمو،نمویذیر، یا	primary	-
+lines/FBR_0676_p03_L29.png	FBR_0676_p03	test_unseen		اس پر پھول ہوں، کاسنی / چکوری کے یودے اور دیگر جڑیں ہیڈنگ	primary	-
+lines/FBR_0676_p04_L01.png	FBR_0676_p04	test_unseen		26	primary	-
+lines/FBR_0676_p04_L02.png	FBR_0676_p04	test_unseen		(مد122.16 کی جڑوں کے علاوہ۔	primary	-
+lines/FBR_0676_p04_L03.png	FBR_0676_p04	test_unseen		دیگر زندہ یودے (بشمول اُن کی جڑیں)، بوائی سے کاٹے گئے	primary	-
+lines/FBR_0676_p04_L04.png	FBR_0676_p04	test_unseen		تنے/شاخیں اور قلمیں، کھمبیوں کے فطرومے۔	primary	-
+lines/FBR_0676_p04_L05.png	FBR_0676_p04	test_unseen		ایک قسم کے توڑے ہوئے پھول اور کلیاں جو گلدستوں کے لیے	primary	-
+lines/FBR_0676_p04_L06.png	FBR_0676_p04	test_unseen		موزوں ہوں یا آرائشی مقاصد کے لیے ہوں، تازہ، خشک، رنگے	primary	-
+lines/FBR_0676_p04_L07.png	FBR_0676_p04	test_unseen		ہوئے، بلیچ (بے رنگ) کیے ہوئے، گندھے ہوئے یا بصورت دیگر	primary	-
+lines/FBR_0676_p04_L08.png	FBR_0676_p04	test_unseen		تیارکے ہوئے۔	primary	-
+lines/FBR_0676_p04_L09.png	FBR_0676_p04	test_unseen		پتے، شاخیں اور یو دون کے دیگرحصے، پھولوں یا پھول کی کلیوں کے	primary	-
+lines/FBR_0676_p04_L10.png	FBR_0676_p04	test_unseen		بغیر اور گھاسیں، کائیاں اور بحری کائیاں، ایسی قسم کی گڈز/ اشیاء جو	primary	-
+lines/FBR_0676_p04_L11.png	FBR_0676_p04	test_unseen		گلدستوں کے موزوں یا آرائشی مقاصد کے لیے ہیں، تازہ، خشک،	primary	-
+lines/FBR_0676_p04_L12.png	FBR_0676_p04	test_unseen		رنگ شدہ، بلیچ (پے رنگ) کردہ، گندھے ہوئے پا بصورت دیگر تیار	primary	-
+lines/FBR_0676_p04_L13.png	FBR_0676_p04	test_unseen		شدہ	primary	-
+lines/FBR_0676_p04_L14.png	FBR_0676_p04	test_unseen		فروختنی(برائے فروخت) آلو	primary	-
+lines/FBR_0676_p04_L15.png	FBR_0676_p04	test_unseen		گندنے (Ila) اور دیگر پیاز ولہسن کی مانند سبزیاں	primary	-
+lines/FBR_0676_p04_L16.png	FBR_0676_p04	test_unseen		گوبھیاں، پھول گوبھیاں، گانٹھ گوبھیاں، بند گوبھی اور اسی قسم کی	primary	-
+lines/FBR_0676_p04_L17.png	FBR_0676_p04	test_unseen		خوردنی گوبھی کی جنسیں، تازہ پایخ بستہ (ماسوائے FIIکوڈ	primary	-
+lines/FBR_0676_p04_L18.png	FBR_0676_p04	test_unseen		0700.000 کے)-	primary	-
+lines/FBR_0676_p04_L19.png	FBR_0676_p04	test_unseen		کاہو (لیکٹو کاسیٹیوا) اور چکوری (بیج کاسنی) کچوریم نوع) تازہ پایخ	primary	-
+lines/FBR_0676_p04_L20.png	FBR_0676_p04	test_unseen		بستہ۔	primary	-
+lines/FBR_0676_p04_L21.png	FBR_0676_p04	test_unseen		دیگر	primary	-
+lines/FBR_0676_p04_L22.png	FBR_0676_p04	test_unseen		دیگر سبزیاں، تازہ یایخ بستہ (ماسو ائے FII کوڈز	primary	-
+lines/FBR_0676_p04_L23.png	FBR_0676_p04	test_unseen		0790.-00000	primary	-
+lines/FBR_0676_p04_L24.png	FBR_0676_p04	test_unseen		سبزیاں(بلاپکی یا بھاپ کاری یایانی میں ابالنے کے ذریعے پکائی ہوئی)	primary	-
+lines/FBR_0676_p04_L25.png	FBR_0676_p04	test_unseen		سبزیاں عارضی طور پر محفوظ کردہ (مثلاً سلفر ڈائی آکسائیڈ گیس کے	primary	-
+lines/FBR_0676_p04_L26.png	FBR_0676_p04	test_unseen		ذریعے یا نمکین محلول میں یا گندھک کے پانی یا دیگر محفوظ کنندہ	primary	-
+lines/FBR_0676_p04_L27.png	FBR_0676_p04	test_unseen		محلولوں میں) تاہم اُس حالت میں فوری استعمال کے لیے ناموزوں	primary	-
+lines/FBR_0676_p04_L28.png	FBR_0676_p04	test_unseen		(ہاسوائے FBکوڈ071100 کے)-	primary	-
+lines/FBR_0676_p04_L29.png	FBR_0676_p04	test_unseen		خشک کردہ سبزیاں، سالم، کٹی ہوئی، قاشیں کی ہوئی، ٹوٹی ہوئی یا	primary	-
+lines/FBR_0676_p04_L30.png	FBR_0676_p04	test_unseen		یاوڈر (سفوف) کی شکل میں لیکن مزید تیار نہ کی ہوئی (ماسوائے	primary	-
+lines/FBR_0676_p05_L01.png	FBR_0676_p05	test_unseen		27	primary	-
+lines/FBR_0676_p05_L02.png	FBR_0676_p05	test_unseen		FCtکوڈ227.-0 کے)-	primary	-
+lines/FBR_0676_p05_L03.png	FBR_0676_p05	test_unseen		کھٹ/ کساوا، اراروٹ، تعلبیہ Faaa)) یوروشلم آرٹی چوک/	primary	-
+lines/FBR_0676_p05_L04.png	FBR_0676_p05	test_unseen		خرشوف شکر قتدیاں اور اسی قسم کی جڑیں اور گنٹھیاں جن میں	primary	-
+lines/FBR_0676_p05_L05.png	FBR_0676_p05	test_unseen		نشاستے اور انسولین کی بہت سی زیادہ مقد ارہو، تازہ،یخ بستہ، منجمند	primary	-
+lines/FBR_0676_p05_L06.png	FBR_0676_p05	test_unseen		یاخشک کردہ خواہ قاشیں کی گئی خواہ نہیں یا گولیوں کی صورت میں	primary	-
+lines/FBR_0676_p05_L07.png	FBR_0676_p05	test_unseen		ہوں؛ ساگودانہ کا گوFIIکوڈز 07-000اور	primary	-
+lines/FBR_0676_p05_L08.png	FBR_0676_p05	test_unseen		07-10-020 کے سوا)۔	primary	-
+lines/FBR_0676_p05_L09.png	FBR_0676_p05	test_unseen		ناریل، برازیلی مغز اور کاجو مغز تازہ یاخشک شدہ خواہ خول سے الگ	primary	-
+lines/FBR_0676_p05_L10.png	FBR_0676_p05	test_unseen		کر دپے گئے ہوں خواہ نہیں،خواہ چھلکا اتارا گیاہوخواہ نہیں۔	primary	-
+lines/FBR_0676_p05_L11.png	FBR_0676_p05	test_unseen		خول میں	primary	-
+lines/FBR_0676_p05_L12.png	FBR_0676_p05	test_unseen		خول سے الگ شدہ۔	primary	-
+lines/FBR_0676_p05_L13.png	FBR_0676_p05	test_unseen		چھالیا(چھالیا کی ڈلیاں)۔	primary	-
+lines/FBR_0676_p05_L14.png	FBR_0676_p05	test_unseen		کیلے بشمول بہشتی کیلے، تازہ یا خشک شدہ۔	primary	-
+lines/FBR_0676_p05_L15.png	FBR_0676_p05	test_unseen		کھجوریں، انجیریں، انناس، جگر ناشپاتیاں، امر وداور منگوسٹین۔	primary	-
+lines/FBR_0676_p05_L16.png	FBR_0676_p05	test_unseen		تازہ یا خشک شدہ (ماسو ائے FII کوڈز0810.1110،	primary	-
+lines/FBR_0676_p05_L17.png	FBR_0676_p05	test_unseen		0-00-200 اور 04-0.-20000	primary	-
+lines/FBR_0676_p05_L18.png	FBR_0676_p05	test_unseen		تازہ	primary	-
+lines/FBR_0676_p05_L19.png	FBR_0676_p05	test_unseen		خشک شدہ	primary	-
+lines/FBR_0676_p05_L20.png	FBR_0676_p05	test_unseen		ترشاوہ پھل، تازہ یا خشک شدہ (ماسو ائے FII کوڈز	primary	-
+lines/FBR_0676_p05_L21.png	FBR_0676_p05	test_unseen		05, 0.08-805-0000 اور 050050000 کے)-	primary	-
+lines/FBR_0676_p05_L22.png	FBR_0676_p05	test_unseen		سنترے /نار نگیاں	primary	-
+lines/FBR_0676_p05_L23.png	FBR_0676_p05	test_unseen		چکو ترے بشمول بڑے چکوترے۔	primary	-
+lines/FBR_0676_p05_L24.png	FBR_0676_p05	test_unseen		دیگر	primary	-
+lines/FBR_0676_p05_L25.png	FBR_0676_p05	test_unseen		خربوزے (بشمول تربوز)اور پپیتے( ارنڈ خربوزے) تازہ (ماسوائے	primary	-
+lines/FBR_0676_p05_L26.png	FBR_0676_p05	test_unseen		FII کوڈز 0800.01100 0800.-010	primary	-
+lines/FBR_0676_p05_L27.png	FBR_0676_p05	test_unseen		اور	primary	-
+lines/FBR_0676_p05_L28.png	FBR_0676_p05	test_unseen		0880.-200	primary	-
+lines/FBR_0676_p05_L29.png	FBR_0676_p05	test_unseen		پیتے( ارنڈ خربوزے)۔	primary	-
+lines/FBR_0676_p05_L30.png	FBR_0676_p05	test_unseen		سیب، ناشیاتیاں اور بہیاں، تازہ (ماسوائے FII کوڈ	primary	-
+lines/FBR_0676_p05_L31.png	FBR_0676_p05	test_unseen		088008000 کے)	primary	-
+lines/FBR_0676_p06_L01.png	FBR_0676_p06	test_unseen		28	primary	-
+lines/FBR_0676_p06_L02.png	FBR_0676_p06	test_unseen		خوبانیاں، چیریاں، آڑو(بشمول سفتالو)، آلوچے اور کالے بیر، تازہ	primary	-
+lines/FBR_0676_p06_L03.png	FBR_0676_p06	test_unseen		(ماسوائے FII کوڈز 08,0.080،09001-00 اور	primary	-
+lines/FBR_0676_p06_L04.png	FBR_0676_p06	test_unseen		0880.-000 کے)-	primary	-
+lines/FBR_0676_p06_L05.png	FBR_0676_p06	test_unseen		پائی چیریاں( پروونس سراسس)	primary	-
+lines/FBR_0676_p06_L06.png	FBR_0676_p06	test_unseen		آڑو(بشمول شفتالو)	primary	-
+lines/FBR_0676_p06_L07.png	FBR_0676_p06	test_unseen		دیگر پھل، تازہ(ماسوائے PII کوڈ088001000 کے)	primary	-
+lines/FBR_0676_p06_L08.png	FBR_0676_p06	test_unseen		پھل اور مغز، ان پکے یا بھاپ کاری کے ذریعے یا ابلے پانی میں پکائے	primary	-
+lines/FBR_0676_p06_L09.png	FBR_0676_p06	test_unseen		ہوئے، منجمند خواہ اضافی چینی یا میٹھا کرنے والے مادہ پر مشتمل	primary	-
+lines/FBR_0676_p06_L10.png	FBR_0676_p06	test_unseen		ہوں خواہ نہ ہوں(ماسو ائے PII کوڈ0001-0000	primary	-
+lines/FBR_0676_p06_L11.png	FBR_0676_p06	test_unseen		رس بھریاں، توت ،سیاہ توت، سرث توت ، سیاہ، سفید یاشرث منقے اور	primary	-
+lines/FBR_0676_p06_L12.png	FBR_0676_p06	test_unseen		چیریاں	primary	-
+lines/FBR_0676_p06_L13.png	FBR_0676_p06	test_unseen		سیب	primary	-
+lines/FBR_0676_p06_L14.png	FBR_0676_p06	test_unseen		املی	primary	-
+lines/FBR_0676_p06_L15.png	FBR_0676_p06	test_unseen		چیریاں	primary	-
+lines/FBR_0676_p06_L16.png	FBR_0676_p06	test_unseen		سیب	primary	-
+lines/FBR_0676_p06_L17.png	FBR_0676_p06	test_unseen		املی	primary	-
+lines/FBR_0676_p06_L18.png	FBR_0676_p06	test_unseen		چیریاں	primary	-
+lines/FBR_0676_p06_L19.png	FBR_0676_p06	test_unseen		صنوبریبادام (چلغوزہ)۔	primary	-
+lines/FBR_0676_p06_L20.png	FBR_0676_p06	test_unseen		آڑو( آڑو)	primary	-
+lines/FBR_0676_p06_L21.png	FBR_0676_p06	test_unseen		آلوچے( آلوجہ)	primary	-
+lines/FBR_0676_p06_L22.png	FBR_0676_p06	test_unseen		لیچیاں	primary	-
+lines/FBR_0676_p06_L23.png	FBR_0676_p06	test_unseen		کشمکش	primary	-
+lines/FBR_0676_p06_L24.png	FBR_0676_p06	test_unseen		دیگر	primary	-
+lines/FBR_0676_p06_L25.png	FBR_0676_p06	test_unseen		اس آب کے مغزون کے آمیزے یاخشک پھل۔	primary	-
+lines/FBR_0676_p06_L26.png	FBR_0676_p06	test_unseen		ترشاوہ پھلوں یا خربوزوں (بشمول تربوزوں) کے چھلکے تازہ، منجمند،	primary	-
+lines/FBR_0676_p06_L27.png	FBR_0676_p06	test_unseen		خشک شدہ یا عارضی طور پر نمکین محلول، گندھک کے پانی یا دیگر	primary	-
+lines/FBR_0676_p06_L28.png	FBR_0676_p06	test_unseen		محفوظ کنندہ محلولوں میں محفوظ کردہ۔	primary	-
+lines/FBR_0676_p07_L01.png	FBR_0676_p07	test_unseen		29	primary	-
+lines/FBR_0676_p07_L02.png	FBR_0676_p07	test_unseen		نہ تو پیلے ہوءے نہ پیسے ہوئے۔	primary	-
+lines/FBR_0676_p07_L03.png	FBR_0676_p07	test_unseen		گندم	primary	-
+lines/FBR_0676_p07_L04.png	FBR_0676_p07	test_unseen		دیگر گندم	primary	-
+lines/FBR_0676_p07_L05.png	FBR_0676_p07	test_unseen		گندم کا آٹا	primary	-
+lines/FBR_0676_p07_L06.png	FBR_0676_p07	test_unseen		میدہ	primary	-
+lines/FBR_0676_p07_L07.png	FBR_0676_p07	test_unseen		دلیہ	primary	-
+lines/FBR_0676_p07_L08.png	FBR_0676_p07	test_unseen		جوین ک کے پ ھہانیواں بلابھونی یا بصورت دیگر یکائی ہوگی۔	primary	-
+lines/FBR_0676_p07_L09.png	FBR_0676_p07	test_unseen		خواہ خول اتارا گیاہوخو اہ نہیں یاخو اہ ٹوٹی ہوئی ہوخو اہ نہ ہو۔	primary	-
+lines/FBR_0676_p07_L10.png	FBR_0676_p07	test_unseen		پان کے پتے۔	primary	-
+lines/FBR_0676_p07_L11.png	FBR_0676_p07	test_unseen		ماجرین، حیوانی یا نبا تاتی چہرہ )چکنائیوں / چربیوں) یا روغنوں	primary	-
+lines/FBR_0676_p07_L12.png	FBR_0676_p07	test_unseen		(تیلوں) کے خوردنی آمیزے یا تیار اشیاء یا اس باب کی مختلف	primary	-
+lines/FBR_0676_p07_L13.png	FBR_0676_p07	test_unseen		چکنائیوں یا روغنوں (تیلو) کی کسریں، ہیڈنگ (مد)16.SC کی	primary	-
+lines/FBR_0676_p07_L14.png	FBR_0676_p07	test_unseen		خوردنی چکنائیوں یاروغنوں(تیلوں)یا اُن کی کسروں کے علاوہ۔	primary	-
+lines/FBR_0676_p07_L15.png	FBR_0676_p07	test_unseen		دیگر تیارشدہ یا محفوظ کردہ گوشت، گوشت کے ناکارہ اجزاء یاخون	primary	-
+lines/FBR_0676_p07_L16.png	FBR_0676_p07	test_unseen		تیارشدہ یا محفوظ کردہ مچھلی؛ بیضہ ماہی اچاریا مچھلی کے انڈوں سے تیار	primary	-
+lines/FBR_0676_p07_L17.png	FBR_0676_p07	test_unseen		کردہ بیضہ ماہی اچار کے متبادلات۔	primary	-
+lines/FBR_0676_p07_L18.png	FBR_0676_p07	test_unseen		قشری/خولد ار جانور، گھونگھے اور دیگر غیر فقاریہ/بے ریڑھ جانور	primary	-
+lines/FBR_0676_p07_L19.png	FBR_0676_p07	test_unseen		تیارشدہ یا محفوظ کردہ۔	primary	-
+lines/FBR_0676_p07_L20.png	FBR_0676_p07	test_unseen		گنے یاچقندر کی چینی اور کیمیائی طور پرخالص کھانڈ، ٹھوس حالت میں	primary	-
+lines/FBR_0676_p07_L21.png	FBR_0676_p07	test_unseen		(ماسوائے FII کوڈز 119119110، 19931-10 اور	primary	-
+lines/FBR_0676_p07_L22.png	FBR_0676_p07	test_unseen		1798.9810 کے)	primary	-
+lines/FBR_0676_p07_L23.png	FBR_0676_p07	test_unseen		چینی کی مٹھائی(بشمول سفید چاکلیٹ)جو کو کو پر مشتمل نہ ہو۔	primary	-
+lines/FBR_0676_p07_L24.png	FBR_0676_p07	test_unseen		کو کو پیسٹ، خو اہ اس سے چکنائی خارج کی گئی خواہ نہیں۔	primary	-
+lines/FBR_0676_p07_L25.png	FBR_0676_p07	test_unseen		کو کو مکھن، چکنائی اور روغنی(تیل)۔	primary	-
+lines/FBR_0676_p07_L26.png	FBR_0676_p07	test_unseen		کو کو پاؤڈر، جس میں اضافی چینی یا دیگر میٹھا کرنے والا مادہ شامل نہ	primary	-
+lines/FBR_0676_p07_L27.png	FBR_0676_p07	test_unseen		ہو۔	primary	-
+lines/FBR_0676_p08_L01.png	FBR_0676_p08	test_unseen		30	primary	-
+lines/FBR_0676_p08_L02.png	FBR_0676_p08	test_unseen		چاکلیٹ اور کو کو پر مشتمل دیگر تیار غذ ائی اشیاء ماسو ائے FII کو	primary	-
+lines/FBR_0676_p08_L03.png	FBR_0676_p08	test_unseen		18-0.-220 کے)-	primary	-
+lines/FBR_0676_p08_L04.png	FBR_0676_p08	test_unseen		حذف شدہ]	primary	-
+lines/FBR_0676_p08_L05.png	FBR_0676_p08	test_unseen		 حذف شدہ]	primary	-
+lines/FBR_0676_p08_L06.png	FBR_0676_p08	test_unseen		شعیرہ (مالٹ) کالب است، آٹے، دلیے، موٹے آٹے، نشاستے یا	primary	-
+lines/FBR_0676_p08_L07.png	FBR_0676_p08	test_unseen		مالٹ کے لب /ست سے تیار کر دہ خوردنی اشیاء جو کو کو پر مشتمل نہ	primary	-
+lines/FBR_0676_p08_L08.png	FBR_0676_p08	test_unseen		ہوں یا کو کو کے وزن کے لحاظ سے 4 سے کم پر مشتمل ہوں، جس	primary	-
+lines/FBR_0676_p08_L09.png	FBR_0676_p08	test_unseen		کا شمارکلی طور پر چکنائی کے اخراج کی بنیاد پر کیا جائے گا، جن کی کہیں	primary	-
+lines/FBR_0676_p08_L10.png	FBR_0676_p08	test_unseen		اور صراحت نہ کی گئی یا کہیں اور شامل نہ ہوں؛ ہیڈنگز (مدوں)	primary	-
+lines/FBR_0676_p08_L11.png	FBR_0676_p08	test_unseen		04.01یا44004 کی گڈز/ اشیاء کی تیارغذ ائی اشیاء/ مرکبات جو کو	primary	-
+lines/FBR_0676_p08_L12.png	FBR_0676_p08	test_unseen		کو پر مشتمل نہ ہوں یا کو کو کے وزن کے لحاظ 54 سے کم پر مشتمل	primary	-
+lines/FBR_0676_p08_L13.png	FBR_0676_p08	test_unseen		ہوں جس کا شمار کلی طور پر چکنائی کے اخر اج کی بنیاد پر کیا جائے گا،	primary	-
+lines/FBR_0676_p08_L14.png	FBR_0676_p08	test_unseen		جن کو کہیں اور صراحت نہ کی گئی یا کہیں اور شامل نہ ہوں(ماسو ائے	primary	-
+lines/FBR_0676_p08_L15.png	FBR_0676_p08	test_unseen		FBtکوڈز 11901900 اور 11-01-200 کے)-	primary	-
+lines/FBR_0676_p08_L16.png	FBR_0676_p08	test_unseen		پاستا (فتیری آٹا) خواہ یکاہوا ہو خواہ نہ ہو یا بھرا ہویانہ ہو(گوشت یا	primary	-
+lines/FBR_0676_p08_L17.png	FBR_0676_p08	test_unseen		دیگر اشیاء سے)یا خواہ بصورت دیگر تیار شدہ ہو مثلا" سپیگٹی،	primary	-
+lines/FBR_0676_p08_L18.png	FBR_0676_p08	test_unseen		میکرونی، نوڈلز، لاسانے (چوزی سویوں کی طرح کے آٹے کے	primary	-
+lines/FBR_0676_p08_L19.png	FBR_0676_p08	test_unseen		لچھے)، نو کی، ریوپولی (فتیری آٹے کے قیمے کے سموسے)، کینے لونی	primary	-
+lines/FBR_0676_p08_L20.png	FBR_0676_p08	test_unseen		(فتیری آٹے کی قیمہ یا سبزی بھری ٹکیاں)، کاؤس کس، خواہ تیار	primary	-
+lines/FBR_0676_p08_L21.png	FBR_0676_p08	test_unseen		شدہ ہوخواہ نہ ہو۔	primary	-
+lines/FBR_0676_p08_L22.png	FBR_0676_p08	test_unseen		اناجوں یا اناجوں کی مصنوعات کو پھلانے یا بھوننے کے ذریعے تیار	primary	-
+lines/FBR_0676_p08_L23.png	FBR_0676_p08	test_unseen		کردہ غذ ائیں (مثلاً کارن فلیکس) اناج (مکئی)(مکئی کا بھٹہ کے علاوہ)	primary	-
+lines/FBR_0676_p08_L24.png	FBR_0676_p08	test_unseen		دانے کی صورت میں یا فلیکس کی صورت میں مختلف عملوں سے	primary	-
+lines/FBR_0676_p08_L25.png	FBR_0676_p08	test_unseen		گزارے ہوئے دانے ( آٹے، دلیوں اور موٹے آٹے کے علاوہ)	primary	-
+lines/FBR_0676_p08_L26.png	FBR_0676_p08	test_unseen		پہلے سے تیارشدہ یا بصورت دیگر تیارشدہ جن کی کہیں اور صراحت	primary	-
+lines/FBR_0676_p08_L27.png	FBR_0676_p08	test_unseen		نہ کی گئی یا کہیں اور شامل نہ ہوں۔	primary	-
+lines/FBR_0676_p08_L28.png	FBR_0676_p08	test_unseen		ڈبل روٹی، پیسٹری، کیکس، بسکٹس اور بیکر کی دیگر چزیں، خواہ کو کو	primary	-
+lines/FBR_0676_p08_L29.png	FBR_0676_p08	test_unseen		پر مشتمل ہوں خواہ نہ ہوں؛ تقریبات کے لیے ویفرز، ایک قسم کے	primary	-
+lines/FBR_0676_p08_L30.png	FBR_0676_p08	test_unseen		خالی خول جو ادویاتی استعمال کے لیے موزوں ہوں، مہر لگانے کے	primary	-
+lines/FBR_0676_p09_L01.png	FBR_0676_p09	test_unseen		31	primary	-
+lines/FBR_0676_p09_L02.png	FBR_0676_p09	test_unseen		لیے مستعمل ٹکیاں(ویفرز) خوردنی دھانی/ چاولی کاغذ اور اسی طرح	primary	-
+lines/FBR_0676_p09_L03.png	FBR_0676_p09	test_unseen		کی مصنوعات۔	primary	-
+lines/FBR_0676_p09_L04.png	FBR_0676_p09	test_unseen		سبزیاں، پھل، مغز اور پودوں کے دیگر خوردنی حصے، سر کے یا سر	primary	-
+lines/FBR_0676_p09_L05.png	FBR_0676_p09	test_unseen		کے تیز اب کے ذریعے تیارکر دہ یا محفوظ کردہ۔	primary	-
+lines/FBR_0676_p09_L06.png	FBR_0676_p09	test_unseen		سر کے یا سر کے تیز اب کی بجائے دیگر طور پر تیار کردہ یا محفوظ	primary	-
+lines/FBR_0676_p09_L07.png	FBR_0676_p09	test_unseen		ٹماٹر۔	primary	-
+lines/FBR_0676_p09_L08.png	FBR_0676_p09	test_unseen		سر کے یاسر کے تیز اب کی بجائے دیگر طور پر تیار کر دہ یا محفوظ کردہ	primary	-
+lines/FBR_0676_p09_L09.png	FBR_0676_p09	test_unseen		کھمبیاں اور ترفاسیں/ دنبلان۔	primary	-
+lines/FBR_0676_p09_L10.png	FBR_0676_p09	test_unseen		سر کے یاسر کے تیز اب کی بجائے دیگر طور پر تیار کر دہ یا محفوظ کردہ	primary	-
+lines/FBR_0676_p09_L11.png	FBR_0676_p09	test_unseen		دیگر سبزیاں۔	primary	-
+lines/FBR_0676_p09_L12.png	FBR_0676_p09	test_unseen		منجمند، ہیڈنگ (مد202.26 کی مصنوعات کے علاوہ	primary	-
+lines/FBR_0676_p09_L13.png	FBR_0676_p09	test_unseen		سر کے یاسر کے تیز اب کی بجائے دیگر طور پر تیار کر دہ یا محفوظ کردہ	primary	-
+lines/FBR_0676_p09_L14.png	FBR_0676_p09	test_unseen		دیگر سبزیاں منجمند نہ کی ہوئی، ہیڈنگ (مد20,.26 کی مصنوعات	primary	-
+lines/FBR_0676_p09_L15.png	FBR_0676_p09	test_unseen		کے علاوہ۔	primary	-
+lines/FBR_0676_p09_L16.png	FBR_0676_p09	test_unseen		سبزیاں، پھل، مغز، پھل کا چھلکا اور یودوں کے دیگر حصے چینی	primary	-
+lines/FBR_0676_p09_L17.png	FBR_0676_p09	test_unseen		(خشک شدہ،جمی ہوئی یا دانے دار) کے ذریعے محفوظ کردہ۔	primary	-
+lines/FBR_0676_p09_L18.png	FBR_0676_p09	test_unseen		جام، فروٹ جیلیز، مارملیڈز، پھل یا مغز کی پوری اور پھل یا مغز کے	primary	-
+lines/FBR_0676_p09_L19.png	FBR_0676_p09	test_unseen		پیٹس، یکانے کے ذریعے حاصل کر دہ، خو اہ اضافی چینی یا میٹھا کرنے	primary	-
+lines/FBR_0676_p09_L20.png	FBR_0676_p09	test_unseen		والے مادہ پر مشتمل ہوں خواہ نہ ہوں۔	primary	-
+lines/FBR_0676_p09_L21.png	FBR_0676_p09	test_unseen		پھل، مغز اور یپودوں کے دیگر خوردنی حصے، بصورت دیگر تیار کر دہ یا	primary	-
+lines/FBR_0676_p09_L22.png	FBR_0676_p09	test_unseen		محفوظ کردہ خواہ اضافی چینی، دیگر میٹھا کرنے والے مادہ یاسپرٹ پر	primary	-
+lines/FBR_0676_p09_L23.png	FBR_0676_p09	test_unseen		مشتمل ہوں خواہ نہ ہوں جن کی کہیں اور صراحت نہ کی گئی ہو یا	primary	-
+lines/FBR_0676_p09_L24.png	FBR_0676_p09	test_unseen		کہیں اور شامل نہ ہوں (ماسو ائے PII کوڈ 220000020 کے)-	primary	-
+lines/FBR_0676_p09_L25.png	FBR_0676_p09	test_unseen		انناس	primary	-
+lines/FBR_0676_p09_L26.png	FBR_0676_p09	test_unseen		پھلوں کے جوس /رس (بشمول انگور کا شیرہ) اور سبزیوں کے	primary	-
+lines/FBR_0676_p09_L27.png	FBR_0676_p09	test_unseen		جوس/ رس، بے خمیر (غیرخمیر شدہ) اور اضافی سپرٹ پر مشتمل نہ	primary	-
+lines/FBR_0676_p09_L28.png	FBR_0676_p09	test_unseen		ہو۔ خواہ اضافی چینی یا میٹھا کرنے والے دیگرمادہ پر مشتمل ہوخواہ نہ	primary	-
+lines/FBR_0676_p09_L29.png	FBR_0676_p09	test_unseen		ہمو۔	primary	-
+lines/FBR_0676_p09_L30.png	FBR_0676_p09	test_unseen		کافی، چائے یا پیرا گوئے چائے کے لب /ستت، عرق اور جوہر اور	primary	-
+lines/FBR_0676_p10_L01.png	FBR_0676_p10	test_unseen		32	primary	-
+lines/FBR_0676_p10_L02.png	FBR_0676_p10	test_unseen		ان مصنوعات کی بنیاد پر یا کافی، چائے یا پیرا گوئے چائے کی ہر مبنی	primary	-
+lines/FBR_0676_p10_L03.png	FBR_0676_p10	test_unseen		تیار اشیاء/ مرکبات: بھونی ہوئی چکوری (بیخ کاسنی) اور دیگر بھونے	primary	-
+lines/FBR_0676_p10_L04.png	FBR_0676_p10	test_unseen		ہوئے کافی کے متبادلات اور اُن کے لب/ست، عرق اور جوہر	primary	-
+lines/FBR_0676_p10_L05.png	FBR_0676_p10	test_unseen		(ماسو ائے PIIکوڈ21111110 کے)-	primary	-
+lines/FBR_0676_p10_L06.png	FBR_0676_p10	test_unseen		انسٹنٹ کافی، کثیر مقدار میں۔	primary	-
+lines/FBR_0676_p10_L07.png	FBR_0676_p10	test_unseen		ساسینز (چٹنیاں) اور اس مقصد کے لیے تیار اشیاء/مربات؛	primary	-
+lines/FBR_0676_p10_L08.png	FBR_0676_p10	test_unseen		مختلف الا جزا مسالہ جات اور گرم مسالحے؛سرسوں ورائی وغیرہ کا	primary	-
+lines/FBR_0676_p10_L09.png	FBR_0676_p10	test_unseen		آٹا، موٹا آٹا تیارسرسوں ورائی وغیرہ۔	primary	-
+lines/FBR_0676_p10_L10.png	FBR_0676_p10	test_unseen		سوپس(یخنیاں) اور شوربے(براتھس) اور اس مقصد کے لیے تیار	primary	-
+lines/FBR_0676_p10_L11.png	FBR_0676_p10	test_unseen		اشیاء/ مرکبات؛ یکجان کردہ مختلف العناصر/مختلف الاجز اتیار غذائی	primary	-
+lines/FBR_0676_p10_L12.png	FBR_0676_p10	test_unseen		اشیاء /مرکبات۔	primary	-
+lines/FBR_0676_p10_L13.png	FBR_0676_p10	test_unseen		آئس کریم اور دیگر خوردنی آئس، خواہ کوکو پر مشتمل ہوں خواہ نہ	primary	-
+lines/FBR_0676_p10_L14.png	FBR_0676_p10	test_unseen		ہوں	primary	-
+lines/FBR_0676_p10_L15.png	FBR_0676_p10	test_unseen		غذائی تیار اشیاء/ مرکبات، جن کی کہیں اور صراحت نہ کی گئی یا	primary	-
+lines/FBR_0676_p10_L16.png	FBR_0676_p10	test_unseen		کہیں اور شامل نہ ہوں (ماسو ائے PII کوڈز 212000-00 اور	primary	-
+lines/FBR_0676_p10_L17.png	FBR_0676_p10	test_unseen		20-000200 کے)-	primary	-
+lines/FBR_0676_p10_L18.png	FBR_0676_p10	test_unseen		پانی بشمول قدرتی یا مصنوعی معدنی پانی اور گیس آمیزیانی(سوڈاواٹر)	primary	-
+lines/FBR_0676_p10_L19.png	FBR_0676_p10	test_unseen		نہ تو اضافی چیزیا میٹھا کرنے والے دیگر میٹھے مادہ پر مشتمل نہ ہی ذائقہ	primary	-
+lines/FBR_0676_p10_L20.png	FBR_0676_p10	test_unseen		آمیز/ ڈائقہ دار ہو؛ آئسن (مصنوعی برف) اور سنو (قدرتی	primary	-
+lines/FBR_0676_p10_L21.png	FBR_0676_p10	test_unseen		برف)-	primary	-
+lines/FBR_0676_p10_L22.png	FBR_0676_p10	test_unseen		یانی بشمول قدرتی یا مصنوعی معدنی یانی اور گیس آمیزیانی(سوڈاواٹر)	primary	-
+lines/FBR_0676_p10_L23.png	FBR_0676_p10	test_unseen		اضافی چینی یا میٹھا کرنے والے مادہ پر مشتمل ہویا ذائقہ آمیز/ ذائقہ	primary	-
+lines/FBR_0676_p10_L24.png	FBR_0676_p10	test_unseen		دار ہو اور دیگر غیر الکو حلی مشروبات، جن میں ہیڈنگ (مد)	primary	-
+lines/FBR_0676_p10_L25.png	FBR_0676_p10	test_unseen		20019 کے پھلوں پاسبزیوں کے جوس / رس شامل نہیں۔	primary	-
+lines/FBR_0676_p10_L26.png	FBR_0676_p10	test_unseen		کتے یابلی کی خوراک، پرچون فروخت کے لیے پیش کر دہ۔	primary	-
+lines/FBR_0676_p10_L27.png	FBR_0676_p10	test_unseen		تمبا کو، جزوی یا کلی طور پربے ڈنڈی/بے ڈنٹھل۔	primary	-
+lines/FBR_0676_p10_L28.png	FBR_0676_p10	test_unseen		سیگار، چرٹ، چھوٹے پتلے سگار اور سگریٹس، تمباکو کے یا تمبا کو کے	primary	-
+lines/FBR_0676_p10_L29.png	FBR_0676_p10	test_unseen		متبادلات کے۔	primary	-
+lines/FBR_0676_p10_L30.png	FBR_0676_p10	test_unseen		دیگر مصنوعہ/ تیار کردہ تمبا کو اور مصنوعہ /تیار کردہ تمبا کو	primary	-
+lines/FBR_0677_p01_L01.png	FBR_0677_p01	test_unseen		21	primary	-
+lines/FBR_0677_p01_L02.png	FBR_0677_p01	test_unseen		وزارت مالیاحکو، ریو نیو اور اقتصادی امور	primary	-
+lines/FBR_0677_p01_L03.png	FBR_0677_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0677_p01_L04.png	FBR_0677_p01	test_unseen		اسلام آباد،16 اکتوبر،2018	primary	-
+lines/FBR_0677_p01_L05.png	FBR_0677_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0677_p01_L06.png	FBR_0677_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0677_p01_L07.png	FBR_0677_p01	test_unseen		5o./6/81/208- کسٹمز ایکٹ، HCS999 بابت 1969) کی دفعہ 18 کی ذیلی دفعہ(5) کے تحت حاصل	primary	-
+lines/FBR_0677_p01_L08.png	FBR_0677_p01	test_unseen		اختیارات بروئے کار لاتے ہوئے،وفاقی حکومت ہدایت کرتی ہے کہ اس کے نوٹیفکیشن نمبر So.R/882.18	primary	-
+lines/FBR_0677_p01_L09.png	FBR_0677_p01	test_unseen		مورخہ24- مئی2018ء کی دفعہ18 کی ذیلی دفعہ(5) میں درج ذیل ترمیم کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0677_p01_L10.png	FBR_0677_p01	test_unseen		مذکورہ بالا نوٹیفکیشن میں،۔	primary	-
+lines/FBR_0677_p01_L11.png	FBR_0677_p01	test_unseen		()) شق (iii) میں، اعد اد“5,,,.51“ سے پہلے اعد اد55555000“شامل کیے جائیں گے: اور	primary	-
+lines/FBR_0677_p01_L12.png	FBR_0677_p01	test_unseen		())شق (vii) کی ذیلی())کو درج ذیل سے بدل دیا جائے گا،یعنی:۔	primary	-
+lines/FBR_0677_p01_L13.png	FBR_0677_p01	test_unseen		"O) جدول۸) کا نمبر شمار 29تا 1، 56 تا85، 109 تا1111115 تا126، 118 تا 155 اور	primary	-
+lines/FBR_0677_p01_L14.png	FBR_0677_p01	test_unseen		117 تا119، جدول 3 کا نمبر شمار 4 تا1119 تا 14، 19 تا 21 اور حصہ vii کی جدول-C نمبر شمار	primary	-
+lines/FBR_0677_p01_L15.png	FBR_0677_p01	test_unseen		1 تا14-4	primary	-
+lines/FBR_0677_p01_L16.png	FBR_0677_p01	test_unseen		[C.No.1(1)2-15-CB]	fallback	A'
+lines/FBR_0677_p01_L17.png	FBR_0677_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0677_p01_L18.png	FBR_0677_p01	test_unseen		(محمد زاہد)	primary	-
+lines/FBR_0677_p01_L19.png	FBR_0677_p01	test_unseen		ایڈیشنل سیکریٹری	primary	-
+lines/FBR_0678_p01_L01.png	FBR_0678_p01	test_unseen		22	primary	-
+lines/FBR_0678_p01_L02.png	FBR_0678_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0678_p01_L03.png	FBR_0678_p01	test_unseen		وزارت مالیات، ریونیو اور اقتصادی امور	primary	-
+lines/FBR_0678_p01_L04.png	FBR_0678_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0678_p01_L05.png	FBR_0678_p01	test_unseen		اسلام آباد،18- اکتوبر،2018	primary	-
+lines/FBR_0678_p01_L06.png	FBR_0678_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0678_p01_L07.png	FBR_0678_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0678_p01_L08.png	FBR_0678_p01	test_unseen		5o./D/810208- کسٹمز ایکٹ، PCS9999 بابت 1969) کی دفعہ 19 کی ذیلی دفعہ(5) کے تحت حاصل	primary	-
+lines/FBR_0678_p01_L09.png	FBR_0678_p01	test_unseen		اختیارات بروئے کار لاتے ہوئے، وفاقی حکومت ہد ایت کرتی ہے کہ اس کے نوٹیفکیشن نمبر 5,G/8.2206،	primary	-
+lines/FBR_0678_p01_L10.png	FBR_0678_p01	test_unseen		مورخہ5۔جون2006ء میں درج ذیل مزید ترمیم کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0678_p01_L11.png	FBR_0678_p01	test_unseen		مذکورہ بالا نوٹیفکیشن میں، جدول میں، کالم(1) میں نمبر شمار 5 کے سامنے کالم6 میں ، شق (iv) میں، لفظ " پائپوں " کے بعد	primary	-
+lines/FBR_0678_p01_L12.png	FBR_0678_p01	test_unseen		درج ذیل شامل کیا جائے گا، یعنی:۔	primary	-
+lines/FBR_0678_p01_L13.png	FBR_0678_p01	test_unseen		"ماسوائے آٹو پرزہ جات، بائیسکل پرزہ جات اور فرنیچر کے سیلز ٹیکس تیارکنند گان کے لیے/ کے	primary	-
+lines/FBR_0678_p01_L15.png	FBR_0678_p01	test_unseen		[C.No.1(4)Tar-111/2016]	fallback	A'
+lines/FBR_0678_p01_L16.png	FBR_0678_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0678_p01_L17.png	FBR_0678_p01	test_unseen		(محمد زاہد)	primary	-
+lines/FBR_0678_p01_L18.png	FBR_0678_p01	test_unseen		ایڈیشنل سیکریٹری	primary	-
+lines/FBR_0679_p01_L01.png	FBR_0679_p01	test_unseen		19	primary	-
+lines/FBR_0679_p01_L02.png	FBR_0679_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0679_p01_L03.png	FBR_0679_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0679_p01_L04.png	FBR_0679_p01	test_unseen		فیڈرل بورڈ آف ریونیو	primary	-
+lines/FBR_0679_p01_L05.png	FBR_0679_p01	test_unseen		اسلام آباد،20-جون،2019	primary	-
+lines/FBR_0679_p01_L06.png	FBR_0679_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0679_p01_L07.png	FBR_0679_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0679_p01_L08.png	FBR_0679_p01	test_unseen		o/D/1019- کسٹمز ایکٹ،HS999 بابت1969) کی دفعہ 219 کے تحت حاصل اختیارات بروئے	primary	-
+lines/FBR_0679_p01_L09.png	FBR_0679_p01	test_unseen		کار لاتے ہوئے، فیڈرل بورڈ آف ریونیو ہدایت کر تاہے کہ کسٹمز قواعد ، 2001 میں درج ذیل مزید تر امیم کی جائیں گی،	primary	-
+lines/FBR_0679_p01_L10.png	FBR_0679_p01	test_unseen		یعنی:۔	primary	-
+lines/FBR_0679_p01_L11.png	FBR_0679_p01	test_unseen		مذکورہ بالاقواعد میں،۔	primary	-
+lines/FBR_0679_p01_L12.png	FBR_0679_p01	test_unseen		(i)	primary	-
+lines/FBR_0679_p01_L13.png	FBR_0679_p01	test_unseen		قاعدہ992 میں،	primary	-
+lines/FBR_0679_p01_L14.png	FBR_0679_p01	test_unseen		()) شق (vii) میں، آخر میں لفظ " اور "حذف کر دیا جائے گا؛	primary	-
+lines/FBR_0679_p01_L15.png	FBR_0679_p01	test_unseen		(i) شق (iii) میں ، فل سٹاپ(وقف کامل) کو نیم علامت وقف اور لفظ " اور" سے بدل دیا جائے گا؛	primary	-
+lines/FBR_0679_p01_L16.png	FBR_0679_p01	test_unseen		اور	primary	-
+lines/FBR_0679_p01_L17.png	FBR_0679_p01	test_unseen		()) شق (vii)) کے بعد درج ذیل نئی شق کا اضافہ کیا جائے گا، یعنی:۔	primary	-
+lines/FBR_0679_p01_L18.png	FBR_0679_p01	test_unseen		(ii) صنعتی مد اخل( ان پٹ) جس کی منظوری SoRD/2308، مورخہ -9-25	primary	-
+lines/FBR_0679_p01_L19.png	FBR_0679_p01	test_unseen		2008 کے قاعدہ (20) کے مخصوص مفہوم میں کلیکٹر کی جانب سے تجزیہ سرٹیفکیٹ	primary	-
+lines/FBR_0679_p01_L20.png	FBR_0679_p01	test_unseen		میں دی گئی ہو۔	primary	-
+lines/FBR_0679_p01_L21.png	FBR_0679_p01	test_unseen		قاعدہ 593 میں، فقرہٴ شرطیہ اور عدد اور بریکٹ viii)“ کے بعد لفظ، عدد اور بریکٹ " اور (Fi"	primary	-
+lines/FBR_0679_p01_L22.png	FBR_0679_p01	test_unseen		(ii)	primary	-
+lines/FBR_0679_p01_L23.png	FBR_0679_p01	test_unseen		شامل کیا جائے گا۔	primary	-
+lines/FBR_0679_p01_L24.png	FBR_0679_p01	test_unseen		[C.No.1(11)/L&P/2018]	fallback	A'
+lines/FBR_0679_p01_L25.png	FBR_0679_p01	test_unseen		یک داری (م نوان وطر یزہ کار)	primary	-
+lines/FBR_0680_p01_L01.png	FBR_0680_p01	test_unseen		10	primary	-
+lines/FBR_0680_p01_L02.png	FBR_0680_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0680_p01_L03.png	FBR_0680_p01	test_unseen		وزارت مالیات، اقتصا دیات، شماریات اور ریونیو	primary	-
+lines/FBR_0680_p01_L04.png	FBR_0680_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0680_p01_L05.png	FBR_0680_p01	test_unseen		اسلام آباد،4۔جولائی،2019	primary	-
+lines/FBR_0680_p01_L06.png	FBR_0680_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0680_p01_L07.png	FBR_0680_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0680_p01_L08.png	FBR_0680_p01	test_unseen		So/D/1/219ہ کسٹمز ایکٹ، HB69999 بابت 1969) کی دفعہ 19 پڑھیے بشمول سیلز ٹیکس،1990 کی دفعہ	primary	-
+lines/FBR_0680_p01_L09.png	FBR_0680_p01	test_unseen		3 کی ذیلی دفعہ(2) کی شق ()) کے تحت حاصل اختیارات بروئے کار لاتے ہوئے، وفاقی حکومت ہدایت کرتی ہے کہ اس	primary	-
+lines/FBR_0680_p01_L10.png	FBR_0680_p01	test_unseen		کے نوٹیفکیشن نمبر So.RD/814 ، مورخہ 7- اگست، 2014 میں درج ذیل مزید ترمیم کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0680_p01_L11.png	FBR_0680_p01	test_unseen		مذکورہ بالا نوٹیفکیشن میں ہیڈنگ مشقوں (2،(1) اور (20) کے حوالے سے شرائط کے تحت، شرط (iii) میں پہلی بار	primary	-
+lines/FBR_0680_p01_L12.png	FBR_0680_p01	test_unseen		وقوع ہونے والے لفظ اور کاما "ویسلز" (جہازوں)، کے بعد الفاظ، حروف اور کاما"تلاش کار اور پید اواری ، اُن کے	primary	-
+lines/FBR_0680_p01_L13.png	FBR_0680_p01	test_unseen		ٹھیکیداروں اور خدمات کمپنیوں کی جانب سے آف شور (بیرون ملکی) پراجیکٹس کے درآمد کردہ ویسلز (جہاز) جن کی	primary	-
+lines/FBR_0680_p01_L14.png	FBR_0680_p01	test_unseen		ریگولیٹری اتھارٹی کی جانب سے باضابطہ طور پر تصدیق کی گئی ہو کہ درآمدات خالصتاً آف شور(بیرونی ملکی)پراجیکٹس کے	primary	-
+lines/FBR_0680_p01_L15.png	FBR_0680_p01	test_unseen		لیے ہیں "، شامل کیے جائیں گے۔	primary	-
+lines/FBR_0680_p01_L16.png	FBR_0680_p01	test_unseen		[C.No.1(15)Mach/2004]	fallback	A'
+lines/FBR_0680_p01_L17.png	FBR_0680_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0680_p01_L18.png	FBR_0680_p01	test_unseen		(محمد سلیم میمن)	primary	-
+lines/FBR_0680_p01_L19.png	FBR_0680_p01	test_unseen		سیکریٹری(تعمیل / نفاذورابطہ کاری)	primary	-
+lines/FBR_0681_p01_L01.png	FBR_0681_p01	test_unseen		18	primary	-
+lines/FBR_0681_p01_L02.png	FBR_0681_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0681_p01_L03.png	FBR_0681_p01	test_unseen		وزارت مالیات، اقتصادی امور، شماریات اور ریونیو	primary	-
+lines/FBR_0681_p01_L04.png	FBR_0681_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0681_p01_L05.png	FBR_0681_p01	test_unseen		اسلام آباد،11۔ فروری،2019	primary	-
+lines/FBR_0681_p01_L06.png	FBR_0681_p01	test_unseen		نوٹیفکیشن 	primary	-
+lines/FBR_0681_p01_L07.png	FBR_0681_p01	test_unseen		So/1/1019- کسٹمز ایکٹ، HCS999 بابت 1969) کی دفعہ 18 کی ذیلی دفعہ (5) کے تحت حاصل	primary	-
+lines/FBR_0681_p01_L08.png	FBR_0681_p01	test_unseen		اختیارات بروئے کار لاتے ہوئے،وفاقی حکومت ہدایت کرتی ہے کہ اس کے نوٹیفکیشن نمبر So.RD/8820218،	primary	-
+lines/FBR_0681_p01_L09.png	FBR_0681_p01	test_unseen		مورخہ24- مئی2018ء میں درج ذیل مزید ترمیم کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0681_p01_L10.png	FBR_0681_p01	test_unseen		مذکورہ الا نوٹیفکیشن میں،۔	primary	-
+lines/FBR_0681_p01_L11.png	FBR_0681_p01	test_unseen		(i) شق (iii)، کے بعد درج ذیل نئی شق شامل کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0681_p01_L12.png	FBR_0681_p01	test_unseen		(FiiiFooکوڈ نمبر 29900000، 212.2020 2912.2220، 2999.-10، 3/0.1200،	primary	-
+lines/FBR_0681_p01_L13.png	FBR_0681_p01	test_unseen		3322.22000382.222003/.110،3/2.200،30/2.1210،3088.000	primary	-
+lines/FBR_0681_p01_L14.png	FBR_0681_p01	test_unseen		3344.480، 3551.1010، 3888.83000 33-0022000 4880.10100	primary	-
+lines/FBR_0681_p01_L15.png	FBR_0681_p01	test_unseen		4490.00000	primary	-
+lines/FBR_0681_p01_L16.png	FBR_0681_p01	test_unseen		8880.22820202002200 09960.-600	primary	-
+lines/FBR_0681_p01_L17.png	FBR_0681_p01	test_unseen		(iii) شقvii، میں ذیلی شق(C) میں الفاظ "حصہ :ii" کے بعد الفاظ " اور حصہ iiii" کا اضافہ کیا جائے گا۔	primary	-
+lines/FBR_0681_p01_L18.png	FBR_0681_p01	test_unseen		2-یہ نوٹیفکیشن 31مارچ،2019 پر اورسے نافذ العمل ہو گا۔	primary	-
+lines/FBR_0681_p01_L19.png	FBR_0681_p01	test_unseen		[C.No.1(1)/2015-CB]	fallback	A'
+lines/FBR_0681_p01_L20.png	FBR_0681_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0681_p01_L21.png	FBR_0681_p01	test_unseen		(ا کٹر جواد اویس آنا 55	primary	-
+lines/FBR_0682_p01_L01.png	FBR_0682_p01	test_unseen		13	primary	-
+lines/FBR_0682_p01_L02.png	FBR_0682_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0682_p01_L03.png	FBR_0682_p01	test_unseen		وزارت مالیات، اقتصا دیات، ریونیو و شماریات	primary	-
+lines/FBR_0682_p01_L04.png	FBR_0682_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0682_p01_L05.png	FBR_0682_p01	test_unseen		اسلام آباد، 11۔ فروری،2019	primary	-
+lines/FBR_0682_p01_L06.png	FBR_0682_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0682_p01_L07.png	FBR_0682_p01	test_unseen		(کسٹمز)	primary	-
+lines/FBR_0682_p01_L08.png	FBR_0682_p01	test_unseen		S/1/91019- کسٹمز ایکٹ، 1B69999 بابت 1969)، وفاقی حکومت ہدایت کرتی ہے کہ اس کے	primary	-
+lines/FBR_0682_p01_L09.png	FBR_0682_p01	test_unseen		نوٹیفکیشن نمبرSoRD/18، مورخہ2- مئی2018ء میں درج ذیل مزید تر امیم کی جائے گی، یعنی:۔	primary	-
+lines/FBR_0682_p01_L10.png	FBR_0682_p01	test_unseen		مذکورہ بالا نوٹیفکیشن میں،جدول 1 کے بعد، درج ذیل فقرہ شرطیہ کا اضافہ کیا جائے گا،یعنی:۔	primary	-
+lines/FBR_0682_p01_L11.png	FBR_0682_p01	test_unseen		"شرط یہ ہے کہ II کی سہولت کے تحت درآمد کردہ مواد سے تیار کر دہ نمبر شمار SS6،543 اور 7 کی گڈز/ اشیاء کی	primary	-
+lines/FBR_0682_p01_L14.png	FBR_0682_p01	test_unseen		[C.No0.5(85)2018-EB/2006]	fallback	A'
+lines/FBR_0682_p01_L15.png	FBR_0682_p01	test_unseen		دستخط شدہ	primary	-
+lines/FBR_0682_p01_L16.png	FBR_0682_p01	test_unseen		(ڈاکٹر جو اد اویس آغا)	primary	-
+lines/FBR_0682_p01_L17.png	FBR_0682_p01	test_unseen		ایڈیشنل سیکریٹری	primary	-
+lines/FBR_0683_p01_L01.png	FBR_0683_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0683_p01_L02.png	FBR_0683_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0683_p01_L03.png	FBR_0683_p01	test_unseen		فیڈرل بورڈ آف ریونیو	primary	-
+lines/FBR_0683_p01_L04.png	FBR_0683_p01	test_unseen		اسلام آباد،26 فروری،2019ء	primary	-
+lines/FBR_0683_p01_L05.png	FBR_0683_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0683_p01_L06.png	FBR_0683_p01	test_unseen		(فیڈرل ایکسائز)	primary	-
+lines/FBR_0683_p01_L07.png	FBR_0683_p01	test_unseen		5/5/-12109 فیڈرل بورڈ آف ریونیو فیڈرل ایکسائز ایکٹ،2005ء کی دفعہ 29 کی ذیلی دفعہ(2) کی شقوں()) اور (Ba)	primary	-
+lines/FBR_0683_p01_L08.png	FBR_0683_p01	test_unseen		کے تحت حاصل اختیارات کو بروئے کار لاتے ہوئے اور اپنے نوٹیفکیشن SoED/100015 کو تبدیل کرتے ہوئے ڈائریکٹوریٹ جنزل انٹیلی	primary	-
+lines/FBR_0683_p01_L09.png	FBR_0683_p01	test_unseen		جنس اینڈ انویسٹی گیشن ، ان لینڈریونیو اور اس کے حکام کے فرائض و دائرہ اختیار کا تعین کرتے ہوئے خوشی محسوس کر رہاہے، ان حکام کے یہ اختیارات	primary	-
+lines/FBR_0683_p01_L10.png	FBR_0683_p01	test_unseen		متذکرہ دفعہ 29 کی ذیلی دفعہ(1) کے تحت عطاء کیے گئے ہیں۔	primary	-
+lines/FBR_0683_p01_L11.png	FBR_0683_p01	test_unseen		ڈائریکٹوریٹ جنزل، انٹیلی جنس اینڈ انویسٹی گیشن ان لینڈ ریونیو کے فرائض۔ ڈائریکٹوریٹ جنزل ، انٹیلی جنس اینڈ انویسٹی گیشن ان لینڈ	primary	-
+lines/FBR_0683_p01_L12.png	FBR_0683_p01	test_unseen		ریونیو کے فرائض مندرجہ ذیل ہیں۔	primary	-
+lines/FBR_0683_p01_L13.png	FBR_0683_p01	test_unseen		0t) ٹیکس اور ڈیوٹی سے متعلقہ امور بشمول اقرارنہ کرنا، کم اقرار کرنا، ڈیوٹی ادانہ کرنا، ڈیوٹی سے بچنا، کسی بھی طریقے سے ریونیو کے نقصان کے	primary	-
+lines/FBR_0683_p01_L14.png	FBR_0683_p01	test_unseen		حوالے سے انٹیلی جنس سرگرمیاں سر انجام دینایا معلومات اکٹھی کرنا؛	primary	-
+lines/FBR_0683_p01_L15.png	FBR_0683_p01	test_unseen		i) کسی جاری انکوائری یا انویسٹی گیشن میں تیسرے فریق سے متعلق مالیاتی لین دین کی معلومات اکٹھی کرنا؛	primary	-
+lines/FBR_0683_p01_L16.png	FBR_0683_p01	test_unseen		O) کسی جاری انکوائری اور انویسٹی گیشن کے حو الے سے ڈیٹا اکٹھا کرنے والے قومی،صوبائی یا دیگر اداروں سے روابط استوار کرنا؛	primary	-
+lines/FBR_0683_p01_L17.png	FBR_0683_p01	test_unseen		1 فیڈرل ایکسائز ڈیوٹی کی چوری کے رجحانات پر نظر رکھنا اور ریونیو کی مد میں ہونے والے نقصان کے حوالے سے انکوائری اور انویسٹی گیشن	primary	-
+lines/FBR_0683_p01_L18.png	FBR_0683_p01	test_unseen		e) فیڈرل ایکسائز ایکٹ، 2005ء اور اس کے تحت بننے والے قواعد کی روسے اشیاء کو ضبط کرنے کا اختیار استعمال کرنا؛	primary	-
+lines/FBR_0683_p01_L19.png	FBR_0683_p01	test_unseen		C فیڈرل ایکسائز ایکٹ، 2005ء اور اس کے تحت بننے والے قواعد کی روسے قابل سزا مالیاتی نقصان کے حامل ڈیوٹی چوری کے واقعات کی	primary	-
+lines/FBR_0683_p01_L20.png	FBR_0683_p01	test_unseen		شناخت کرنا اور ان کی انویسٹی گیشن کرنا؛	primary	-
+lines/FBR_0683_p01_L21.png	FBR_0683_p01	test_unseen		9) فیڈرل ایکسائز ایکٹ، 2005ء اور اس کے تحت بننے والے قواعد کی روسے قابل سزا مالیاتی نقصان کے حامل ڈیوٹی چوری کے واقعات کی	primary	-
+lines/FBR_0683_p01_L22.png	FBR_0683_p01	test_unseen		فوجداری تحقیقات اور پر اسیکیوشن کے فرائض سر انجام دینا؛	primary	-
+lines/FBR_0683_p01_L23.png	FBR_0683_p01	test_unseen		1	primary	-
+lines/FBR_0683_p02_L01.png	FBR_0683_p02	test_unseen		Ci) قابل ایکشن معلومات یا معاون شواہد، جہاں ضروری ہو، تحریری رپورٹس کی صورت میں یا ا الرٹس کی صورت میں حکام یا فیڈرل بورڈ آف	primary	-
+lines/FBR_0683_p02_L02.png	FBR_0683_p02	test_unseen		ریونیو کے ہیڈکو ارٹر اور فیلڈ فارمیشنز کو مزید کارروائی کے لیے فراہم کرنا؛ اور	primary	-
+lines/FBR_0683_p02_L03.png	FBR_0683_p02	test_unseen		(i) ٹیکس اور ڈیوٹی چوری کی شکایات کو پروسیس کرنا۔	primary	-
+lines/FBR_0683_p02_L04.png	FBR_0683_p02	test_unseen		ڈائریکٹوریٹ جنزل کے افسران کا دائرہ کار اور اختیارات (Iاور I-(I اس نوٹیفکیشن کی دفعات کے تحت حکام کے اختیارات جن کا	primary	-
+lines/FBR_0683_p02_L05.png	FBR_0683_p02	test_unseen		2	primary	-
+lines/FBR_0683_p02_L06.png	FBR_0683_p02	test_unseen		ذکر درج ذیل جدول کے کالم (3) میں کیا گیاہے، جو فیڈرل ایکسائز ایکٹ 2005ء کی دفعات کے تحت حاصل ہیں اور کالم (4) میں دیئے گئے ہیں،	primary	-
+lines/FBR_0683_p02_L07.png	FBR_0683_p02	test_unseen		بذریعہ ہذ اڈائریکٹر جنزل، ڈائریکٹرز، ایڈیشنل ڈائریکٹرز،ڈپٹی ڈائریکٹرز، اسسٹنٹ ڈائریکٹرز اور ڈائریکٹوریٹ جنزل آف انٹیلی جنس اینڈ انویسٹی گیشن	primary	-
+lines/FBR_0683_p02_L08.png	FBR_0683_p02	test_unseen		کے دیگر افسران، جن کا ذکربالترتیب کالم (2) میں کیا گیاہے، کو تفویض کیے جاتے ہیں، وہ اس متذکرہ ایکٹ کی دفعات اور اس کے تحت بننے والے	primary	-
+lines/FBR_0683_p02_L09.png	FBR_0683_p02	test_unseen		قواعد کی روسے ان اختیارات کو استعمال کریں گے اور فرائض سر انجام دیں گے، یہ اختیارات ان افراد، افراد کے طبقوں یا ایسے علاقوں یا ایسی صورتوں	primary	-
+lines/FBR_0683_p02_L10.png	FBR_0683_p02	test_unseen		میں ہیں جن کا ذکر اس جدول کے کالم(5) میں کیا گیاہے، یعنی:۔	primary	-
+lines/FBR_0683_p02_L11.png	FBR_0683_p02	test_unseen		جدول	primary	-
+lines/FBR_0683_p02_L12.png	FBR_0683_p02	test_unseen		انٹیلی جنس اینڈ انویسٹی گیشن	primary	-
+lines/FBR_0683_p02_L13.png	FBR_0683_p02	test_unseen		عہدہ/اتھارٹی جس کی  عطاء کیے گئے اختیارات	primary	-
+lines/FBR_0683_p02_L14.png	FBR_0683_p02	test_unseen		سپریل نمبر	primary	-
+lines/FBR_0683_p02_L15.png	FBR_0683_p02	test_unseen		دائرہ کار	primary	-
+lines/FBR_0683_p02_L16.png	FBR_0683_p02	test_unseen		(I کے افسر کا عہدہ	primary	-
+lines/FBR_0683_p02_L17.png	FBR_0683_p02	test_unseen		تخصیص دفعہ 29 کے تحت	primary	-
+lines/FBR_0683_p02_L18.png	FBR_0683_p02	test_unseen		کی گئی ہے	primary	-
+lines/FBR_0683_p02_L19.png	FBR_0683_p02	test_unseen		(3)	primary	-
+lines/FBR_0683_p02_L20.png	FBR_0683_p02	test_unseen		(1)	primary	-
+lines/FBR_0683_p02_L21.png	FBR_0683_p02	test_unseen		(5)	primary	-
+lines/FBR_0683_p02_L22.png	FBR_0683_p02	test_unseen		22)	primary	-
+lines/FBR_0683_p02_L23.png	FBR_0683_p02	test_unseen		(1)	primary	-
+lines/FBR_0683_p02_L24.png	FBR_0683_p02	test_unseen		ڈائریکٹر جنرل انٹیلی جنس اینڈ چیف کمشنز( ان لینڈ دفعہ 214، 22، 23،  ایسے افراد یا افراد کے طبقات جو	primary	-
+lines/FBR_0683_p02_L25.png	FBR_0683_p02	test_unseen		1	primary	-
+lines/FBR_0683_p02_L26.png	FBR_0683_p02	test_unseen		انویسٹی گیشن(1)) ریونیو)	primary	-
+lines/FBR_0683_p02_L27.png	FBR_0683_p02	test_unseen		24، 25، 26، 30 اور  پاکستان کی علاقائی حدود میں رہ	primary	-
+lines/FBR_0683_p02_L28.png	FBR_0683_p02	test_unseen		رہے ہوں یا کاروبار کر رہے ہوں	primary	-
+lines/FBR_0683_p02_L29.png	FBR_0683_p02	test_unseen		(4)	primary	-
+lines/FBR_0683_p02_L30.png	FBR_0683_p02	test_unseen		ایر یکٹر، انتیلی جنس اور انویسٹی کمشز(ان لینڈریویو)	primary	-
+lines/FBR_0683_p02_L31.png	FBR_0683_p02	test_unseen		دفعہ 214، 22، 23،  ایسے افراد یا افراد کے طبقات جو	primary	-
+lines/FBR_0683_p02_L32.png	FBR_0683_p02	test_unseen		2	primary	-
+lines/FBR_0683_p02_L33.png	FBR_0683_p02	test_unseen		24، 25، 26، 30 اور  پاکستان کی علاقائی حدود میں رہ	primary	-
+lines/FBR_0683_p02_L34.png	FBR_0683_p02	test_unseen		اسلام آباد	primary	-
+lines/FBR_0683_p02_L35.png	FBR_0683_p02	test_unseen		رہے ہوں یا کاروبار کر رہے ہوں،	primary	-
+lines/FBR_0683_p02_L36.png	FBR_0683_p02	test_unseen		(45	primary	-
+lines/FBR_0683_p02_L37.png	FBR_0683_p02	test_unseen		جیا کہ ڈائریکٹر جزل انلیلی جن	primary	-
+lines/FBR_0683_p02_L38.png	FBR_0683_p02	test_unseen		اجازت دی ہو	primary	-
+lines/FBR_0683_p02_L39.png	FBR_0683_p02	test_unseen		ڈناوئریکٹرگیشن زیل) اسلام آیلڈ ش( لینڈریونیو)	primary	-
+lines/FBR_0683_p02_L40.png	FBR_0683_p02	test_unseen		وفہ 00-0 ھیےتمام کیسزجو عام آباد	primary	-
+lines/FBR_0683_p02_L41.png	FBR_0683_p02	test_unseen		3	primary	-
+lines/FBR_0683_p02_L42.png	FBR_0683_p02	test_unseen		2	primary	-
+lines/FBR_0683_p03_L01.png	FBR_0683_p03	test_unseen		کو سونیے گئے ہوں یا ایسے تمام	primary	-
+lines/FBR_0683_p03_L02.png	FBR_0683_p03	test_unseen		(45)	primary	-
+lines/FBR_0683_p03_L03.png	FBR_0683_p03	test_unseen		افراد اور افراد کے طبقات جو	primary	-
+lines/FBR_0683_p03_L04.png	FBR_0683_p03	test_unseen		ریجنل ٹیکس آفس راولپنڈی اور	primary	-
+lines/FBR_0683_p03_L05.png	FBR_0683_p03	test_unseen		ریجنل ٹیکس آفس اسلام آباد کی	primary	-
+lines/FBR_0683_p03_L06.png	FBR_0683_p03	test_unseen		حدود میں کاروبار کر رہے ہوں	primary	-
+lines/FBR_0683_p03_L07.png	FBR_0683_p03	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p03_L08.png	FBR_0683_p03	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p03_L09.png	FBR_0683_p03	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p03_L10.png	FBR_0683_p03	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p03_L11.png	FBR_0683_p03	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p03_L12.png	FBR_0683_p03	test_unseen		ڈائریکر، انٹیلی جنس اینڈ کمشنز( ان لینڈریونیو)	primary	-
+lines/FBR_0683_p03_L13.png	FBR_0683_p03	test_unseen		دفعہ 211، 22، 23،  () ایسے تمام کیسز جو Iette	primary	-
+lines/FBR_0683_p03_L14.png	FBR_0683_p03	test_unseen		4	primary	-
+lines/FBR_0683_p03_L15.png	FBR_0683_p03	test_unseen		انویسٹی گیشن(1I، کر اچی	primary	-
+lines/FBR_0683_p03_L16.png	FBR_0683_p03	test_unseen		24، 25، 26، 30 اور  aaai) Paaatt اور	primary	-
+lines/FBR_0683_p03_L17.png	FBR_0683_p03	test_unseen		(I) کر اچی، ریجنل ٹیکس آفس	primary	-
+lines/FBR_0683_p03_L18.png	FBR_0683_p03	test_unseen		(5)	primary	-
+lines/FBR_0683_p03_L19.png	FBR_0683_p03	test_unseen		کراچی کو سونیے گئے ہوں یا ایسے	primary	-
+lines/FBR_0683_p03_L20.png	FBR_0683_p03	test_unseen		تمام افراد اور افراد کے طبقات جو	primary	-
+lines/FBR_0683_p03_L21.png	FBR_0683_p03	test_unseen		ریجنل ٹیکس آفس II اور III	primary	-
+lines/FBR_0683_p03_L22.png	FBR_0683_p03	test_unseen		کر اچی کی حدود میں کاروبار کر	primary	-
+lines/FBR_0683_p03_L23.png	FBR_0683_p03	test_unseen		رہے ہوں	primary	-
+lines/FBR_0683_p03_L24.png	FBR_0683_p03	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p03_L25.png	FBR_0683_p03	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p03_L26.png	FBR_0683_p03	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p03_L27.png	FBR_0683_p03	test_unseen		رہے ہیں جن کی تخصیص ()) میں	primary	-
+lines/FBR_0683_p03_L28.png	FBR_0683_p03	test_unseen		اناوئرییٹریشن ذیلی ) جالاہورکشز(ان لینڈریونیو)	primary	-
+lines/FBR_0683_p03_L29.png	FBR_0683_p03	test_unseen		دفعہ 214، 22، 23، / (0) ایسے تمام کیسز جو arte	primary	-
+lines/FBR_0683_p03_L30.png	FBR_0683_p03	test_unseen		5	primary	-
+lines/FBR_0683_p03_L31.png	FBR_0683_p03	test_unseen		24، 25، 26، 30 اور iiaaie لاہور اور	primary	-
+lines/FBR_0683_p03_L32.png	FBR_0683_p03	test_unseen		کارپوریٹ آرٹی اولاہور کو سونیے	primary	-
+lines/FBR_0683_p03_L33.png	FBR_0683_p03	test_unseen		(45)	primary	-
+lines/FBR_0683_p03_L34.png	FBR_0683_p03	test_unseen		3	primary	-
+lines/FBR_0683_p04_L01.png	FBR_0683_p04	test_unseen		گئے ہوں یا ایسے تمام افراد اور	primary	-
+lines/FBR_0683_p04_L02.png	FBR_0683_p04	test_unseen		افراد کے طبقات جو ریجنل ٹیکس	primary	-
+lines/FBR_0683_p04_L03.png	FBR_0683_p04	test_unseen		آفس II لاہور، سیالکوٹ اور	primary	-
+lines/FBR_0683_p04_L04.png	FBR_0683_p04	test_unseen		گوجر انوالہ کے ریجنل ٹیکس آفسز	primary	-
+lines/FBR_0683_p04_L05.png	FBR_0683_p04	test_unseen		کی حدود میں کاروبار کر رہے	primary	-
+lines/FBR_0683_p04_L06.png	FBR_0683_p04	test_unseen		ہوں۔	primary	-
+lines/FBR_0683_p04_L07.png	FBR_0683_p04	test_unseen		(I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p04_L08.png	FBR_0683_p04	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p04_L09.png	FBR_0683_p04	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p04_L10.png	FBR_0683_p04	test_unseen		رہے ہیں جن کی تخصیص (I) میں	primary	-
+lines/FBR_0683_p04_L11.png	FBR_0683_p04	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p04_L12.png	FBR_0683_p04	test_unseen		ڈائریکٹر، انٹیلی جنس اینڈ کمشنز( ان لینڈ ریونیو)	primary	-
+lines/FBR_0683_p04_L13.png	FBR_0683_p04	test_unseen		دفعہ 214، 22، 23،  () ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p04_L14.png	FBR_0683_p04	test_unseen		6	primary	-
+lines/FBR_0683_p04_L15.png	FBR_0683_p04	test_unseen		انویسٹی گیشن(I)، فیصل آباد	primary	-
+lines/FBR_0683_p04_L16.png	FBR_0683_p04	test_unseen		24، 25، 26، 30 اور  طبقات جو فیصل آباد اور سر گو دھا	primary	-
+lines/FBR_0683_p04_L17.png	FBR_0683_p04	test_unseen		کے ریجنل ٹیکس آفسز کی حدود	primary	-
+lines/FBR_0683_p04_L18.png	FBR_0683_p04	test_unseen		(45	primary	-
+lines/FBR_0683_p04_L19.png	FBR_0683_p04	test_unseen		میں کاروبار کر رہے ہوں۔	primary	-
+lines/FBR_0683_p04_L20.png	FBR_0683_p04	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p04_L21.png	FBR_0683_p04	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p04_L22.png	FBR_0683_p04	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p04_L23.png	FBR_0683_p04	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p04_L24.png	FBR_0683_p04	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p04_L25.png	FBR_0683_p04	test_unseen		ڈائریکٹر، انٹیلی جنس اینڈ کمشنز( ان لینڈریونیو)	primary	-
+lines/FBR_0683_p04_L26.png	FBR_0683_p04	test_unseen		دفعہ 214، 22، 23،  (0) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p04_L27.png	FBR_0683_p04	test_unseen		7	primary	-
+lines/FBR_0683_p04_L28.png	FBR_0683_p04	test_unseen		انویسٹی گیشن (I، پشاور	primary	-
+lines/FBR_0683_p04_L29.png	FBR_0683_p04	test_unseen		ع نھیں آالر کی صدددہیں 	primary	-
+lines/FBR_0683_p04_L30.png	FBR_0683_p04	test_unseen		100 ریسے تمام افرادیا افراوہیک00	primary	-
+lines/FBR_0683_p04_L31.png	FBR_0683_p04	test_unseen		4	primary	-
+lines/FBR_0683_p05_L01.png	FBR_0683_p05	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p05_L02.png	FBR_0683_p05	test_unseen		رہے ہیں جن کی تخصیص (1I) میں	primary	-
+lines/FBR_0683_p05_L03.png	FBR_0683_p05	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p05_L04.png	FBR_0683_p05	test_unseen		ڈائریکٹر، انٹیلی جنس اینڈکمشنر( ان لینڈریونیو)	primary	-
+lines/FBR_0683_p05_L05.png	FBR_0683_p05	test_unseen		دفعہ 211، 22، 23،  (I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p05_L06.png	FBR_0683_p05	test_unseen		8	primary	-
+lines/FBR_0683_p05_L07.png	FBR_0683_p05	test_unseen		انویسٹی گیشن(II)، ملتان	primary	-
+lines/FBR_0683_p05_L08.png	FBR_0683_p05	test_unseen		24، 25، 5، 30 اور  طبقات جو ملتان، ساہیوال اور	primary	-
+lines/FBR_0683_p05_L09.png	FBR_0683_p05	test_unseen		بہاولپور کے ریجنل ٹیکس آفسز کی	primary	-
+lines/FBR_0683_p05_L10.png	FBR_0683_p05	test_unseen		45)	primary	-
+lines/FBR_0683_p05_L11.png	FBR_0683_p05	test_unseen		حدود میں کاروبار کر رہے ہوں۔	primary	-
+lines/FBR_0683_p05_L12.png	FBR_0683_p05	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p05_L13.png	FBR_0683_p05	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p05_L14.png	FBR_0683_p05	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p05_L15.png	FBR_0683_p05	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p05_L16.png	FBR_0683_p05	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p05_L17.png	FBR_0683_p05	test_unseen		ڈائریکٹر، انٹیلی جنس اینڈکمشنر( ان لینڈریونیو)	primary	-
+lines/FBR_0683_p05_L18.png	FBR_0683_p05	test_unseen		دفعہ 214، 22، 23،  (0) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p05_L19.png	FBR_0683_p05	test_unseen		9	primary	-
+lines/FBR_0683_p05_L20.png	FBR_0683_p05	test_unseen		انویسٹی گیشن (I)، حیدر آباد	primary	-
+lines/FBR_0683_p05_L21.png	FBR_0683_p05	test_unseen		24، 25، 35، 36 اور  طبقات جو حیدر آباد، سکھر اور	primary	-
+lines/FBR_0683_p05_L22.png	FBR_0683_p05	test_unseen		کوئٹہ کے ریجنل ٹیکس آفسز کی	primary	-
+lines/FBR_0683_p05_L23.png	FBR_0683_p05	test_unseen		(45	primary	-
+lines/FBR_0683_p05_L24.png	FBR_0683_p05	test_unseen		حدود میں کاروبار کر رہے ہوں۔	primary	-
+lines/FBR_0683_p05_L25.png	FBR_0683_p05	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p05_L26.png	FBR_0683_p05	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p05_L27.png	FBR_0683_p05	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p05_L28.png	FBR_0683_p05	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p05_L29.png	FBR_0683_p05	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p05_L30.png	FBR_0683_p05	test_unseen		ییل ار کر۔ نیڈ کوار اینہ ی ران ر ن  مج (000 کا/ نن	primary	-
+lines/FBR_0683_p05_L31.png	FBR_0683_p05	test_unseen		10	primary	-
+lines/FBR_0683_p05_L32.png	FBR_0683_p05	test_unseen		طرف سے پاکستان کی علاقائی	primary	-
+lines/FBR_0683_p05_L33.png	FBR_0683_p05	test_unseen		دود میں رنے والے یاکاروہار	primary	-
+lines/FBR_0683_p05_L34.png	FBR_0683_p05	test_unseen		5	primary	-
+lines/FBR_0683_p06_L01.png	FBR_0683_p06	test_unseen		طبقات کے لیے جیسے مقرر کیا	primary	-
+lines/FBR_0683_p06_L02.png	FBR_0683_p06	test_unseen		جائے۔	primary	-
+lines/FBR_0683_p06_L03.png	FBR_0683_p06	test_unseen		ایڈیشنل ڈائر یکٹر-1، انیلی جنس ایڈیشنل ک ینڈون 00004 ر 10یسے تمام افراد یا افراافس 	primary	-
+lines/FBR_0683_p06_L04.png	FBR_0683_p06	test_unseen		11	primary	-
+lines/FBR_0683_p06_L05.png	FBR_0683_p06	test_unseen		اسلام آباد کی حدود میں کاروبار کر	primary	-
+lines/FBR_0683_p06_L06.png	FBR_0683_p06	test_unseen		(4)	primary	-
+lines/FBR_0683_p06_L07.png	FBR_0683_p06	test_unseen		آباد	primary	-
+lines/FBR_0683_p06_L08.png	FBR_0683_p06	test_unseen		رہے ہوں اور تمام کیسز جو	primary	-
+lines/FBR_0683_p06_L09.png	FBR_0683_p06	test_unseen		Large Taxpayers Unit	fallback	A'
+lines/FBR_0683_p06_L10.png	FBR_0683_p06	test_unseen		اسلام آباد کو بھیجے جائیں۔	primary	-
+lines/FBR_0683_p06_L11.png	FBR_0683_p06	test_unseen		() ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p06_L12.png	FBR_0683_p06	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p06_L13.png	FBR_0683_p06	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p06_L14.png	FBR_0683_p06	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p06_L15.png	FBR_0683_p06	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p06_L16.png	FBR_0683_p06	test_unseen		ایڈیشنل ڈائریکٹر II، انٹیلی  ایڈیشنل کمشنر( ان لینڈ دفعہ 211، 22، 23،  (1) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p06_L17.png	FBR_0683_p06	test_unseen		12	primary	-
+lines/FBR_0683_p06_L18.png	FBR_0683_p06	test_unseen		جنس اینڈ انویسٹی گیشن(1I ریونیو)	primary	-
+lines/FBR_0683_p06_L19.png	FBR_0683_p06	test_unseen		24، 25، 5، 26 اور  طبقات جو ریجنل ٹیکس آفس	primary	-
+lines/FBR_0683_p06_L20.png	FBR_0683_p06	test_unseen		راولپنڈی کی حدود میں کاروبار کر	primary	-
+lines/FBR_0683_p06_L21.png	FBR_0683_p06	test_unseen		اسلام آباد	primary	-
+lines/FBR_0683_p06_L22.png	FBR_0683_p06	test_unseen		(45)	primary	-
+lines/FBR_0683_p06_L23.png	FBR_0683_p06	test_unseen		رہے ہوں۔	primary	-
+lines/FBR_0683_p06_L24.png	FBR_0683_p06	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p06_L25.png	FBR_0683_p06	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p06_L26.png	FBR_0683_p06	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p06_L27.png	FBR_0683_p06	test_unseen		رہے ہیں جن کی تخصی(I) میں	primary	-
+lines/FBR_0683_p06_L28.png	FBR_0683_p06	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p06_L29.png	FBR_0683_p06	test_unseen		 	primary	-
+lines/FBR_0683_p06_L30.png	FBR_0683_p06	test_unseen		13	primary	-
+lines/FBR_0683_p06_L31.png	FBR_0683_p06	test_unseen		6	primary	-
+lines/FBR_0683_p07_L01.png	FBR_0683_p07	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p07_L02.png	FBR_0683_p07	test_unseen		ایڈیشنل ڈائریکٹر -، انٹیلی جنس  ایڈیشنل کمشنر( ان لینڈ  دفعہ 214، 22، 23،  (I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p07_L03.png	FBR_0683_p07	test_unseen		14	primary	-
+lines/FBR_0683_p07_L04.png	FBR_0683_p07	test_unseen		اینڈ انویسٹی گیشن (I)، پشاور  ریونیو) 24، 25، 25، 30 اور طبقات جو ریجنل ٹیکس آفس	primary	-
+lines/FBR_0683_p07_L05.png	FBR_0683_p07	test_unseen		پشاور کی حدود میں کاروبار کر رہے	primary	-
+lines/FBR_0683_p07_L06.png	FBR_0683_p07	test_unseen		(455)	primary	-
+lines/FBR_0683_p07_L07.png	FBR_0683_p07	test_unseen		ہوں۔	primary	-
+lines/FBR_0683_p07_L08.png	FBR_0683_p07	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p07_L09.png	FBR_0683_p07	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p07_L10.png	FBR_0683_p07	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p07_L11.png	FBR_0683_p07	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p07_L12.png	FBR_0683_p07	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p07_L13.png	FBR_0683_p07	test_unseen		ایڈیشنل ڈائریکٹر III، انٹیلی  ایڈیشنل کمشنر( ان لینڈ دفعہ 211، 22، 23،  (0) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p07_L14.png	FBR_0683_p07	test_unseen		15	primary	-
+lines/FBR_0683_p07_L15.png	FBR_0683_p07	test_unseen		جنس اینڈ انویسٹی گیشن(I)،  ریونیو) 4، 25، 25، 30 اور  طبقات جو ریجنل ٹیکس آفس	primary	-
+lines/FBR_0683_p07_L16.png	FBR_0683_p07	test_unseen		ایبٹ آباد کی حدود میں کاروبار کر	primary	-
+lines/FBR_0683_p07_L17.png	FBR_0683_p07	test_unseen		(455)	primary	-
+lines/FBR_0683_p07_L18.png	FBR_0683_p07	test_unseen		یشاور	primary	-
+lines/FBR_0683_p07_L19.png	FBR_0683_p07	test_unseen		رہے ہوں۔	primary	-
+lines/FBR_0683_p07_L20.png	FBR_0683_p07	test_unseen		(I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p07_L21.png	FBR_0683_p07	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p07_L22.png	FBR_0683_p07	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p07_L23.png	FBR_0683_p07	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p07_L24.png	FBR_0683_p07	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p07_L25.png	FBR_0683_p07	test_unseen		ایڈیشنل ڈائریکٹر -E، انٹیلی جنس  ایڈیشنل کمشنز( ان لینڈ دفعہ 211، 22، 23،  (I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p07_L26.png	FBR_0683_p07	test_unseen		16	primary	-
+lines/FBR_0683_p07_L27.png	FBR_0683_p07	test_unseen		اینڈ انویسٹی گیشن ()، ریونیو) 24 25، 26، 30 اور  طبقات جو ریجنل ٹیکس آفس	primary	-
+lines/FBR_0683_p07_L28.png	FBR_0683_p07	test_unseen		سکراجی، کی حدود میں کارہ پار کر	primary	-
+lines/FBR_0683_p07_L29.png	FBR_0683_p07	test_unseen		(451	primary	-
+lines/FBR_0683_p07_L30.png	FBR_0683_p07	test_unseen		گراچی	primary	-
+lines/FBR_0683_p07_L31.png	FBR_0683_p07	test_unseen		ر  ہ یہ کا اہ رنی اریود یسرے	primary	-
+lines/FBR_0683_p07_L32.png	FBR_0683_p07	test_unseen		7	primary	-
+lines/FBR_0683_p08_L01.png	FBR_0683_p08	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p08_L02.png	FBR_0683_p08	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p08_L03.png	FBR_0683_p08	test_unseen		ایڈیشنل ڈائریکٹر III، انٹیلی  ایڈیشنل کمشنز( ان لینڈ دفعہ 211، 22، 23،  (I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p08_L04.png	FBR_0683_p08	test_unseen		17	primary	-
+lines/FBR_0683_p08_L05.png	FBR_0683_p08	test_unseen		جنس اینڈ انویسٹی گیشن(I، ریونیو) 24، 5، 25، 30 اور  طبقات جو ریجنل ٹیکس آفس II	primary	-
+lines/FBR_0683_p08_L06.png	FBR_0683_p08	test_unseen		اور II کراچی کی حدود میں	primary	-
+lines/FBR_0683_p08_L07.png	FBR_0683_p08	test_unseen		کر اچی	primary	-
+lines/FBR_0683_p08_L08.png	FBR_0683_p08	test_unseen		45)	primary	-
+lines/FBR_0683_p08_L09.png	FBR_0683_p08	test_unseen		کاروبار کر رہے ہوں۔	primary	-
+lines/FBR_0683_p08_L10.png	FBR_0683_p08	test_unseen		(I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p08_L11.png	FBR_0683_p08	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p08_L12.png	FBR_0683_p08	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p08_L13.png	FBR_0683_p08	test_unseen		رہے ہیں جن کی تخصیص (I) میں	primary	-
+lines/FBR_0683_p08_L14.png	FBR_0683_p08	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p08_L15.png	FBR_0683_p08	test_unseen		ایڈیشنل ڈائریکٹر III، انٹیلی  ایڈیشنل کمشنز( ان لینڈ دفعہ 214، 22، 23، (I) ایسے تمام کیسز جو Iatte	primary	-
+lines/FBR_0683_p08_L16.png	FBR_0683_p08	test_unseen		18	primary	-
+lines/FBR_0683_p08_L17.png	FBR_0683_p08	test_unseen		جنس اینڈ انویسٹی گیشن()  ریونیو)	primary	-
+lines/FBR_0683_p08_L18.png	FBR_0683_p08	test_unseen		24، 25، 26، 30 اور  PaatuPaaaaat اور I	primary	-
+lines/FBR_0683_p08_L19.png	FBR_0683_p08	test_unseen		کراچی کو بھیجے جائیں۔	primary	-
+lines/FBR_0683_p08_L20.png	FBR_0683_p08	test_unseen		گراچی	primary	-
+lines/FBR_0683_p08_L21.png	FBR_0683_p08	test_unseen		(45)	primary	-
+lines/FBR_0683_p08_L22.png	FBR_0683_p08	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p08_L23.png	FBR_0683_p08	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p08_L24.png	FBR_0683_p08	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p08_L25.png	FBR_0683_p08	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p08_L26.png	FBR_0683_p08	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p08_L27.png	FBR_0683_p08	test_unseen		ایڈیشنل ڈائریکٹر -IC، انٹیلی  ایڈیشنل کمشنز( ان لینڈ دفعہ 211، 22، 23،  ڈائریکٹر انٹیلی جنس اینڈ انویسٹی	primary	-
+lines/FBR_0683_p08_L28.png	FBR_0683_p08	test_unseen		19	primary	-
+lines/FBR_0683_p08_L29.png	FBR_0683_p08	test_unseen		جنس اینڈ انویسٹی گیشن(Io، ریونیو)24، 25، 26 30 اور گیشن کراچی کی طرف سے ان	primary	-
+lines/FBR_0683_p08_L30.png	FBR_0683_p08	test_unseen		نزرہ یہاماکے این کی مھی 	primary	-
+lines/FBR_0683_p08_L31.png	FBR_0683_p08	test_unseen		راچی	primary	-
+lines/FBR_0683_p08_L32.png	FBR_0683_p08	test_unseen		411	primary	-
+lines/FBR_0683_p08_L33.png	FBR_0683_p08	test_unseen		ایڈیشنل ڈائریکٹر - 1، انیلی جنس ایڈیشل کشز(ان لینڈ دفہ 33000 قے تمام افرادیا افراو یدر	primary	-
+lines/FBR_0683_p08_L34.png	FBR_0683_p08	test_unseen		20	primary	-
+lines/FBR_0683_p08_L35.png	FBR_0683_p08	test_unseen		8	primary	-
+lines/FBR_0683_p09_L01.png	FBR_0683_p09	test_unseen		آباد کی حدود میں کاروبار کر رہے	primary	-
+lines/FBR_0683_p09_L02.png	FBR_0683_p09	test_unseen		(45)	primary	-
+lines/FBR_0683_p09_L03.png	FBR_0683_p09	test_unseen		آباد	primary	-
+lines/FBR_0683_p09_L04.png	FBR_0683_p09	test_unseen		ہوں۔	primary	-
+lines/FBR_0683_p09_L05.png	FBR_0683_p09	test_unseen		(I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p09_L06.png	FBR_0683_p09	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p09_L07.png	FBR_0683_p09	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p09_L08.png	FBR_0683_p09	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p09_L09.png	FBR_0683_p09	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p09_L10.png	FBR_0683_p09	test_unseen		ایڈیشنل ڈائریٹری نراعیلی یڈینل کشٹز(ن لیڈ ونہ 33014جقتیے رتمام افراد یا افراد سکرے	primary	-
+lines/FBR_0683_p09_L11.png	FBR_0683_p09	test_unseen		21	primary	-
+lines/FBR_0683_p09_L12.png	FBR_0683_p09	test_unseen		اور کوئٹہ کی حدود میں کاروبار کر	primary	-
+lines/FBR_0683_p09_L13.png	FBR_0683_p09	test_unseen		حیدر آباد	primary	-
+lines/FBR_0683_p09_L14.png	FBR_0683_p09	test_unseen		(45)	primary	-
+lines/FBR_0683_p09_L15.png	FBR_0683_p09	test_unseen		رہے ہوں۔	primary	-
+lines/FBR_0683_p09_L16.png	FBR_0683_p09	test_unseen		(I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p09_L17.png	FBR_0683_p09	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p09_L18.png	FBR_0683_p09	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p09_L19.png	FBR_0683_p09	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p09_L20.png	FBR_0683_p09	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p09_L21.png	FBR_0683_p09	test_unseen		ایڈیشنل ڈائریکٹر -E، انٹیلی جنس  ایڈیشنل کمشنز( ان لینڈ دفعہ 211، 22، 23،  (0) ایسے تمام کیسز جو Hte	primary	-
+lines/FBR_0683_p09_L22.png	FBR_0683_p09	test_unseen		22	primary	-
+lines/FBR_0683_p09_L23.png	FBR_0683_p09	test_unseen		اینڈ انویسٹی گیشن (I)، لاہور  ریونیو)	primary	-
+lines/FBR_0683_p09_L24.png	FBR_0683_p09	test_unseen		24، 25، 26، 30 اور   Haaet اہور اور	primary	-
+lines/FBR_0683_p09_L25.png	FBR_0683_p09	test_unseen		کاریوریٹ AT لاہور کو بھیجے	primary	-
+lines/FBR_0683_p09_L26.png	FBR_0683_p09	test_unseen		5)	primary	-
+lines/FBR_0683_p09_L27.png	FBR_0683_p09	test_unseen		جائیں۔	primary	-
+lines/FBR_0683_p09_L28.png	FBR_0683_p09	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p09_L29.png	FBR_0683_p09	test_unseen		کیا یاہ ار و اک عا جخوں ایایرہ 	primary	-
+lines/FBR_0683_p09_L30.png	FBR_0683_p09	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p09_L31.png	FBR_0683_p09	test_unseen		ایڈیشنل ڈائریکٹر III، انٹیلی  ایڈیشنل کمشنز( ان لینڈ  دفعہ 1، 22، 22 24،  (I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p09_L32.png	FBR_0683_p09	test_unseen		23	primary	-
+lines/FBR_0683_p09_L33.png	FBR_0683_p09	test_unseen		9	primary	-
+lines/FBR_0683_p10_L01.png	FBR_0683_p10	test_unseen		2، 22، 25، 30 34،  طبقات جو ریجنل ٹیکس آفس 1I	primary	-
+lines/FBR_0683_p10_L02.png	FBR_0683_p10	test_unseen		جنس اینڈ انویسٹی کیشن()، ریونیو)	primary	-
+lines/FBR_0683_p10_L03.png	FBR_0683_p10	test_unseen		/41،4481 اور لاہور، سیالکوٹ اور گوجر انوالہ کی	primary	-
+lines/FBR_0683_p10_L04.png	FBR_0683_p10	test_unseen		لا ہور	primary	-
+lines/FBR_0683_p10_L05.png	FBR_0683_p10	test_unseen		حدود میں کاروبار کر رہے ہوں۔	primary	-
+lines/FBR_0683_p10_L06.png	FBR_0683_p10	test_unseen		(422	primary	-
+lines/FBR_0683_p10_L07.png	FBR_0683_p10	test_unseen		(I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p10_L08.png	FBR_0683_p10	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p10_L09.png	FBR_0683_p10	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p10_L10.png	FBR_0683_p10	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p10_L11.png	FBR_0683_p10	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p10_L12.png	FBR_0683_p10	test_unseen		ایڈیشنل ڈائریکٹر III، انٹیلی  ایڈیشنل کمشنز( ان لینڈ دفعہ 214، 22، 23،  ڈائریکٹر انٹیلی جنس اینڈ انویسٹی	primary	-
+lines/FBR_0683_p10_L13.png	FBR_0683_p10	test_unseen		24	primary	-
+lines/FBR_0683_p10_L14.png	FBR_0683_p10	test_unseen		24، 25،26 30 اور گیشن لاہور کی طرف سے ان	primary	-
+lines/FBR_0683_p10_L15.png	FBR_0683_p10	test_unseen		جنس اینڈ انویسٹی گیشن(II)،  ریونیو)	primary	-
+lines/FBR_0683_p10_L16.png	FBR_0683_p10	test_unseen		افراد یا افراد کے طبقات کے لیے	primary	-
+lines/FBR_0683_p10_L17.png	FBR_0683_p10	test_unseen		(45)	primary	-
+lines/FBR_0683_p10_L18.png	FBR_0683_p10	test_unseen		لا ہور	primary	-
+lines/FBR_0683_p10_L19.png	FBR_0683_p10	test_unseen		مقرر کیا جائے جن کی تخصیص	primary	-
+lines/FBR_0683_p10_L20.png	FBR_0683_p10	test_unseen		سیریل نمبر5 میں کی گئی ہے۔	primary	-
+lines/FBR_0683_p10_L21.png	FBR_0683_p10	test_unseen		ایڈیشنل ڈائریکٹر -E، انٹیلی جنس  ایڈیشنل کمشنز( ان لینڈ دفعہ 214، 22، 23،  (I) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p10_L22.png	FBR_0683_p10	test_unseen		25	primary	-
+lines/FBR_0683_p10_L23.png	FBR_0683_p10	test_unseen		اینڈ انویسٹی گیشن(I)، فیصل ریونیو)	primary	-
+lines/FBR_0683_p10_L24.png	FBR_0683_p10	test_unseen		24، 25، 26، 30 اور  طبقات جو ریجنل ٹیکس آفس	primary	-
+lines/FBR_0683_p10_L25.png	FBR_0683_p10	test_unseen		فیصل آباد کی حدود میں کاروبار کر	primary	-
+lines/FBR_0683_p10_L26.png	FBR_0683_p10	test_unseen		(45)	primary	-
+lines/FBR_0683_p10_L27.png	FBR_0683_p10	test_unseen		آباد	primary	-
+lines/FBR_0683_p10_L28.png	FBR_0683_p10	test_unseen		رہے ہوں۔	primary	-
+lines/FBR_0683_p10_L29.png	FBR_0683_p10	test_unseen		(II) ایسے تمام افراد یا افراد کے	primary	-
+lines/FBR_0683_p10_L30.png	FBR_0683_p10	test_unseen		طبقات جن کا الگ سے ذکر نہیں	primary	-
+lines/FBR_0683_p10_L31.png	FBR_0683_p10	test_unseen		کیا گیا اگر وہ ان علاقوں میں رہ	primary	-
+lines/FBR_0683_p10_L32.png	FBR_0683_p10	test_unseen		رہے ہیں جن کی تخصیص(I) میں	primary	-
+lines/FBR_0683_p10_L33.png	FBR_0683_p10	test_unseen		کی گئی ہے۔	primary	-
+lines/FBR_0683_p10_L34.png	FBR_0683_p10	test_unseen			primary	-
+lines/FBR_0683_p10_L35.png	FBR_0683_p10	test_unseen		26	primary	-
+lines/FBR_0683_p10_L36.png	FBR_0683_p10	test_unseen		10	primary	-
+lines/FBR_0684_p01_L01.png	FBR_0684_p01	test_unseen		حکومت پاکستان	primary	-
+lines/FBR_0684_p01_L02.png	FBR_0684_p01	test_unseen		فیڈرل بورڈ آف ریونیو	primary	-
+lines/FBR_0684_p01_L03.png	FBR_0684_p01	test_unseen		(ریونیوڈویژن)	primary	-
+lines/FBR_0684_p01_L04.png	FBR_0684_p01	test_unseen		اسلام آباد،15 مارچ،2019ء	primary	-
+lines/FBR_0684_p01_L05.png	FBR_0684_p01	test_unseen		نوٹیفکیشن	primary	-
+lines/FBR_0684_p01_L06.png	FBR_0684_p01	test_unseen		(فیڈرل ایکسائز)	primary	-
+lines/FBR_0684_p01_L07.png	FBR_0684_p01	test_unseen		5o//3-219- فیڈرل ایکسائز ایکٹ، 2005ء کی دفعہ 6 کی ذیلی دفعہ (3)، دفعہ 12 کی ذیلی دفعہ (5) اور دفعہ 40 کے تحت حاصل	primary	-
+lines/FBR_0684_p01_L08.png	FBR_0684_p01	test_unseen		اختیارات کو استعمال کرتے ہوئے، فیڈرل بورڈ آف ریونیو فیڈرل ایکسائز رولز، 2005ء میں مندرجہ ذیل مزید تر امیم کی ہدایت جاری کرتے ہوئے	primary	-
+lines/FBR_0684_p01_L09.png	FBR_0684_p01	test_unseen		خوشی محسوس کر تاہے،یعنی:۔	primary	-
+lines/FBR_0684_p01_L10.png	FBR_0684_p01	test_unseen		متذکرہ بالا رولز کے، رول33 کے ذیلی رول(2) کی شق())، ذیلی شق (ii) کے آخر میں فل سٹاپ کو کولن سے بدل دیا جائے گا اور اس کے بعد	primary	-
+lines/FBR_0684_p01_L11.png	FBR_0684_p01	test_unseen		مندرجہ ذیل شرط کا اضافہ کیا جائے گا، یعنی:-	primary	-
+lines/FBR_0684_p01_L12.png	FBR_0684_p01	test_unseen		"شرط یہ ہے کہ بورڈ پاکستان سے باہر بر آمد کیے جانے والے سگریٹ کے پیکٹس پر کوڈشائع کرنے کی شرط کو ان کیسز میں ہٹا سکتاہے اگر درآمدکنندہ	primary	-
+lines/FBR_0684_p01_L15.png	FBR_0684_p01	test_unseen		[C.No.3/7-ST-L&P/2018]	fallback	A'
+lines/FBR_0684_p01_L16.png	FBR_0684_p01	test_unseen		زاہد بیگ	primary	-
+lines/FBR_0684_p01_L17.png	FBR_0684_p01	test_unseen		سیکنڈ سیکرٹری Saee) پا لیسی)	primary	-

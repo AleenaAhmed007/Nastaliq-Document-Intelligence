@@ -65,7 +65,7 @@
 
 ## Known limitations
 - 343 val lines (b4) and 15 reviewer conflicts unverified; agreement measured on only 38 lines.
-- 14 test lines still await a human check and are excluded from the verified test scores.
+- The 14 test lines that awaited a human check were resolved on 2026-12-05 (12 excluded, 2 corrected); test is now scored on 2,495 lines.
 - Reviewers saw UTRNet's width-400 output.
 - 550 of 789 page annotations are machine-generated; the 3 corrected test pages are not yet human-verified.
 - 17 FBR pages have no body box (probably later pages of multi-page SROs; unconfirmed).
