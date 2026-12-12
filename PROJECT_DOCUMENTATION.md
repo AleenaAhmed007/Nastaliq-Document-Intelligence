@@ -1,8 +1,8 @@
 # Nastaliq Document Intelligence — Complete Project Documentation
 
 > **Course Project — Group 2**
-> **Stage:** Data Collection, Triage, and Ground-Truth Annotation ✅ Complete · Line OCR baselines on val ✅ · Human verification of val line text ✅ (1,067 lines) · Verified OCR evaluation on val ✅
-> **Date:** November 2026
+> **Stage:** Line OCR complete — pretrained hybrid baseline ✅ · verified test/FBR gold ✅ · **UTRNet-Large fine-tuned (Kaggle run 1)** ✅ · recommended FT + Tesseract + serial-dash pipeline **test 8.2% CER / 28.7% WER**, FBR **12.3% / 30.1%**
+> **Date:** December 2026
 
 ---
 
@@ -646,13 +646,13 @@ is slightly better than the hybrid (20.0%).
 
 ### 12.9 Next steps
 
-1. Fill the prepared sheets: `data/review/val_adjudication_b1.xlsx` (15 conflicts; read the two reviews in
-   `data/annotations/review_conflicts.tsv`) and `data/review/val_rereview_b4_b1.xlsx` (343 lines).
-2. ~~Verify the `test` / `test_unseen` line text~~ **Done** (§12.10): 3,330 usable verified lines. Next, rescore
-   the existing prediction files with `eval_ocr.py --verified`, without re-tuning.
-3. ~~Confirm the 14 lines in `data/annotations/gt_audit/needs_human_check.tsv`~~ **Done 2026-12-05**: 12 excluded, 2
-   corrected; test re-scored on 2,495 lines with the same result (`results/ocr/final_test_verified_v2.report.md`).
-4. Decide whether fine-tuning is worthwhile. This needs more training lines than the current 601.
+1. ~~Fill val adjudication~~ **Done 2026-12-06**: 15 conflicts resolved; usable val lines **1,081**. Still open:
+   `val_rereview_b4_b1.xlsx` (343 lines).
+2. ~~Verify the `test` / `test_unseen` line text~~ **Done** (§12.10).
+3. ~~Confirm the 14 pending test lines~~ **Done 2026-12-05**: 12 excluded, 2 corrected; rescored on 2,495 lines
+   (`results/ocr/final_test_verified_v2.report.md`).
+4. ~~Decide whether fine-tuning is worthwhile~~ **Done**: UTRNet-Large fine-tuned on Kaggle (run 1); see §12.11.
+5. Confirm recommended FT routing on annotated `test_unseen_web` pages; then layout, fields, LLM correction.
 
 ### 12.10 Verified test / test_unseen ground truth
 
@@ -664,10 +664,28 @@ Full details: `docs/04_test_ground_truth_verification.md`.
 - **1,132 lines corrected**; 4 reviewer conflicts adjudicated; 24 watermark or stray-mark lines excluded.
 - A fresh 100-line random sample after the fixes had **0 real errors** (93 exact, 6 dot/space differences fixed,
   1 too blurry), so the remaining real-error rate is estimated below about 3%.
-- `verified_lines.tsv`: test + test_unseen 3,330 usable, 39 excluded/illegible, 0 conflicts; val unchanged.
-  Inter-reviewer agreement 97.8% on 185 double-reviewed lines.
+- `verified_lines.tsv`: test + test_unseen ~3,313 usable after V1; val usable **1,081** after conflict adjudication.
+  Inter-reviewer agreement 97.8% on 185 double-reviewed test lines.
 - `merge_review.py` now keeps rows of splits that are not being merged, so a test-only merge no longer
   deletes the val rows.
+
+### 12.11 UTRNet fine-tuning (Kaggle run 1)
+
+Plan: `docs/09_utrnet_finetuning_plan.md`. Overview: `docs/10_architecture_and_history.md`. Log: `docs/05_progress_log.md`.
+
+- Fine-tuned UTRNet-Large on a mix of own verified val lines (80% of pages), synthetic Nastaliq, and public Urdu
+  (UTRSet-Real, UPTI). Monitor (257 held-out val lines): WER **61.2% → 32.1%** (epoch 5).
+- Frozen predictions scored with `eval_ocr.py --verified` (test 2,495 lines; FBR 818 lines):
+
+| System | test CER / WER | FBR CER / WER |
+|---|---|---|
+| Pretrained UTRNet w800 | 15.7% / 51.3% | 14.8% / 35.8% |
+| Fine-tuned alone | 9.5% / 30.3% | 12.9% / 30.1% |
+| **FT + Tesseract A+B + serial-dash (recommended)** | **8.2% / 28.7%** | **12.3% / 30.1%** |
+| Old frozen hybrid (pretrained + Tesseract) | 13.8% / 49.6% | 13.8% / 35.2% |
+
+- Scripts: `utrnet_ft.py`, `serial_dash_rule.py`, `route_ft_tesseract.py`, `ocr_image.py`. Notebooks: `03`–`05`.
+- Caveat: confirm the recommended routing on fresh held-out pages before treating it as final.
 
 ---
 
@@ -695,9 +713,10 @@ flowchart TD
     F --> G["✅ Line Crops Generation (5,407 crops)"]
     G --> I["✅ OCR Baselines on val: UTRNet w400/w800, Tesseract, Hybrid"]
     I --> V["✅ Human Verification of val Line Text (1,067 lines) & Verified CER/WER"]
-    V --> T["✅ Frozen OCR config, single run on test / test_unseen (reference not yet verified)"]
-    T --> H["🔜 Layout Model Fine-Tuning (YOLOv8 / LayoutLMv3)"]
-    H --> J["🔜 End-to-End Extraction Pipeline & Final Report"]
+    V --> T["✅ Frozen pretrained hybrid on test / test_unseen (verified: 13.8% CER)"]
+    T --> FT["✅ UTRNet fine-tune run 1 + FT routing (test 8.2% CER / 28.7% WER)"]
+    FT --> H["🔜 Layout Model Fine-Tuning (YOLOv8 / LayoutLMv3)"]
+    H --> J["🔜 Field Extraction, LLM Correction & Final Report"]
 ```
 
 | Pipeline Stage | Status | Notes |
@@ -710,14 +729,15 @@ flowchart TD
 | 6. Validation & Export | ✅ Complete | `export.json`, `outcomes.json`, `all_pages.jsonl`, `report.txt` |
 | 7. Line Crops Generation | ✅ Complete | 5,407 crops + `lines.tsv` (`export_to_json.py --crops`) |
 | 8. OCR Baselines (val) | ✅ Complete | UTRNet-Large w400/w800 (deterministic), Tesseract, hybrid (§12) |
-| 9. Line-Text Verification (val) | ✅ Complete | 1,067 verified lines (b1–b3); b4 excluded; 15 conflicts open (§12.5) |
-| 9b. Verified OCR Evaluation (val) | ✅ Complete | UTRNet w800 15.2% CER (10.4% Urdu-only), final hybrid 14.5%, original gold 16.2% (§12.6) |
-| 9c. Frozen OCR config + test run | ✅ Complete | Hybrid 23.1% / 16.4% vs unverified reference (superseded by 9e; §12.8) |
-| 9d. Test line-text verification | ✅ Complete | 3,330 verified test/test_unseen lines; 1,132 corrected; final audit 0/100 real errors (§12.10) |
-| 9e. Rescore test with verified text | ✅ Complete | Hybrid 13.8% CER on test (2,493 lines) and 13.8% on test_unseen (823); 14 pending lines excluded (§12.8) |
-| 10. Layout Model Training | 🔜 Planned | YOLO / LayoutLMv3 on 11,765 layout boxes |
-| 11. Field Extraction & Metrics | 🔜 Planned | Field F1 & Layout mAP evaluation; final test-set OCR run |
+| 9. Line-Text Verification (val) | ✅ Complete | 1,081 usable lines after conflict adjudication; 343 b4 still open (§12.5) |
+| 9b. Verified OCR Evaluation (val) | ✅ Complete | UTRNet w800 ~15.3% CER, hybrid ~14.6% on 1,081 lines (§12.6 / v2 report) |
+| 9c. Frozen OCR config + test run | ✅ Complete | Pretrained hybrid 13.8% CER on verified test and FBR (§12.8) |
+| 9d. Test line-text verification | ✅ Complete | ~3,313 usable verified test/test_unseen lines (§12.10) |
+| 9e. Rescore test with verified text | ✅ Complete | Pretrained hybrid 13.8% CER on both held-out splits |
+| 10. UTRNet fine-tuning | ✅ Complete | Kaggle run 1; recommended FT+Tesseract+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%** (§12.11) |
+| 11. Layout Model Training | 🔜 Planned | YOLO / LayoutLMv3 on layout boxes |
+| 12. Field Extraction & Metrics | 🔜 Planned | Field F1 & Layout mAP; LLM correction |
 
 ---
 
-*Updated: November 2026 — Nastaliq Document Intelligence, Group 2*
+*Updated: December 2026 — Nastaliq Document Intelligence, Group 2*

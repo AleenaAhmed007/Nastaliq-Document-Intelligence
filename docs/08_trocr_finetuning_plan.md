@@ -1,7 +1,8 @@
 # TrOCR Fine-Tuning Plan (phase 10)
 
-Status 2026-12-06: code and Colab notebook written and tested on CPU for a few steps. **No GPU run has been made, so no
-quality result exists yet.** Read `05_progress_log.md` §1 (rules) first.
+Status 2026-12-12: code and Colab notebook written and tested on CPU for a few steps. **No GPU run yet.** The team chose
+**UTRNet fine-tuning first** (doc 09; run 1 done — recommended pipeline test 8.2% CER / 28.7% WER). This TrOCR plan stays
+as a **later comparison only**. Read `05_progress_log.md` §1 (rules) first.
 
 ## 1. Goal and success test
 Read one Urdu Nastaliq line image and output its text in reading order, with lower CER and WER than the baselines.
@@ -9,10 +10,11 @@ Read one Urdu Nastaliq line image and output its text in reading order, with low
 | Reference point (verified text) | CER | WER |
 |---|---|---|
 | UTRNet-Large w800 (pretrained), test | 15.7% | 51.3% |
-| Frozen hybrid (UTRNet + Tesseract), test | 13.8% | 49.6% |
+| Frozen hybrid (pretrained + Tesseract), test | 13.8% | 49.6% |
+| Fine-tuned UTRNet + Tesseract + serial-dash (current best) | 8.2% | 28.7% |
 
-Success: lower CER and WER than the hybrid on the frozen test run, reported with the content-type breakdown. A model that
-is close but not better is still a valid result if reported honestly; the course asks for measurement, not a win.
+Success: lower CER and WER than the **current best UTRNet pipeline** on the frozen test run, with the content-type
+breakdown. A model that is close but not better is still a valid result if reported honestly.
 
 ## 2. Model
 `scripts/ocr_trocr.py`. Start: `microsoft/trocr-small-printed` (62M parameters, encoder DeiT-small, 6-layer decoder).

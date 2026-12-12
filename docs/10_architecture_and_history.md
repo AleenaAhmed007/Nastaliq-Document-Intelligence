@@ -1,6 +1,6 @@
 # Architecture and History: what we are building, what we tried, where we stand
 
-Status as of 2026-12-09 (frozen test run scored). This file is the overview. Details and the dated record are in `05_progress_log.md`;
+Status as of 2026-12-12 (fine-tune run 1 scored; recommended FT + Tesseract + serial-dash pipeline). This file is the overview. Details and the dated record are in `05_progress_log.md`;
 each topic below names the document that holds the numbers.
 
 Diagrams are written in Mermaid (rendered by GitHub and by the VS Code Markdown preview with a Mermaid extension).
@@ -36,8 +36,8 @@ flowchart TD
     classDef done fill:#d9f2d9,stroke:#2a7a2a,color:#000
     classDef part fill:#fff2cc,stroke:#b38600,color:#000
     classDef todo fill:#f2d9d9,stroke:#a33,color:#000
-    class A,C,T done
-    class D,E part
+    class A,C,D,T done
+    class E part
     class B,F,G,H todo
 ```
 
@@ -51,8 +51,8 @@ Green = done. Yellow = in progress. Red = not started.
      v                                                                                      |
  [Line detection]  ---- one crop per text_line (5,407 lines in our data)   DONE (phase 3)   |
      v                                                                                      |
- [Line OCR]  fine-tuned UTRNet-Large (HRNet + BiLSTM + CTC)        IN PROGRESS (phase 10a)  |
-     |   \__ lines with only digits / English --> Tesseract `eng`  (hybrid, frozen)         |
+ [Line OCR]  fine-tuned UTRNet-Large (HRNet + BiLSTM + CTC)        DONE (phase 10a)         |
+     |   \__ digits / English --> Tesseract `eng` (rules A+B) + serial-dash rule            |
      v                                                                                      |
  [Post-processing]  fix reversed digit groups; planned: word-list decoding                  |
      |                                                                                      |
@@ -290,7 +290,7 @@ Routing mostly repairs digit-only lines (test CER 29.0% to 19.1%, FBR 40.8% to 1
 The recommended pipeline was chosen after seeing test numbers, so confirm it on new held-out pages.
 
 - The fine-tuned model alone beats the frozen hybrid on both sets. On AJK test the gain is large, but part of it is familiarity with the issuer's wording; the FBR result is the fair generalisation estimate (WER 35.8% to 30.1%).
-- Remaining errors are concentrated in digit-only and English-only lines, where Tesseract did better than UTRNet in the hybrid. A fine-tuned + Tesseract hybrid has not been tried; its routing rule must be chosen on monitor lines, not on test.
+- Digit/English lines still need Tesseract: the recommended pipeline applies the frozen A+B routing plus the serial-dash rule (chosen after seeing test numbers — confirm on fresh held-out pages).
 - One run, one checkpoint, no confidence intervals yet.
 
 ### 7.4 Known weaknesses
@@ -324,6 +324,7 @@ flowchart LR
 |---|---|
 | Frozen test and test_unseen predictions (`notebooks/05_utrnet_final_test_kaggle.ipynb`) | done on Kaggle 2026-12-09 |
 | Official score with `eval_ocr.py --verified`, with and without the serial-dash rule | done 2026-12-10 (`results/ocr/final_ft_*_verified.report.md`) |
+| FT + Tesseract routing + serial-dash (recommended pipeline) | done 2026-12-11; confirm on `test_unseen_web` |
 | Confirm V6 and fix val labels; add `N۔` lines to the synthetic corpus | needs a person to check crops |
 | Fix effective batch (pick a micro-batch that divides the batch) | small code change |
 | Open verification items: V3 (343 val lines), V4 (4 FBR lines without boxes), V5 (spacing rule), 459 unverified train lines | open |
