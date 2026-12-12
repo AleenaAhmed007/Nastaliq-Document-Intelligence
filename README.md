@@ -34,9 +34,9 @@ flowchart TD
 | 5 | **Gemini Vision Annotation Engine** | Gemini-source pages, `data/interim/images/` | `data/annotations/gemini_cache/*.json`, high-precision bounding boxes & clean Nastaliq text for 539 pages | `scripts/gemini_batch_annotate.py` (Gemini Vision API, done) |
 | 6 | **Visual QA Previews** | `export.json`, original page PNGs | `data/previews/*.png` (789 visual preview images with color-coded boxes and tag labels) | `scripts/gemini_batch_annotate.py` / `draw_annotations.py` (done) |
 | 7 | **Dataset Export & Validation** | `data/annotations/export.json` (789 tasks) | `data/processed/pages/*.json` (789 pages), `all_pages.jsonl`, `outcomes.json`, `report.txt` (0 unannotated) | `scripts/export_to_json.py` (done, verified) |
-| 8 | **Line OCR baselines** | `data/processed/lines.tsv` + 5,407 line crops | `results/ocr/*.tsv` (UTRNet-Large w400/w800, Tesseract, pretrained hybrid) | `ocr_utrnet.py`, `ocr_tesseract.py`, `combine_ocr.py`, `postprocess_ocr.py` (done) |
+| 8 | **Line OCR baselines** | `data/processed/lines.tsv` + 5,407 line crops | `results/ocr/*.tsv` (pretrained UTRNet + Tesseract hybrid; archived) | done (prediction TSVs kept; old runner scripts removed) |
 | 9 | **Line-text verification** | review sheets with crop + gold + prediction | `data/annotations/verified_lines.tsv` (val 1,081 usable; test + test_unseen ~3,313 usable) | `make_review_sheet.py`, `merge_review.py` (done; 343 val b4 lines still open) |
-| 10 | **UTRNet fine-tuning** | verified val lines + synthetic + public Urdu sets | `models/utrnet_ft_run1/`, frozen FT test scores | `utrnet_ft.py`, notebooks 03–05 (Kaggle run 1 done) |
+| 10 | **UTRNet fine-tuning (current OCR)** | verified val lines + synthetic + public Urdu sets | `models/utrnet_ft_run1/`, frozen FT test scores | `utrnet_ft.py`, `utrnet_common.py`, notebooks 03–05 |
 | 11 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) | *planned* |
 | 12 | **Evaluation** | records + ground truth | CER/WER against verified text (OCR done), layout mAP@0.5, field F1 | OCR done; layout/fields *planned* |
 
@@ -175,7 +175,7 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── 05_progress_log.md            # Rules, phase table, dated log (source of truth for status)
 │   ├── 09_utrnet_finetuning_plan.md   # Fine-tune settings, data mix, how to run
 │   └── annotation_guide.md           # Team annotation guidelines (Urdu / Roman Urdu)
-├── notebooks/                        # 01 aligner, 02 TrOCR, 03–05 UTRNet Colab/Kaggle/final test
+├── notebooks/                        # 01 aligner, 03–05 UTRNet Colab/Kaggle/final test
 ├── scripts/                          # Pipeline code, run from the repo root
 │   ├── paths.py                      # Single source of truth for all data paths
 │   ├── download_ajkbise.py           # 0. Scrape AJK BISE notices
@@ -184,14 +184,12 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── gemini_batch_annotate.py      # 3. Gemini Vision API batch annotation & preview engine
 │   ├── draw_annotations.py           # Visual QA preview generator
 │   ├── export_to_json.py             # 4. Validate export -> clean per-page JSON dataset (+ --crops line crops)
-│   ├── ocr_utrnet.py                 # 5. Pretrained UTRNet-Large line OCR (--per-line-seed, --resume)
-│   ├── ocr_tesseract.py              # 5. Tesseract 5 line OCR (urd+eng / eng)
-│   ├── postprocess_ocr.py            # 5. Fix reversed digit groups in UTRNet date / number lines
-│   ├── combine_ocr.py                # 5. Hybrid: Tesseract for lines where UTRNet reads no Urdu
-│   ├── utrnet_ft.py                  # 5b. Fine-tune UTRNet-Large (own + synth + public mix)
-│   ├── serial_dash_rule.py           # 5b. Map leading N- → N۔ (val label convention)
-│   ├── route_ft_tesseract.py         # 5b. Optional English-only routing for FT predictions
-│   ├── ocr_image.py                  # 5b. One-page OCR demo (FT weights by default)
+│   ├── utrnet_ft.py                  # 5. Fine-tune UTRNet-Large (own + synth + public mix)
+│   ├── utrnet_common.py              # 5. Shared UTRNet load / preprocess / CTC / aug helpers
+│   ├── ocr_tesseract.py              # 5. Tesseract `eng` for digit/English routing with FT
+│   ├── combine_ocr.py                # 5. Route lines to Tesseract (rules A + B)
+│   ├── serial_dash_rule.py           # 5. Map leading N- → N۔ (val label convention)
+│   ├── ocr_image.py                  # 5. One-page OCR demo (FT weights by default)
 │   ├── eval_ocr.py                   # 6. CER / WER / NED with breakdowns, suspect-reference filter
 │   ├── test_eval_ocr.py              # 6. 15 checks of the metrics and rules
 │   ├── make_review_sheet.py          # 7. Excel sheets for human verification of line text
@@ -258,112 +256,29 @@ Get-Content data/processed/report.txt
 
 ---
 
-## OCR baseline: UTRNet
+## Current OCR: fine-tuned UTRNet
 
 [UTRNet](https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition) (ICDAR 2023, HRNet + DBiLSTM + CTC)
-runs in its own venv so its dependencies stay out of the main environment. Code and weights are CC BY-NC-SA 4.0
-(non-commercial research use only). `third_party/` and `.venv-utrnet/` are git-ignored.
+is fine-tuned for this project (`scripts/utrnet_ft.py`, helpers in `scripts/utrnet_common.py`). Code and weights are
+CC BY-NC-SA 4.0 (non-commercial research use only). `third_party/` and `.venv-utrnet/` are git-ignored.
 
 ```powershell
-# one-time setup (CPU is enough for inference)
-git clone --depth 1 https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition.git third_party/UTRNet
-py -3.13 -m venv .venv-utrnet
-.venv-utrnet\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv-utrnet\Scripts\python -m pip install numpy pillow gdown
-.venv-utrnet\Scripts\python -m gdown 1xXG7vsSePBw4vtapIEdPWEZ-qrbR9Q9K -O third_party/UTRNet/saved_models/UTRNet-Large/best_norm_ED.pth
-
-# line crops -> data/processed/lines.tsv + lines/*.png
-python scripts/export_to_json.py --export data/annotations/export.json --out data/processed --doc-root . --crops
-
-# predict (writes results/ocr/<name>.tsv), then score against the text_line transcriptions
-.venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split val --sample 30
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val_n30.tsv
+# one-time: clone UTRNet + weights into third_party/ (see docs/09_utrnet_finetuning_plan.md)
+# Fine-tune / predict: notebooks/03–05 (Colab or Kaggle), or score saved FT predictions:
+python scripts/eval_ocr.py results/ocr/final_finetuned_test.tsv --verified data/annotations/verified_lines.tsv
+python scripts/serial_dash_rule.py results/ocr/final_finetuned_test.tsv --out results/ocr/final_finetuned_test_serialrule.tsv
+# Optional digit/English routing (recommended pipeline uses combine_ocr.py rules A+B):
+python scripts/ocr_tesseract.py --split test --lang eng --tessdata third_party/tessdata
+python scripts/combine_ocr.py results/ocr/final_finetuned_test.tsv results/ocr/tesseract_eng_test.tsv --out results/ocr/final_ft_c1_test.tsv
+# One-page demo (loads models/utrnet_ft_run1/best.pt when present):
+.venv-utrnet\Scripts\python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir results/single/demo
 ```
 
-Setup notes: `.venv-utrnet` only works on the machine that created it. Rebuild it on another PC with the commands
-above (Python 3.14 + `torch==2.15.0` CPU works too). If the Google Drive download stops part-way, rerun gdown
-with `--continue`. The weights file is 189,581,533 bytes. If a crop in `data/processed/lines/` will not open
-(seen once: 208 files of random bytes on one disk), rebuild the crops into a temporary folder with
-`export_to_json.py --crops --out <tmp>`, check that the readable crops are byte-identical, then copy over only
-the broken ones.
+Pretrained UTRNet / early hybrid **prediction TSVs and reports** remain under `results/ocr/` for comparison. The old
+standalone runners (`ocr_utrnet.py`, `postprocess_ocr.py`, TrOCR) were removed once fine-tuning became the final path.
 
-**UTRNet's predictions are random.** At test time it averages 5 passes with random "temporal dropout" masks
-drawn from `np.random`, one mask per batch. A line's prediction therefore depends on its batch, the run order
-and `--resume`. Two width-400 runs agreed on only 10 of 30 lines (differences of 1–2 characters). Comparing
-settings line by line, e.g. width 400 vs 800, needs `--per-line-seed`. It runs with batch 1 at the same speed
-on CPU and reseeds from the crop name before each line, so a prediction depends only on (crop, seed, width).
-Resume, rerun and batch size give identical output (checked 30/30). These runs are written as `..._det.tsv`:
-
-```powershell
-.venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split val --imgW 400 --per-line-seed --resume
-.venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split val --imgW 800 --per-line-seed --resume
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val_det.tsv results/ocr/utrnet_large_w800_val_det.tsv --out results/ocr/compare_w400_w800_val_det.report.md
-```
-
-### Second OCR system: Tesseract
-
-Tesseract 5 runs on the same crops (`--psm 7`, a single text line) and writes the same TSV format, so
-`eval_ocr.py` compares it with UTRNet line for line. It is deterministic. The Urdu and English models come
-from `tessdata_best` 4.1.0 and are kept in git-ignored `third_party/tessdata`:
-
-```powershell
-winget install UB-Mannheim.TesseractOCR
-mkdir third_party\tessdata
-curl.exe -L -o third_party/tessdata/urd.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/4.1.0/urd.traineddata
-curl.exe -L -o third_party/tessdata/eng.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/4.1.0/eng.traineddata
-python scripts/ocr_tesseract.py --split val --lang urd+eng --tessdata third_party/tessdata
-python scripts/ocr_tesseract.py --split val --lang eng --tessdata third_party/tessdata
-```
-
-The two engines complement each other. UTRNet wins on Urdu, Tesseract `eng` on digits and English.
-`combine_ocr.py` sends a line to Tesseract `eng` when (A) UTRNet's prediction has no Urdu letter, or (B)
-Tesseract's mean word confidence is at least 70 and it read a Latin letter or digit. The rule uses only the
-predictions, never the reference text, and records the choice in the `source` and `why` columns. `ocr_tesseract.py`
-writes the confidence in a `conf` column. Rule B was added and frozen after tuning on verified val only. Rule A alone
-missed English list markers like `(iii)`, which UTRNet reads as Urdu letters (`(تتن)`). The frozen configuration
-is in [`results/ocr/frozen_config.json`](results/ocr/frozen_config.json).
-
-```powershell
-cd scripts
-python combine_ocr.py ../results/ocr/utrnet_large_w800_val_det.tsv ../results/ocr/tesseract_eng_val.tsv --out ../results/ocr/hybrid_final_val.tsv
-```
-
-The older `hybrid_utrnet_w{400,800}_tesseract_eng_val.tsv` files are rule-A-only outputs, kept for comparison.
-
-Ordering caveat: on lines without Urdu, Tesseract writes left-to-right visual order (`-5`), while the review
-rules ask for right-to-left reading order (`5-`). Until verified text exists, compare engines on dates and
-numbers by digit content, not by where the marks sit.
-
-`eval_ocr.py` reports CER, CER without spaces, WER, NED and exact match, broken down by split, capture type,
-line category (`urdu` / `num_latin` / `hw_field`), content and aspect ratio. It also lists the top character confusions and
-the worst lines. Any other OCR system can be compared by writing a TSV with `crop` and `pred` columns.
-
-Lines whose reference cannot be a real transcription (Japanese / Chinese characters hallucinated by the
-annotation model, or a long row of punctuation given for a full sentence) are left out of scoring and listed
-at the end of the report for reviewers to fix. Pass `--keep-suspect` to score them anyway.
-
-UTRNet reads right to left, so on lines with only digits and punctuation it emits a date's digit groups in
-reverse (`10-12-2021` comes out as `2021-12-10`). `postprocess_ocr.py` puts them back in logical order,
-deciding from the prediction only, and keeps the raw file. It leaves list markers as UTRNet emits them
-(`5-` for a printed `-5`), because that is the reading order the review rules ask for:
-
-```powershell
-python scripts/postprocess_ocr.py results/ocr/utrnet_large_w400_val.tsv --out results/ocr/utrnet_large_w400_val_pp.tsv
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val.tsv results/ocr/utrnet_large_w400_val_pp.tsv --out results/ocr/utrnet_large_w400_val_pp.report.md
-python scripts/test_eval_ocr.py      # needs only requirements.txt (openpyxl, pillow); not the UTRNet venv
-```
-
-On val, postprocessing changes 12 predictions: 9 lines get better and 3 get worse against the original gold
-(dates that were already misread), and overall CER is unchanged (23.2%). An earlier version (commit
-`b93a362`) also moved list markers to the front (`5-` → `-5`) and seemed to cut digit-only CER from 76% to
-62%. Almost all of that came from matching the original gold's marker order, which the review treats as wrong,
-so it was withdrawn. Marker order can only be scored fairly against verified text. Postprocessing fixes
-output order only, not UTRNet's recognition. Both reports are kept: `utrnet_large_w400_val.report.md` (raw) and `..._pp.report.md`.
-The reordering is not always right (the 3 worse lines), and it was only tested on lines with no letters.
-Don't extend it to mixed Urdu / English / digit lines without separate evidence.
-
-When reporting, keep three numbers apart: raw UTRNet (the pretrained model as it is), UTRNet + postprocessing
-(plus fixed rule-based order corrections), and the `--verified` evaluation (against human-checked text).
+`eval_ocr.py` reports CER, WER, NED and exact match with content/capture breakdowns. Pass `--verified` for human-checked
+text. `test_eval_ocr.py` self-checks the metrics (15/15).
 
 ### Results before verification (val, preliminary)
 
@@ -515,10 +430,7 @@ line level: the same reference made UTRNet w800 look about 21% CER where the ver
 these numbers as upper bounds and for comparing systems, not as final accuracy.
 
 ```powershell
-.venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split test --imgW 800 --per-line-seed --resume
-.venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split test_unseen --imgW 800 --per-line-seed --resume
-python scripts/ocr_tesseract.py --split test --lang eng --tessdata third_party/tessdata     # and test_unseen, urd+eng
-cd scripts; python combine_ocr.py ../results/ocr/utrnet_large_w800_test_det.tsv ../results/ocr/tesseract_eng_test.tsv --out ../results/ocr/hybrid_final_test.tsv; cd ..
+# Predictions already in results/ocr/ (pretrained hybrid frozen run). Rescore only:
 python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --out results/ocr/final_test_unverified.report.md
 ```
 

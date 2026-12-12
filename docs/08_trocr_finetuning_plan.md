@@ -1,8 +1,8 @@
 # TrOCR Fine-Tuning Plan (phase 10)
 
-Status 2026-12-12: code and Colab notebook written and tested on CPU for a few steps. **No GPU run yet.** The team chose
-**UTRNet fine-tuning first** (doc 09; run 1 done — recommended pipeline test 8.2% CER / 28.7% WER). This TrOCR plan stays
-as a **later comparison only**. Read `05_progress_log.md` §1 (rules) first.
+Status 2026-12-12: **archived.** `scripts/ocr_trocr.py` and `notebooks/02_trocr_finetune_colab.ipynb` were removed once
+UTRNet fine-tuning became the final OCR path (doc 09; recommended pipeline test 8.2% CER / 28.7% WER). This document is
+kept only as the historical TrOCR comparison plan. Read `05_progress_log.md` §1 (rules) first.
 
 ## 1. Goal and success test
 Read one Urdu Nastaliq line image and output its text in reading order, with lower CER and WER than the baselines.

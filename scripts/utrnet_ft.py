@@ -49,11 +49,10 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eval_ocr as EV                                                   # noqa: E402
-import ocr_utrnet as U                                                  # noqa: E402
 import synth_render as SR                                               # noqa: E402
+import utrnet_common as U                                               # noqa: E402
 from ocr_ctc import edit_distance, read_gray, real_page_split           # noqa: E402
-from ocr_trocr import aug_real                                          # noqa: E402
-from postprocess_ocr import fix_ltr_line                                # noqa: E402
+from utrnet_common import aug_real, fix_ltr_line                        # noqa: E402
 
 UTRNET_DIR = os.path.join("third_party", "UTRNet")
 
@@ -114,7 +113,7 @@ class Charset:
 
 
 def prep_gray(gray, imgH, imgW):
-    """uint8 gray array -> float32 (imgH, imgW), identical to ocr_utrnet.preprocess."""
+    """uint8 gray array -> float32 (imgH, imgW), identical to utrnet_common.preprocess."""
     img = Image.fromarray(gray).convert("L").transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     w, h = img.size
     rw = min(imgW, math.ceil(imgH * w / float(h)))
@@ -300,7 +299,7 @@ def collate(batch):
 # ------------------------------------------------------------------ evaluation
 @torch.no_grad()
 def predict_paths(model, cs, paths, names, device, imgH, imgW, seed=0):
-    """Deterministic per-line predictions, as ocr_utrnet.py --per-line-seed (batch 1, RNG reseeded from the crop name)."""
+    """Deterministic per-line predictions (batch 1, RNG reseeded from the crop name)."""
     model.eval()
     out = []
     for p, name in zip(paths, names):

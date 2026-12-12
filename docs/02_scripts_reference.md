@@ -9,9 +9,8 @@ in `scripts/paths.py`.
 download_ajkbise.py → triage.py → make_tasks.py → (Label Studio) → export_to_json.py
                                        ↘ gemini_batch_annotate.py (550 pages)
 export_to_json.py --crops → lines.tsv + crops
-   → ocr_utrnet.py / ocr_tesseract.py → postprocess_ocr.py → combine_ocr.py → eval_ocr.py
    → make_review_sheet.py → (human review) → merge_review.py → eval_ocr.py --verified
-   → utrnet_ft.py (Kaggle notebooks 03–05) → serial_dash_rule.py / combine_ocr.py → eval_ocr.py --verified
+   → utrnet_ft.py + utrnet_common.py (notebooks 03–05) → serial_dash_rule.py / combine_ocr.py (+ ocr_tesseract.py) → eval_ocr.py --verified
 export.json → make_annotation_review_sheet.py → (human review of boxes/fields)
 ```
 
@@ -37,17 +36,14 @@ export.json → make_annotation_review_sheet.py → (human review of boxes/field
 
 | Script | Purpose | Key options |
 |---|---|---|
-| `ocr_utrnet.py` | Pretrained UTRNet-Large on line crops (own venv, code under git-ignored `third_party/`) | `--imgW 400/800`, `--per-line-seed`, `--resume` |
-| `ocr_tesseract.py` | Tesseract 5 single-line mode, outputs word confidence | `--lang urd+eng`/`eng`, `--tessdata` |
-| `postprocess_ocr.py` | Restore digit-group order in dates | `--out` |
-| `combine_ocr.py` | Hybrid: Tesseract `eng` if UTRNet has no Urdu letter (A) or Tesseract confidence ≥ 70 with a Latin letter/digit (B); decided from predictions only | `--min-conf 70` |
-| `utrnet_ft.py` | Fine-tune UTRNet-Large (own + synthetic + public mix, monitor WER, early stop) | used by notebooks 03–04 |
+| `utrnet_ft.py` | Fine-tune UTRNet-Large (own + synthetic + public mix, monitor WER, early stop) | notebooks 03–04 |
+| `utrnet_common.py` | Shared UTRNet load / preprocess / CTC decode / `fix_ltr_line` / `aug_real` | imported by FT + `ocr_image.py` |
+| `ocr_tesseract.py` | Tesseract 5 single-line mode (digit/English routing with FT) | `--lang eng`, `--tessdata` |
+| `combine_ocr.py` | Route to Tesseract `eng` if no Urdu letter (A) or confidence ≥ 70 with Latin/digit (B) | `--min-conf 70` |
 | `make_colab_pack.py` | Build Colab/Kaggle upload pack | → `pack/` |
 | `predict_ft_monitor.py` | Fine-tuned predictions for the 257 monitor lines | → `results/ocr/ft_run1_monitor.tsv` |
 | `serial_dash_rule.py` | Map leading `N-` → `N۔` (val label convention V6) | `--out` |
-| `route_ft_tesseract.py` | Optional English-only routing for FT preds (rule A') | informational; not the recommended path |
 | `ocr_image.py` | One-page OCR demo (projection-profile lines; FT weights by default) | `--weights`, `--no-serial-rule` |
-| `ocr_trocr.py` | TrOCR fine-tune helper (later comparison; see doc 08) | Colab notebook 02 |
 | `synth_corpus.py` / `synth_render.py` | Synthetic Nastaliq lines + degradation | training data for FT |
 | `bidi_visual.py` | Printed-convention bidi for mixed Urdu/digit lines | used by synth / checks |
 | `download_candidates.py` / `triage_new.py` | Extra public documents → `data/interim_web/` | new issuers, unannotated |
@@ -92,8 +88,8 @@ Line statuses: `gold_ok`, `utrnet_ok`, `corrected`, `exclude`, `illegible`.
 
 ## Reproducing the OCR numbers
 1. `export_to_json.py … --crops`
-2. `ocr_utrnet.py --split val --imgW 800 --per-line-seed`; `ocr_tesseract.py --split val --lang eng`
-3. `combine_ocr.py <utrnet.tsv> <tesseract.tsv> --out hybrid.tsv`
-4. `eval_ocr.py hybrid.tsv --verified`
+2. Fine-tune / predict with notebooks 03–05 (`utrnet_ft.py`); or use saved TSVs under `results/ocr/`
+3. Optional: `ocr_tesseract.py` + `combine_ocr.py` + `serial_dash_rule.py` for the recommended FT pipeline
+4. `eval_ocr.py <pred.tsv> --verified`
 
-The UTRNet venv is machine-specific and must be rebuilt per PC (see README).
+The UTRNet venv is machine-specific and must be rebuilt per PC (see README / docs/09).

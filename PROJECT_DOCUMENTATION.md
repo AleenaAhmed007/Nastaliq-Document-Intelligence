@@ -342,12 +342,14 @@ Nastaliq-Document-Intelligence/
 │   ├── gemini_batch_annotate.py        # Gemini Vision API annotation & preview engine
 │   ├── draw_annotations.py             # Visual preview generator
 │   ├── export_to_json.py               # Validation, evidence linking & export pipeline (+ line crops)
-│   ├── ocr_utrnet.py                   # UTRNet-Large line OCR (separate venv)
-│   ├── ocr_tesseract.py                # Tesseract 5 line OCR
-│   ├── postprocess_ocr.py              # Reading-order fix for UTRNet date / number lines
-│   ├── combine_ocr.py                  # UTRNet + Tesseract hybrid routing
+│   ├── utrnet_ft.py                    # Fine-tune UTRNet-Large (current OCR path)
+│   ├── utrnet_common.py                # Shared UTRNet load / preprocess / CTC / aug helpers
+│   ├── ocr_tesseract.py                # Tesseract 5 (digit/English routing with FT)
+│   ├── combine_ocr.py                  # Tesseract routing rules A + B
+│   ├── serial_dash_rule.py             # Leading N- → N۔
+│   ├── ocr_image.py                    # One-page OCR demo (FT weights)
 │   ├── eval_ocr.py                     # OCR metrics, breakdowns, suspect-reference filter
-│   ├── test_eval_ocr.py                # 14 metric / rule checks
+│   ├── test_eval_ocr.py                # metric / rule checks
 │   ├── make_review_sheet.py            # Human-verification sheets for line text
 │   └── merge_review.py                 # Merge reviews, reviewer agreement, adjudication
 ├── results/ocr/                        # OCR predictions, run summaries and evaluation reports
@@ -457,9 +459,9 @@ routing) was made on the 1,437 **val** lines and frozen (`results/ocr/frozen_con
 
 | Engine | Script | Notes |
 |---|---|---|
-| **UTRNet-Large** (ICDAR 2023, HRNet + DBiLSTM + CTC) | `ocr_utrnet.py` | Pretrained on printed Urdu; CC BY-NC-SA (non-commercial). CPU inference, own venv. Input height 32 px, width 400 (trained) or 800. |
-| **Tesseract 5.4** (`tessdata_best` 4.1.0) | `ocr_tesseract.py` | `urd+eng` and `eng` models, single-line mode (`--psm 7`). Deterministic. |
-| **Hybrid (final, frozen)** | `combine_ocr.py` | Uses Tesseract `eng` when UTRNet's output has no Urdu letter (rule A), or when Tesseract's mean word confidence is ≥ 70 and it read a Latin letter or digit (rule B). Decided from predictions, never from the reference. |
+| **UTRNet-Large fine-tuned** (ICDAR 2023, HRNet + DBiLSTM + CTC) | `utrnet_ft.py`, `utrnet_common.py` | Current OCR. Fine-tuned on own + synthetic + public Urdu (§12.11). CC BY-NC-SA. |
+| **Tesseract 5** (`tessdata_best` 4.1.0) | `ocr_tesseract.py` | Used for digit/English routing with the fine-tuned model (`--psm 7`). |
+| **Recommended pipeline** | `combine_ocr.py` + `serial_dash_rule.py` | FT preds + Tesseract rules A+B + serial-dash. Decided from predictions only. |
 
 **UTRNet is not deterministic by default.** At test time it averages 5 passes with random "temporal dropout"
 masks, one mask per batch, so a line's output depends on its batch and on how the run was split. Two identical
@@ -480,7 +482,7 @@ repeated runs are identical (verified 30/30). All comparisons below use this mod
   with no letter or digit, are excluded (5 on val) and listed in the report for reviewers. This is a heuristic,
   not proof the reference is wrong. The report header accounts for every line:
   1,437 = 1,432 scored + 5 suspect.
-- **Postprocessing (`postprocess_ocr.py`):** on lines with only digits and punctuation, UTRNet emits a date's
+- **Postprocessing (`utrnet_common.fix_ltr_line`):** on lines with only digits and punctuation, UTRNet emits a date's
   digit groups in reverse (`2021-12-10` for a printed `10-12-2021`). These are put back in logical order and
   list markers are left in reading order (`5-` for a printed `-5`). The effect on val is small: 12 lines change,
   9 better, 3 worse, overall CER unchanged. An earlier version also moved list markers; its apparent large gain
@@ -684,7 +686,7 @@ Plan: `docs/09_utrnet_finetuning_plan.md`. Overview: `docs/10_architecture_and_h
 | **FT + Tesseract A+B + serial-dash (recommended)** | **8.2% / 28.7%** | **12.3% / 30.1%** |
 | Old frozen hybrid (pretrained + Tesseract) | 13.8% / 49.6% | 13.8% / 35.2% |
 
-- Scripts: `utrnet_ft.py`, `serial_dash_rule.py`, `route_ft_tesseract.py`, `ocr_image.py`. Notebooks: `03`–`05`.
+- Scripts: `utrnet_ft.py`, `utrnet_common.py`, `serial_dash_rule.py`, `combine_ocr.py`, `ocr_image.py`. Notebooks: `03`–`05`.
 - Caveat: confirm the recommended routing on fresh held-out pages before treating it as final.
 
 ---

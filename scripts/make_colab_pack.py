@@ -5,7 +5,7 @@ make_colab_pack.py: bundle everything the Colab notebook needs into one zip you 
     python scripts/make_colab_pack.py                    # -> pack/nastaliq_colab_pack.zip
 
 Contents
-  scripts/            synth_render.py, synth_corpus.py, bidi_visual.py, ocr_ctc.py
+  scripts/            synth_render.py, synth_corpus.py, bidi_visual.py, ocr_ctc.py, utrnet_ft.py, utrnet_common.py
   assets/fonts/       the OFL fonts
   data/synthetic/corpus.tsv
   real/real.tsv       one row per usable verified line: crop, page_id, split, text (reading order)
@@ -62,8 +62,8 @@ def main():
         f.write("crop\tpage_id\tsplit\ttext\n")
         for k in kept:
             f.write("\t".join(k) + "\n")
-    for rel in ("scripts/synth_render.py", "scripts/synth_corpus.py", "scripts/bidi_visual.py", "scripts/ocr_ctc.py", "scripts/ocr_trocr.py",
-                "scripts/utrnet_ft.py", "scripts/ocr_utrnet.py", "scripts/eval_ocr.py", "scripts/postprocess_ocr.py", "scripts/paths.py",
+    for rel in ("scripts/synth_render.py", "scripts/synth_corpus.py", "scripts/bidi_visual.py", "scripts/ocr_ctc.py",
+                "scripts/utrnet_ft.py", "scripts/utrnet_common.py", "scripts/eval_ocr.py", "scripts/paths.py",
                 "data/synthetic/corpus.tsv"):
         os.makedirs(os.path.dirname(os.path.join(stage, rel)), exist_ok=True)
         shutil.copy(os.path.join(ROOT, rel), os.path.join(stage, rel))

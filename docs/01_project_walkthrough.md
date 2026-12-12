@@ -70,7 +70,7 @@ too few to fine-tune, so we **evaluate pretrained engines**: UTRNet-Large (width
 Problems found and fixed:
 1. **UTRNet was not repeatable** (random dropout at inference; two runs agreed on 10/30 lines). Fix:
    `--per-line-seed` (verified 30/30 identical).
-2. **Dates came out backwards** (`2021-12-10` for `10-12-2021`). `postprocess_ocr.py` restores digit-group order.
+2. **Dates came out backwards** (`2021-12-10` for `10-12-2021`). Digit-group order is repaired by `utrnet_common.fix_ltr_line`.
    An earlier version that also moved list markers looked better only because it matched a flawed old convention,
    so it was withdrawn.
 3. **Suspect references** (Japanese/Chinese characters, pure junk) are excluded from scoring and listed.

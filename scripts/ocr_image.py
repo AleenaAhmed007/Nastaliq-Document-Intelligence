@@ -28,8 +28,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ocr_utrnet import build_model, ctc_greedy, load_charset, preprocess  # noqa: E402
-from postprocess_ocr import fix_ltr_line                                   # noqa: E402
+from utrnet_common import build_model, ctc_greedy, fix_ltr_line, load_charset, preprocess  # noqa: E402
 from serial_dash_rule import PAT as SERIAL_PAT                             # noqa: E402
 
 

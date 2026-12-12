@@ -8,7 +8,7 @@ ocr_tesseract.py: run Tesseract 5 on the text_line crops, as a second OCR system
 Input : data/processed/lines.tsv + data/processed/lines/*.png  (export_to_json.py --crops)
 Output: results/ocr/tesseract_<lang>_<splits>.tsv   crop, page_id, split, type, pred, conf   (+ a .json run summary)
         conf = mean Tesseract word confidence (0-100, -1 = no word); combine_ocr.py routes on it
-        Same format as ocr_utrnet.py, so eval_ocr.py scores both side by side on the same lines.
+        Same TSV format as UTRNet predictions, so eval_ocr.py / combine_ocr.py can score and route side by side.
 
 Each crop is one text line, so Tesseract runs with --psm 7 (single text line) and the LSTM engine (--oem 1).
 Tesseract is deterministic: the same crop, version and traineddata always give the same text, so --resume

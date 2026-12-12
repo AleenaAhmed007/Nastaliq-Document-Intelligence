@@ -407,6 +407,13 @@ result with its caveat, and who did it.
 - How: documentation-only edit on `main` content; no model or data change.
 - By: Aleena Ahmed.
 
+### 2026-12-12  Removed pre-fine-tune OCR runner scripts
+- What: deleted standalone pretrained/TrOCR runners once FT became the final OCR path:
+  `ocr_utrnet.py`, `postprocess_ocr.py`, `ocr_trocr.py`, `route_ft_tesseract.py`, `notebooks/02_trocr_finetune_colab.ipynb`.
+- How: shared helpers moved to `scripts/utrnet_common.py`; FT notebooks/scripts import that. Kept `ocr_tesseract.py` +
+  `combine_ocr.py` for the recommended FT routing. Prediction TSVs under `results/ocr/` unchanged.
+- By: Aleena Ahmed.
+
 ### Template for new entries
 ```
 ### YYYY-MM-DD  <short title>

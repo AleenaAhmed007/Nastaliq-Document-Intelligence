@@ -113,7 +113,7 @@ Urdu is read right to left, but digits, dates and English words inside it run le
 
 | Problem | What happens | What we do |
 |---|---|---|
-| CTC reads in one direction (UTRNet reads a flipped crop) | digit groups come out reversed: `10-12-2021` becomes `2021-12-10` | `postprocess_ocr.fix_ltr_line` repairs lines with only digits; fine-tuning on reading-order labels also helps |
+| CTC reads in one direction (UTRNet reads a flipped crop) | digit groups come out reversed: `10-12-2021` becomes `2021-12-10` | `utrnet_common.fix_ltr_line` repairs lines with only digits; fine-tuning on reading-order labels also helps |
 | Standard bidi algorithm does not match the printed date convention | converting labels to visual order round-trips only 86 to 90% of mixed lines | `scripts/bidi_visual.py` follows the printed convention (929 of 929 synthetic lines match the browser) |
 | English and digits are weak in UTRNet | English turned into Urdu-like shapes; digit-only lines 60% CER | hybrid: route such lines to Tesseract `eng` (rules A and B, frozen) |
 | Digits come in several forms | `5`, `۵`, `٥` mean the same | `eval_ocr.py` maps them to ASCII before scoring, so no form is penalised |
@@ -345,7 +345,8 @@ flowchart LR
 | UTRNet fine-tuning plan | `docs/09_utrnet_finetuning_plan.md` |
 | Fine-tuning script | `scripts/utrnet_ft.py` |
 | Pack builder (Colab/Kaggle upload) | `scripts/make_colab_pack.py` → `pack/` |
-| Notebooks: 01 aligner, 02 TrOCR, 03 UTRNet Colab, 04 UTRNet Kaggle, 05 final test Kaggle | `notebooks/` |
+| Notebooks: 01 aligner, 03 UTRNet Colab, 04 UTRNet Kaggle, 05 final test Kaggle | `notebooks/` |
+| Shared UTRNet helpers (load, preprocess, CTC, aug) | `scripts/utrnet_common.py` |
 | Synthetic data, bidi, corpus | `scripts/synth_render.py`, `synth_corpus.py`, `bidi_visual.py` |
 | Scoring | `scripts/eval_ocr.py` (use `--verified data/annotations/verified_lines.tsv`) |
 | Verified text | `data/annotations/verified_lines.tsv` |
