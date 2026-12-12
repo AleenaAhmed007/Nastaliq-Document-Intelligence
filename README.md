@@ -4,7 +4,7 @@ Turn scanned Urdu notices (Nastaliq script) into structured records. For every p
 **date, department, subject and reference number**, and links each value to its exact region in the original
 image so a human can verify it.
 
-> Course Project, Group 2. Current stage: **Line OCR frozen on 1,067 human-verified val lines and run once on test** (val: UTRNet-Large 15.2% CER, 10.4% on Urdu-only lines; frozen UTRNet + Tesseract hybrid 14.5%. Test / test_unseen re-scored on verified text: hybrid 13.8% / 13.8%). See [Results on human-verified val](#results-on-human-verified-val).
+> Course Project, Group 2. Current stage: **UTRNet-Large fine-tuned (Kaggle run 1, epoch 5) and scored on verified test**. Recommended pipeline = fine-tuned UTRNet + frozen Tesseract routing (A+B) + serial-dash rule → **test 8.2% CER / 28.7% WER**, FBR `test_unseen` **12.3% / 30.1%** (old pretrained hybrid was 13.8% CER on both). See [Fine-tuned UTRNet results](#fine-tuned-utrnet-results).
 
 ---
 
@@ -17,8 +17,8 @@ flowchart TD
     C --> D["3. Annotation<br/>• 250 Label Studio / human_gold source pages<br/>• 539 Gemini Vision source pages"]
     D --> E["4. Visual QA Previews (gemini_batch_annotate.py)<br/>Color-coded bounding boxes & Urdu text overlay for all 789 pages"]
     E --> F["5. Clean Dataset Export (export_to_json.py)<br/>789 structured JSON records, outcomes.json, all_pages.jsonl"]
-    F --> G["6. Line OCR (frozen on val, run on test) & Layout Model Training (Planned)<br/>UTRNet + Tesseract hybrid, gold verification, YOLO layout detection"]
-    G --> H["7. Field Extraction & Evaluation (Planned)<br/>Layout mAP@0.5, Field F1, OCR CER/WER"]
+    F --> G["6. Line OCR (done)<br/>Verified gold → pretrained hybrid baseline → UTRNet fine-tune (Kaggle) → FT + Tesseract routing"]
+    G --> H["7. Layout, Field Extraction & LLM Correction (Planned)<br/>Layout mAP@0.5, Field F1, CER/WER"]
 ```
 
 ---
@@ -34,10 +34,11 @@ flowchart TD
 | 5 | **Gemini Vision Annotation Engine** | Gemini-source pages, `data/interim/images/` | `data/annotations/gemini_cache/*.json`, high-precision bounding boxes & clean Nastaliq text for 539 pages | `scripts/gemini_batch_annotate.py` (Gemini Vision API, done) |
 | 6 | **Visual QA Previews** | `export.json`, original page PNGs | `data/previews/*.png` (789 visual preview images with color-coded boxes and tag labels) | `scripts/gemini_batch_annotate.py` / `draw_annotations.py` (done) |
 | 7 | **Dataset Export & Validation** | `data/annotations/export.json` (789 tasks) | `data/processed/pages/*.json` (789 pages), `all_pages.jsonl`, `outcomes.json`, `report.txt` (0 unannotated) | `scripts/export_to_json.py` (done, verified) |
-| 8 | **Line OCR** | `data/processed/lines.tsv` + 5,407 line crops | `results/ocr/*.tsv` predictions per line (UTRNet-Large at width 400 / 800, Tesseract, hybrid) | `ocr_utrnet.py`, `ocr_tesseract.py`, `combine_ocr.py`, `postprocess_ocr.py` (val done) |
-| 9 | **Line-text verification** | review sheets with crop + gold + prediction | `data/annotations/verified_lines.tsv` (1,067 verified val lines), reviewer agreement, conflicts | `make_review_sheet.py`, `merge_review.py` (val batches b1–b3 done; b4 excluded) |
-| 10 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) | *planned* |
-| 11 | **Evaluation** | records + ground truth | CER, WER against verified text (`eval_ocr.py --verified`, done for val), layout mAP@0.5, field F1 | OCR on val done, rest *planned* |
+| 8 | **Line OCR baselines** | `data/processed/lines.tsv` + 5,407 line crops | `results/ocr/*.tsv` (UTRNet-Large w400/w800, Tesseract, pretrained hybrid) | `ocr_utrnet.py`, `ocr_tesseract.py`, `combine_ocr.py`, `postprocess_ocr.py` (done) |
+| 9 | **Line-text verification** | review sheets with crop + gold + prediction | `data/annotations/verified_lines.tsv` (val 1,081 usable; test + test_unseen ~3,313 usable) | `make_review_sheet.py`, `merge_review.py` (done; 343 val b4 lines still open) |
+| 10 | **UTRNet fine-tuning** | verified val lines + synthetic + public Urdu sets | `models/utrnet_ft_run1/`, frozen FT test scores | `utrnet_ft.py`, notebooks 03–05 (Kaggle run 1 done) |
+| 11 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) | *planned* |
+| 12 | **Evaluation** | records + ground truth | CER/WER against verified text (OCR done), layout mAP@0.5, field F1 | OCR done; layout/fields *planned* |
 
 ---
 
@@ -169,8 +170,12 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 ├── requirements.txt                  # Python dependencies
 ├── configs/
 │   └── labelstudio_config.xml        # Label Studio UI (9 classes, per-box & page flags)
-├── docs/
+├── docs/                             # Walkthrough, scripts ref, plans, progress log, architecture
+│   ├── 01_project_walkthrough.md … 10_architecture_and_history.md
+│   ├── 05_progress_log.md            # Rules, phase table, dated log (source of truth for status)
+│   ├── 09_utrnet_finetuning_plan.md   # Fine-tune settings, data mix, how to run
 │   └── annotation_guide.md           # Team annotation guidelines (Urdu / Roman Urdu)
+├── notebooks/                        # 01 aligner, 02 TrOCR, 03–05 UTRNet Colab/Kaggle/final test
 ├── scripts/                          # Pipeline code, run from the repo root
 │   ├── paths.py                      # Single source of truth for all data paths
 │   ├── download_ajkbise.py           # 0. Scrape AJK BISE notices
@@ -179,14 +184,19 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── gemini_batch_annotate.py      # 3. Gemini Vision API batch annotation & preview engine
 │   ├── draw_annotations.py           # Visual QA preview generator
 │   ├── export_to_json.py             # 4. Validate export -> clean per-page JSON dataset (+ --crops line crops)
-│   ├── ocr_utrnet.py                 # 5. UTRNet-Large line OCR (separate venv; --per-line-seed, --resume)
+│   ├── ocr_utrnet.py                 # 5. Pretrained UTRNet-Large line OCR (--per-line-seed, --resume)
 │   ├── ocr_tesseract.py              # 5. Tesseract 5 line OCR (urd+eng / eng)
 │   ├── postprocess_ocr.py            # 5. Fix reversed digit groups in UTRNet date / number lines
 │   ├── combine_ocr.py                # 5. Hybrid: Tesseract for lines where UTRNet reads no Urdu
+│   ├── utrnet_ft.py                  # 5b. Fine-tune UTRNet-Large (own + synth + public mix)
+│   ├── serial_dash_rule.py           # 5b. Map leading N- → N۔ (val label convention)
+│   ├── route_ft_tesseract.py         # 5b. Optional English-only routing for FT predictions
+│   ├── ocr_image.py                  # 5b. One-page OCR demo (FT weights by default)
 │   ├── eval_ocr.py                   # 6. CER / WER / NED with breakdowns, suspect-reference filter
 │   ├── test_eval_ocr.py              # 6. 15 checks of the metrics and rules
 │   ├── make_review_sheet.py          # 7. Excel sheets for human verification of line text
 │   └── merge_review.py               # 7. Merge reviews -> verified_lines.tsv + reviewer agreement
+├── models/utrnet_ft_run1/            # Fine-tune history/plot (best.pt git-ignored)
 ├── results/ocr/                      # Predictions (*.tsv), run summaries (*.json), reports (*.report.md)
 ├── third_party/                      # Git-ignored: UTRNet code + weights, Tesseract tessdata
 ├── data/
@@ -559,12 +569,41 @@ Findings (on verified text; test and test_unseen answer keys were reviewed and a
   (13.8%), so there the OCR does not beat the machine-written text. Digit and English lines are where the OCR is weakest
   (Urdu + English 26.2%).
 
-Verification sheets for `test` are prepared (`python scripts/make_review_sheet.py --pred
-results/ocr/utrnet_large_w800_test_det.tsv --split test --batches 7 --overlap 140`; 7 files of about 385 lines,
-140 lines double-reviewed; manifest in `data/review/test_review_manifest.json`). The sheets are in git as
-`data/review/test_review_b1.xlsx` … `b7.xlsx`, along with `val_adjudication_b1.xlsx` and `val_rereview_b4_b1.xlsx`.
-The same command rebuilds them identically. Once they are filled, rerun `merge_review.py` and
-`eval_ocr.py --verified` on the same prediction files. Do not re-tune anything.
+Verification sheets for `test` were filled and merged; see `docs/04_test_ground_truth_verification.md`. Val conflicts
+were adjudicated (usable val lines **1,081**). **343 val batch-b4 lines** still need a clean re-review
+(`val_rereview_b4_b1.xlsx`).
+
+---
+
+## Fine-tuned UTRNet results
+
+UTRNet-Large was fine-tuned on Kaggle (run 1, T4, 9.3 GPU hours; epoch-5 checkpoint) on a mix of own verified val
+lines (80% of pages), synthetic Nastaliq lines, and public Urdu sets (UTRSet-Real, UPTI). Settings and leakage
+guards are in [`docs/09_utrnet_finetuning_plan.md`](docs/09_utrnet_finetuning_plan.md); the dated record is in
+[`docs/05_progress_log.md`](docs/05_progress_log.md).
+
+| System (verified reference) | test CER / WER / exact | test_unseen (FBR) CER / WER / exact |
+|---|---|---|
+| UTRNet-Large w800, pretrained | 15.7% / 51.3% / 19.9% | 14.8% / 35.8% / 39.0% |
+| Fine-tuned alone (run 1, epoch 5) | 9.5% / 30.3% / 26.7% | 12.9% / 30.1% / 42.7% |
+| **Recommended: FT + Tesseract A+B + serial-dash** | **8.2% / 28.7% / 33.3%** | **12.3% / 30.1% / 44.3%** |
+| Old frozen hybrid (pretrained + Tesseract) | 13.8% / 49.6% / 28.8% | 13.8% / 35.2% / 41.3% |
+
+Reports: [`final_ft_test_verified.report.md`](results/ocr/final_ft_test_verified.report.md),
+[`final_ft_test_unseen_verified.report.md`](results/ocr/final_ft_test_unseen_verified.report.md),
+[`final_ft_c1s_test.report.md`](results/ocr/final_ft_c1s_test.report.md) (recommended pipeline).
+
+Monitor set (257 held-out val lines, also used to pick the checkpoint): WER **61.2% → 32.1%**. Part of the AJK test
+gain is issuer familiarity; FBR is the fair generalisation check. Confirm the recommended routing on fresh held-out
+pages (`test_unseen_web`) once they are annotated. Overview: [`docs/10_architecture_and_history.md`](docs/10_architecture_and_history.md).
+
+```powershell
+# Fine-tune on Colab / Kaggle (see notebooks/03–04); score frozen predictions:
+python scripts/eval_ocr.py results/ocr/final_pretrained_test.tsv results/ocr/final_finetuned_test.tsv --verified data/annotations/verified_lines.tsv
+python scripts/serial_dash_rule.py results/ocr/final_finetuned_test.tsv --out results/ocr/final_finetuned_test_serialrule.tsv
+# One-page demo (uses models/utrnet_ft_run1/best.pt when present):
+python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir results/single/demo
+```
 
 ---
 
@@ -581,16 +620,16 @@ The same command rebuilds them identically. Once they are filled, rerun `merge_r
 - [x] UTRNet-Large baseline on all val lines at width 400 and 800, deterministic (`--per-line-seed`)
 - [x] OCR evaluation with breakdowns, suspect-reference filter and 15 metric checks (`eval_ocr.py`, `test_eval_ocr.py`)
 - [x] Tesseract 5 baseline and UTRNet + Tesseract hybrid (`ocr_tesseract.py`, `combine_ocr.py`)
-- [x] Review sheets for human verification of val line text (`data/review/`, 80 lines double-reviewed)
-- [x] Human review of val line text: 1,067 verified lines (b1–b3), agreement on 38 double-reviewed lines; b4 excluded
-- [x] Evaluation against verified text (`results/ocr/final_val_verified.report.md`): width 800 and the hybrid confirmed
-- [x] Hybrid routing fixed (Tesseract confidence rule) on verified val and configuration frozen (`results/ocr/frozen_config.json`)
-- [x] Single run of the frozen configuration on `test` / `test_unseen` (scored against the unverified reference)
-- [ ] Fill the prepared sheets: adjudication of 15 conflicts (`val_adjudication_b1.xlsx`) and re-review of b4 (`val_rereview_b4_b1.xlsx`, 343 lines)
-- [ ] Verify the `test` line text (sheets prepared, see above) and `test_unseen`, then rescore with `--verified`
+- [x] Human review of val line text (1,081 usable after conflict adjudication; 343 b4 lines still open)
+- [x] Hybrid frozen on verified val; single run on `test` / `test_unseen`; rescored on verified text (hybrid 13.8% CER)
+- [x] Test / test_unseen line-text verification and V1 fixes (`docs/04_test_ground_truth_verification.md`)
+- [x] UTRNet-Large fine-tune run 1 on Kaggle; frozen FT test scored on verified text (test 9.5% CER / 30.3% WER alone)
+- [x] Recommended FT pipeline: Tesseract routing A+B + serial-dash rule (test **8.2% / 28.7%**, FBR **12.3% / 30.1%**)
+- [ ] Re-review val batch b4 (343 lines)
+- [ ] Confirm recommended routing on annotated `test_unseen_web` pages
 - [ ] Layout model training (YOLO / multimodal models)
 - [ ] Field extraction and normalization rules
-- [ ] Final evaluation (verified CER/WER, Layout mAP@0.5, Field F1)
+- [ ] LLM correction; final evaluation (Layout mAP@0.5, Field F1)
 
 ---
 

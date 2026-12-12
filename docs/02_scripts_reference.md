@@ -11,6 +11,7 @@ download_ajkbise.py → triage.py → make_tasks.py → (Label Studio) → expor
 export_to_json.py --crops → lines.tsv + crops
    → ocr_utrnet.py / ocr_tesseract.py → postprocess_ocr.py → combine_ocr.py → eval_ocr.py
    → make_review_sheet.py → (human review) → merge_review.py → eval_ocr.py --verified
+   → utrnet_ft.py (Kaggle notebooks 03–05) → serial_dash_rule.py / combine_ocr.py → eval_ocr.py --verified
 export.json → make_annotation_review_sheet.py → (human review of boxes/fields)
 ```
 
@@ -40,6 +41,16 @@ export.json → make_annotation_review_sheet.py → (human review of boxes/field
 | `ocr_tesseract.py` | Tesseract 5 single-line mode, outputs word confidence | `--lang urd+eng`/`eng`, `--tessdata` |
 | `postprocess_ocr.py` | Restore digit-group order in dates | `--out` |
 | `combine_ocr.py` | Hybrid: Tesseract `eng` if UTRNet has no Urdu letter (A) or Tesseract confidence ≥ 70 with a Latin letter/digit (B); decided from predictions only | `--min-conf 70` |
+| `utrnet_ft.py` | Fine-tune UTRNet-Large (own + synthetic + public mix, monitor WER, early stop) | used by notebooks 03–04 |
+| `make_colab_pack.py` | Build Colab/Kaggle upload pack | → `pack/` |
+| `predict_ft_monitor.py` | Fine-tuned predictions for the 257 monitor lines | → `results/ocr/ft_run1_monitor.tsv` |
+| `serial_dash_rule.py` | Map leading `N-` → `N۔` (val label convention V6) | `--out` |
+| `route_ft_tesseract.py` | Optional English-only routing for FT preds (rule A') | informational; not the recommended path |
+| `ocr_image.py` | One-page OCR demo (projection-profile lines; FT weights by default) | `--weights`, `--no-serial-rule` |
+| `ocr_trocr.py` | TrOCR fine-tune helper (later comparison; see doc 08) | Colab notebook 02 |
+| `synth_corpus.py` / `synth_render.py` | Synthetic Nastaliq lines + degradation | training data for FT |
+| `bidi_visual.py` | Printed-convention bidi for mixed Urdu/digit lines | used by synth / checks |
+| `download_candidates.py` / `triage_new.py` | Extra public documents → `data/interim_web/` | new issuers, unannotated |
 
 All write the same TSV (`crop, page_id, split, type, pred`) so `eval_ocr.py` can compare any systems on identical lines.
 
@@ -71,11 +82,12 @@ Line statuses: `gold_ok`, `utrnet_ok`, `corrected`, `exclude`, `illegible`.
 | `data/annotations/export.json` / `export_full.json` | Label Studio-format annotations, all 789 pages |
 | `data/processed/pages/*.json`, `all_pages.jsonl`, `outcomes.json` | Clean per-page records |
 | `data/processed/lines.tsv` | 5,407 lines (crop path, bbox, original gold text); hash recorded in review manifests |
-| `data/annotations/verified_lines.tsv` | Human-verified line text: val 1,067 usable, test + test_unseen 3,330 usable |
+| `data/annotations/verified_lines.tsv` | Human-verified line text: val 1,081 usable; test + test_unseen ~3,313 usable |
 | `data/annotations/gt_audit/` | Ground-truth audit samples and the 14-line human-check list |
 | `data/review/gt_fixes/` | JSON record of every test ground-truth correction |
-| `results/ocr/*.tsv`, `*.report.md` | Predictions and evaluation reports (`final_*` are the headline ones) |
-| `results/ocr/frozen_config.json` | Frozen OCR configuration |
+| `results/ocr/*.tsv`, `*.report.md` | Predictions and reports (`final_*` pretrained hybrid; `final_ft_*` fine-tuned) |
+| `results/ocr/frozen_config.json` | Frozen pretrained-hybrid OCR configuration |
+| `models/utrnet_ft_run1/` | Fine-tune history/plot (`best.pt` git-ignored) |
 | `data/review/*.xlsx` | Review sheets and manifests (lines and pages) |
 
 ## Reproducing the OCR numbers

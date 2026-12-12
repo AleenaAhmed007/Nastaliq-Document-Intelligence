@@ -1,7 +1,6 @@
 # UTRNet Fine-Tuning Plan (phase 10a)
 
-Status 2026-12-09: run 1 done on Kaggle (monitor WER 61.2% to 32.1%); frozen test run scored on verified text: test 9.5% CER / 30.3% WER, FBR 12.9% / 30.1% (see `05_progress_log.md`, 2026-12-10); with the frozen Tesseract routing and the serial-dash rule: 8.2% / 28.7% and 12.3% / 30.1% (2026-12-11). Earlier status: script and Colab notebook written and tested on CPU. Read `05_progress_log.md` §1 (rules) first. This replaces TrOCR (doc 08) as the first model to try;
-TrOCR stays as a later comparison.
+Status 2026-12-12: **run 1 complete and documented.** Kaggle monitor WER 61.2%→32.1%; verified frozen test: FT alone 9.5% CER / 30.3% WER (FBR 12.9% / 30.1%); **recommended pipeline** = FT + frozen Tesseract A+B + serial-dash → **8.2% / 28.7%** (FBR **12.3% / 30.1%**). See `05_progress_log.md` (2026-12-10/11) and `10_architecture_and_history.md` §7. Read `05_progress_log.md` §1 (rules) first. This replaces TrOCR (doc 08) as the first model to try; TrOCR stays as a later comparison.
 
 ## 1. Why UTRNet first
 - UTRNet-Large already reads printed Urdu: 15.7% CER / 51.3% WER on test, 13.8% / 49.6% with the Tesseract hybrid.
@@ -96,5 +95,6 @@ Digits in labels do not affect scoring because `eval_ocr.py` maps all digit form
   after `fix_ltr_line` ("raw" vs "pp").
 
 ## 9. Next
-If this beats the baseline on the frozen test run: word-list decoding, then LLM correction. If it does not: more
-confirmed real lines (doc 07 §3), then the TrOCR comparison (doc 08).
+Run 1 beat the pretrained hybrid on verified test and FBR. Next: confirm the recommended routing on annotated
+`test_unseen_web` pages; V6 serial-label sign-off; optional word-list decoding / run 2; then layout, fields, and LLM
+correction. TrOCR (doc 08) remains a later comparison only.

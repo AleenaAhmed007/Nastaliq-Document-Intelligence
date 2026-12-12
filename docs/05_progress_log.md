@@ -48,7 +48,7 @@ result with its caveat, and who did it.
 | 8 | Synthetic line generator (fonts, mixed script, degradation, exact word boxes) | Done; set of 3,000 lines tested |
 | 9 | **Word-level ground truth** (plan in `06_word_annotation_plan.md`) | Aligner run in progress; review not started; no longer blocks phase 10 |
 | 9b | **Data audit and verification list** (`07_data_audit_and_verification_list.md`) | Done; team verification (V1 to V9) open |
-| 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Run 1 done on Kaggle (T4, 9.3 h): monitor WER 61.2% to 32.1%.** Frozen test scored (log 2026-12-10): test 9.5% CER / 30.3% WER, FBR 12.9% / 30.1% (hybrid was 13.8% / 49.6% and 13.8% / 35.2%); Tesseract routing and label fix pending |
+| 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
 | 11 | Layout detector (mAP@0.5) | Not started |
 | 12 | Field extraction and field F1, values linked to image regions | Not started |
@@ -399,6 +399,13 @@ result with its caveat, and who did it.
   (digits in table cells). These are the known weak areas (Latin and digit lines); the Tesseract routing would help the English and digit-only cells and is not part of this script.
 - Limit: still a projection-profile detector, not a layout model. Skewed photos, curved lines and handwriting will still be mis-cut. A trained line / layout detector remains phase 11.
 - By: Claude.
+
+### 2026-12-12  README and docs aligned with fine-tune results
+- What: updated `README.md`, `PROJECT_DOCUMENTATION.md`, and docs `01`, `02`, `05` (phase table), `08`, `09`, `10` so the
+  headline stage and numbers match fine-tune run 1 and the recommended FT + Tesseract + serial-dash pipeline
+  (test 8.2% CER / 28.7% WER; FBR 12.3% / 30.1%).
+- How: documentation-only edit on `main` content; no model or data change.
+- By: Aleena Ahmed.
 
 ### Template for new entries
 ```

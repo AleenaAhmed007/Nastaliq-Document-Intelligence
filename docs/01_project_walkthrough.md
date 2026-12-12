@@ -9,7 +9,8 @@ decisions see [03_concepts_and_decisions.md](03_concepts_and_decisions.md).
 Take a photo or scan of an **Urdu Nastaliq notice** (e.g. an AJK Board press release) and automatically extract
 four fields (**department, reference number, date, subject**) while showing *where* on the page each came from.
 Four metrics judge the final system: Layout mAP@0.5, Field F1, OCR CER, OCR WER. So far we have built the
-**dataset and the OCR measurement**. The layout model and end-to-end extractor are not built yet.
+**dataset, verified OCR measurement, and a fine-tuned UTRNet line OCR**. The layout model and end-to-end
+extractor are not built yet.
 
 ## Timeline
 
@@ -24,6 +25,7 @@ Four metrics judge the final system: Layout mAP@0.5, Field F1, OCR CER, OCR WER.
 | 20 Nov | 7. Freeze and test | Hybrid frozen on verified val; run once on test and test_unseen |
 | 20 Nov | 8. Prepare more verification | Sheets for test lines, val conflicts, val b4 re-review |
 | 29 Nov | 9. Audit test annotations | Test data checked against Label Studio; 3 Gemini test pages corrected |
+| Dec 2026 | 10. Verify test gold + fine-tune | Test/FBR lines verified; UTRNet FT run 1; recommended pipeline **8.2% CER / 28.7% WER** on test |
 
 ## Phase 1: Data collection
 `download_ajkbise.py` scrapes ajkbise.net, hashes every file (SHA-256) and writes a manifest. 12 FBR SRO PDFs were
@@ -119,10 +121,20 @@ the verified text, excluding 14 lines still awaiting a human check.
   previews, fields, reviewer columns; the three fixed pages are labelled "gemini, hand-corrected").
 - **Still open:** a human has not yet verified any test page's boxes or fields.
 
+## Phase 10: Fine-tune UTRNet (Dec 2026)
+
+Test and FBR line text were verified; val conflicts resolved (1,081 usable val lines). UTRNet-Large was fine-tuned on
+Kaggle (run 1). Official verified scores:
+
+| System | test CER / WER | FBR CER / WER |
+|---|---|---|
+| Old pretrained hybrid | 13.8% / 49.6% | 13.8% / 35.2% |
+| Fine-tuned alone | 9.5% / 30.3% | 12.9% / 30.1% |
+| **FT + Tesseract + serial-dash (recommended)** | **8.2% / 28.7%** | **12.3% / 30.1%** |
+
+Details: `05_progress_log.md`, `09_utrnet_finetuning_plan.md`, `10_architecture_and_history.md`.
+
 ## What is next
-1. Fill and merge the line sheets: 15 conflicts, 343 b4 lines, then test lines.
-2. Human-review the 52 test pages (and generate sheets for the 823 test_unseen lines and 30 FBR pages).
-3. Re-score existing predictions with `eval_ocr.py --verified` (no re-tuning).
-4. Confirm who reviewed batch b3 (recorded only as "Reviewer").
-5. Rotate the two Gemini API keys that were shared in chat (none are in git).
-6. Train a layout model; build field extraction; compute Field F1 and mAP.
+1. Re-review val batch b4 (343 lines); confirm FT routing on annotated `test_unseen_web` pages.
+2. Train a layout model; build field extraction; compute Field F1 and mAP.
+3. LLM correction (errors fixed vs introduced); optional TrOCR comparison (`08_trocr_finetuning_plan.md`).
