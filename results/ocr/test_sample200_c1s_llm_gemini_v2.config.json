@@ -1,0 +1,46 @@
+{
+  "created_at_utc": "2026-12-13T13:35:44.949907+00:00",
+  "input": "results/ocr/test_sample200_c1s.tsv",
+  "input_rows": 265,
+  "eligible_urdu_rows": 204,
+  "attempted_rows": 204,
+  "provider": "google-genai",
+  "model": "gemini-3.5-flash-lite",
+  "api_key_source": "file:.env",
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "context_window": 2,
+  "guardrails": {
+    "digit_sequence_preservation": true,
+    "protected_identifier_preservation": true,
+    "single_line_only": true,
+    "reject_empty_or_malformed": true,
+    "reject_commentary_or_markdown": true,
+    "edit_distance_cap": 0.35,
+    "fallback_to_raw_ocr_on_failure": true
+  },
+  "prompt_sha256": "91b25690f9b7a87d229f321c988b8bdde10556408519f75ae56a689dd08d6384",
+  "cache_path": "build/llm_cache/test_sample200_c1s_gemini-3.5-flash-lite.jsonl",
+  "outputs": {
+    "raw_tsv": "results/ocr/test_sample200_c1s_llm_gemini_v2_raw.tsv",
+    "guarded_tsv": "results/ocr/test_sample200_c1s_llm_gemini_v2_guarded.tsv"
+  },
+  "summary": {
+    "stats": {
+      "reason_commentary_or_markdown": 4,
+      "reason_digit_mismatch": 20,
+      "reason_foreign_script": 1,
+      "reason_identifier_mismatch": 15,
+      "skipped_empty": 1,
+      "skipped_no_urdu": 60,
+      "status_accepted": 103,
+      "status_api_failed": 0,
+      "status_rejected": 24,
+      "status_unchanged": 77
+    },
+    "avg_latency_s": 0.6793,
+    "total_latency_s": 138.57
+  }
+}
