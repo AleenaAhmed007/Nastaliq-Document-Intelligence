@@ -4,30 +4,35 @@
 **Branch:** `llm-error-correction`  
 **Date:** 2026-12-13  
 **Evaluated Reference:** Human-verified ground truth (`data/annotations/verified_lines.tsv`, read-only, never exposed to the LLM)  
-**Frozen Best Configuration:** `gemini-3.5-flash-lite` · v2 conservative prompt · `temperature=0.0` · `window=±2` · `edit_cap=0.35` · 9 safety guardrails (`v2_guarded`)
+**Frozen v2 Evaluation Configuration:** `gemini-3.5-flash-lite` · v2 conservative prompt · `temperature=0.0` · `window=±2` · `edit_cap=0.35` · 9 safety guardrails (`v2_guarded`)  
+**Subsequent Development Update:** `v2.1` validator guardrails (raw-relative `نوٹ:` check + conservative Latin-token preservation) — evaluated on the monitor set only (Section 9); frozen `v2` outputs remain untouched.
 
 ---
 
 ## 1. Executive Summary
 
-This report documents the end-to-end research, architecture, implementation, verification, development benchmarking, and unseen test-set generalization of **Stage 5: Gemini API post-OCR error correction** for Urdu Nastaliq documents.
+This report documents the end-to-end research, architecture, implementation, verification, development benchmarking, and preliminary held-out test-sample evaluation of **Stage 5: Gemini API post-OCR error correction** for Urdu Nastaliq documents.
 
-Across both the **257-line held-out validation monitor set** and a **265-line stratified whole-page sample of the locked `test` split**, the frozen guarded Gemini pipeline (`v2_guarded`) delivers **highly statistically significant improvements** over plain hybrid OCR (`c1s`: Fine-tuned UTRNet-Large + Tesseract 5 routing + serial-dash postprocessing), with **0 API failures** and **0 digit/identifier corruptions** escaping the guardrails.
+Across both the **257-line held-out validation monitor set** (used for development and prompt/guardrail analysis) and a **265-line stratified whole-page sample (5 of 49 pages) from the locked `test` split**, the frozen guarded Gemini pipeline (`v2_guarded`) consistently reduces character and word error rates relative to plain hybrid OCR (`c1s`: Fine-tuned UTRNet-Large + Tesseract 5 routing + serial-dash postprocessing), with **0 API failures** and **no Gemini-induced mutations** to protected digit sequences or numeric identifiers.
 
-### Headline Replication: Monitor vs. Unseen Test Set (`plain c1s` → `v2_guarded`)
+> **Evaluation scope note:** The complete `test` split (**2,495 lines across 49 pages**) and `test_unseen` split (**818 lines**) have **not** yet been evaluated with the frozen Gemini configuration. The 5-page test sample (265 total lines, 204 OCR-eligible Urdu lines) provides preliminary evidence on held-out pages and is not equivalent to a full test-set evaluation.
 
-| Evaluation Split | Scope | CER % | CER_nosp % | WER % | NED | Exact Match % | Char F/I (Net) | Word F/I (Net) | Word Sign Test ($p$) |
+### Headline Summary: Monitor vs. 5-Page Test Sample (Frozen `v2_guarded` vs. Plain `c1s`)
+
+| Evaluation Split | Scope | CER % | CER_nosp % | WER % | NED | Exact Match % | Char F/I (Net) | Word F/I (Net) | Line Word Sign Test ($p$)* |
 |---|---|---:|---:|---:|---:|---:|---|---|---|
-| **Monitor (all lines)** | 257 lines (6 `val` pages) | 11.0 → **10.3** (−0.7) | 10.2 → **9.6** (−0.6) | 31.0 → **26.4** (−4.6) | 0.205 → **0.199** | 24.5 → **29.2** (+4.7) | 3.68× (+99) | 8.71× (+108) | $9.26 \times 10^{-6}$ |
-| **Monitor (eligible Urdu)** | 200 lines touched by LLM | 10.37 → **9.62** (−0.75) | 9.41 → **8.80** (−0.61) | 29.67 → **24.97** (−4.70) | 0.097 → **0.090** | 27.0 → **33.0** (+6.0) | 3.68× (+99) | 8.71× (+108) | $9.26 \times 10^{-6}$ |
-| **Test sample (all lines)** | 265 lines (5 `test` pages) | 7.9 → **7.1** (−0.8) | 6.5 → **5.9** (−0.6) | 30.7 → **26.0** (−4.7) | 0.167 → **0.162** | 19.6 → **24.2** (+4.6) | 3.58× (+129) | **9.28×** (+149) | $9.33 \times 10^{-12}$ |
-| **Test sample (eligible Urdu)** | 204 lines touched by LLM | 7.42 → **6.69** (−0.73) | 5.96 → **5.41** (−0.55) | 29.72 → **24.92** (−4.80) | 0.068 → **0.061** | 18.1 → **24.0** (+5.9) | 3.58× (+129) | **9.28×** (+149) | $9.33 \times 10^{-12}$ |
+| **Monitor (all lines)** | 257 lines (6 `val` pages; dev) | 11.0 → **10.3** (−0.7) | 10.2 → **9.6** (−0.6) | 31.0 → **26.4** (−4.6) | 0.205 → **0.199** | 24.5 → **29.2** (+4.7) | 3.68× (+99) | 8.71× (+108) | $9.26 \times 10^{-6}$ |
+| **Monitor (OCR-eligible)** | 200 lines sent to LLM | 10.37 → **9.62** (−0.75) | 9.41 → **8.80** (−0.61) | 29.67 → **24.97** (−4.70) | 0.097 → **0.090** | 27.0 → **33.0** (+6.0) | 3.68× (+99) | 8.71× (+108) | $9.26 \times 10^{-6}$ |
+| **Test sample (all lines)** | 265 lines (5 of 49 `test` pages) | 7.9 → **7.1** (−0.8) | 6.5 → **5.9** (−0.6) | 30.7 → **26.0** (−4.7) | 0.167 → **0.162** | 19.6 → **24.2** (+4.6) | 3.58× (+129) | **9.28×** (+149) | $9.33 \times 10^{-12}$ |
+| **Test sample (OCR-eligible)** | 204 lines sent to LLM | 7.42 → **6.69** (−0.73) | 5.96 → **5.41** (−0.55) | 29.72 → **24.92** (−4.80) | 0.068 → **0.061** | 18.1 → **24.0** (+5.9) | 3.58× (+129) | **9.28×** (+149) | $9.33 \times 10^{-12}$ |
+
+*\*Line-level paired sign-test $p$-values treat lines as independent units; because lines are clustered within 6 monitor pages and 5 test pages, these tests do not establish document-level generalization (see Sections 7.2 and 8.2).*
 
 **Key Conclusions:**
-1. **Consistent, generalizable gain:** On unseen test pages, `v2_guarded` reduced CER by **10.1% relative** (`7.9% → 7.1%`), WER by **−4.7 pts** (`30.7% → 26.0%`), and lifted Exact Match by **+4.6 pts**, fixing **9.28 word errors for every 1 introduced**. Every one of the 5 test pages improved WER and none regressed CER.
-2. **Real character/spelling fixes, not just whitespace:** `CER_nosp %` (CER ignoring spaces) dropped by `−0.6 pts` on both monitor (`10.2% → 9.6%`) and test (`6.5% → 5.9%`), outperforming even unguarded raw Gemini (`6.0%` on test).
-3. **Guardrails are non-negotiable:** Unguarded Gemini (`v2_raw`) achieves slightly lower WER (`24.1%` monitor / `25.2%` test), but repeatedly fabricates official dates, fees (e.g., rewriting a correct `-/4850` total to `-/9850` and `2775/-` to `27,757`), phone numbers, and signatures. Guardrails block 100% of digit/identifier mutations and cut newly introduced character errors by 34–63%.
-4. **Biggest remaining bottlenecks identified:** (a) garbled Latin acronyms inside Urdu lines being replaced with invented Urdu agency names, (b) a minor `نوٹ:` false positive in the commentary filter, and (c) isolated `digits_only` lines (`~48%` CER, untouched by text-only LLM).
+1. **Preliminary held-out test evidence mirrors monitor trends:** On the 5-page held-out test sample, frozen `v2_guarded` reduced CER by **10.1% relative** (`7.9% → 7.1%`), WER by **−4.7 pts** (`30.7% → 26.0%`), and lifted Exact Match by **+4.6 pts**, fixing **9.28 word errors for every 1 introduced**. All 5 sampled test pages improved WER and none regressed CER; full-split generalization remains to be confirmed across all 49 `test` pages.
+2. **Real character/spelling fixes, not just whitespace:** `CER_nosp %` (CER ignoring spaces) dropped by `−0.6 pts` on both monitor (`10.2% → 9.6%`) and the 5-page test sample (`6.5% → 5.9%`), outperforming even unguarded raw Gemini (`6.0%` on the test sample).
+3. **Guardrails prevent Gemini-induced numeric fabrication, but cannot fix upstream OCR digit errors:** Unguarded Gemini (`v2_raw`) achieves slightly lower WER (`24.1%` monitor / `25.2%` test sample), but repeatedly fabricates official dates, fees (e.g., rewriting a correct `-/4850` total to `-/9850` and `2775/-` to `27,757`), phone numbers, and signatures. Guardrails prevent Gemini from altering protected digit sequences and numeric identifiers and cut newly introduced character errors by 34–63%. However, they do **not** guarantee that upstream OCR read those digits correctly — pre-existing OCR mistakes in dates, fees, phone numbers, and reference IDs remain unchanged unless corrected via human review or a separate image-assisted (multimodal) stage.
+4. **Remaining bottlenecks & post-freeze `v2.1` fixes:** Analysis of frozen `v2` identified (a) garbled Latin tokens inside Urdu lines being replaced with invented Urdu words/agencies, (b) a `نوٹ:` false positive in the commentary filter, and (c) isolated `digits_only` lines (`~48%` CER). Items (a) and (b) are addressed in a separate post-freeze development update (`v2.1`, Section 9) benchmarked on the monitor set only without altering frozen `v2` artifacts.
 
 ---
 
@@ -94,7 +99,7 @@ flowchart LR
 | `scripts/run_llm_correction.py` | CLI runner (`--check-key`, `--test-api`, `--dry-run`, `--limit`, `--crops`, `--llm-model`, `--edit-cap`, `--min-delay-s`, `--allow-test-splits`) |
 | `scripts/eval_llm_correction.py` | Paired evaluator against baseline `c1s` using unmodified `eval_ocr.normalise(full=True)` (overall + content/capture slices, fixed vs. introduced errors, guardrail violation rates, latency, worst regressions & rejections) |
 | `scripts/ocr_image.py` | Updated single-page OCR demo adding `--llm`, `--llm-model`, `--llm-edit-cap` while preserving `*_ocr_raw.txt` and audit columns in `*_lines.tsv` |
-| `scripts/test_llm_correction.py` | 9 automated unit and integration tests |
+| `scripts/test_llm_correction.py` | Automated unit and integration tests (`9` checks for frozen `v2`; expanded to `11` checks with `v2.1` regressions in Section 9) |
 
 ### 3.3 Experimental Hygiene & Security Controls
 * **Zero ground-truth leakage:** `data/annotations/verified_lines.tsv` is never read by `llm_correction/`; Gemini only sees raw OCR text and its `±2` neighbor OCR lines from the same page.
@@ -145,7 +150,11 @@ The **v2 prompt** (`prompt_sha256: 91b25690...`) added explicit constraints forb
 
 ## 5. Safety Guardrails & Validation (`llm_correction/validator.py`)
 
-Every Gemini response passes through `validate_correction()` before entering guarded output. If **any** rule fails, the system falls back to `raw_ocr`, logs all violated reasons, and sets `needs_human_review=1`.
+The table below documents the **frozen `v2` guardrail set** used in all Sections 7–8 experiments. (Post-freeze `v2.1` additions — raw-relative `نوٹ:` handling and conservative Latin-token preservation — are documented separately in Section 9.)
+
+Every Gemini response passes through `validate_correction()` before entering guarded output. If **any** rule fails, the system falls back to `raw_ocr`, logs all violated reasons as a `;`-separated string (so a single rejected line can trigger multiple non-exclusive reason flags), and sets `needs_human_review=1`.
+
+> **Scope of digit & identifier preservation:** Guardrails #4 and #5 strictly prevent Gemini from modifying digit sequences or structured numeric identifiers present in the raw OCR. They do **not** validate or correct upstream OCR accuracy — any pre-existing OCR errors in dates, fees, phone numbers, or reference IDs remain unchanged in the guarded output and require visual inspection or a dedicated image-assisted stage to fix safely.
 
 | # | Guardrail | Enforcement Mechanism | Reason Code |
 |---|---|---|---|
@@ -205,21 +214,27 @@ All metrics use unmodified `scripts/eval_ocr.py` with `normalise(full=True)`:
 | `v2_raw` | 9.57 | 8.91 | 22.62 | 0.0953 | 33.00 (66/200) |
 | **`v2_guarded`** | **9.62** | **8.80** | **24.97** | **0.0899** | **33.00 (66/200)** |
 
-* **Statistical Significance (`v2_guarded` vs. `c1s`, 200 eligible lines):**
-  * Char sign test: **46 improved vs. 11 worsened** ($p = 3.31 \times 10^{-6}$); 95% paired bootstrap CI for CER delta: **`[-1.31%, -0.29%]`**.
-  * Word sign test: **40 improved vs. 9 worsened** ($p = 9.26 \times 10^{-6}$); 95% paired bootstrap CI for WER delta: **`[-6.85%, -2.80%]`**.
+* **Paired Line-Level Tests (`v2_guarded` vs. `c1s`, 200 OCR-eligible lines):**
+  * Char sign test: **46 improved vs. 11 worsened** ($p = 3.31 \times 10^{-6}$); 95% paired line-level bootstrap CI for CER delta: **`[-1.31%, -0.29%]`**.
+  * Word sign test: **40 improved vs. 9 worsened** ($p = 9.26 \times 10^{-6}$); 95% paired line-level bootstrap CI for WER delta: **`[-6.85%, -2.80%]`**.
+  * *Clustering caveat:* Because the 200 eligible lines come from only **6 pages** (sharing page quality, fonts, institutional boilerplate, and `±2` context windows), lines are not statistically independent. These line-level tests summarize paired consistency within the monitor set rather than proving document-level generalization.
 
 ### 7.3 Monitor Breakdown by Content Type, Capture Type & Page
 
-| Slice | Lines | Plain `c1s` CER / WER / Exact | `v2_guarded` CER / WER / Exact | Word Fixed/Intro (F/I) |
-|---|---:|---|---|---|
-| `urdu_only` | 91 | 11.6% / 34.2% / 37.4% | **9.9% / 26.7% / 44.0%** | 62 / 5 (**12.40×**) |
-| `urdu+digits` | 83 | 8.6% / 26.8% / 24.1% | **8.3% / 24.2% / 30.1%** | 32 / 4 (8.00×) |
-| `urdu+latin` | 24 | 12.0% / 28.6% / 0.0% | **11.8% / 23.6% / 4.2%** | 28 / 5 (5.60×) |
-| `digits_only` *(skipped)* | 56 | 48.2% / 91.1% / 14.3% | 48.2% / 91.1% / 14.3% | 0 / 0 *(untouched)* |
-| `latin_only` *(skipped)* | 3 | 21.0% / 16.7% / 33.3% | 21.0% / 16.7% / 33.3% | 0 / 0 *(untouched)* |
-| Capture: `photo` | 188 | 12.4% / 33.6% / 22.9% | **11.4% / 28.3% / 29.3%** | 111 / 8 (**13.88×**) |
-| Capture: `scan` | 69 | **5.2%** / 19.4% / 29.0% | 5.4% / **18.2%** / 29.0% | 11 / 6 (1.83×) |
+> **Reconciling OCR-based eligibility (`200 / 57`) vs. reference content-type totals (`198 / 59`):**
+> LLM eligibility (`is_urdu_eligible(raw_ocr)`) is decided strictly from **raw OCR text** (zero ground-truth access), whereas the content-type breakdown (`eval_ocr.content_type(verified_text)`) classifies lines by **human-verified reference text**:
+> * **By verified reference (`257` total):** `91` `urdu_only` + `83` `urdu+digits` + `24` `urdu+latin` = **198** Urdu-reference lines; `56` `digits_only` + `3` `latin_only` = **59** non-Urdu-reference lines.
+> * **By OCR eligibility (`257` total):** **200** eligible (`198` Urdu-reference lines **+ 2** `digits_only` reference lines whose garbled raw OCR contained Urdu letters: `AJK_0102_p01_L26` `raw_ocr="کد/////01"` vs. gold `"19/9/2025"`, and `AJK_0144_p01_L10` `raw_ocr="گ۵ہ//کو"` vs. gold `"21/04/25"`) and **57** skipped (`3` empty + `54` non-Urdu raw OCR, comprising `54/56` `digits_only` and `3/3` `latin_only`). Gemini returned both misread `digits_only` lines `unchanged`, so `digits_only` shows 0 edits.
+
+| Slice (by verified reference) | Lines | OCR Eligible / Skipped | Plain `c1s` CER / WER / Exact | `v2_guarded` CER / WER / Exact | Word Fixed/Intro (F/I) |
+|---|---:|---:|---|---|---|
+| `urdu_only` | 91 | 91 / 0 | 11.6% / 34.2% / 37.4% | **9.9% / 26.7% / 44.0%** | 62 / 5 (**12.40×**) |
+| `urdu+digits` | 83 | 83 / 0 | 8.6% / 26.8% / 24.1% | **8.3% / 24.2% / 30.1%** | 32 / 4 (8.00×) |
+| `urdu+latin` | 24 | 24 / 0 | 12.0% / 28.6% / 0.0% | **11.8% / 23.6% / 4.2%** | 28 / 5 (5.60×) |
+| `digits_only` | 56 | 2 / 54 | 48.2% / 91.1% / 14.3% | 48.2% / 91.1% / 14.3% | 0 / 0 *(2 sent, unchanged)* |
+| `latin_only` | 3 | 0 / 3 | 21.0% / 16.7% / 33.3% | 21.0% / 16.7% / 33.3% | 0 / 0 *(all skipped)* |
+| Capture: `photo` | 188 | 150 / 38 | 12.4% / 33.6% / 22.9% | **11.4% / 28.3% / 29.3%** | 111 / 8 (**13.88×**) |
+| Capture: `scan` | 69 | 50 / 19 | **5.2%** / 19.4% / 29.0% | 5.4% / **18.2%** / 29.0% | 11 / 6 (1.83×) |
 
 **Per-Page Pattern (Eligible Urdu Lines):**
 * **Degraded/moderate photos saw the largest wins:** `AJK_0102_p01` (29.49% → **26.14%** CER, 72.19% → **58.28%** WER), `AJK_0116_p02` (9.77% → **9.13%** CER, 24.2% → **33.9%** Exact), `AJK_0144_p01` (4.10% → **3.56%** CER, 37.0% → **48.2%** Exact).
@@ -239,26 +254,33 @@ All metrics use unmodified `scripts/eval_ocr.py` with `normalise(full=True)`:
 | 0.60 | 69 | 20 | 10.1 | 9.5 | 25.4 | 0.201 | 28.8 | 2.95× (+121) | 8.82× (+133) |
 | 1.00 *(no cap)* | 71 | 18 | 10.2 | 9.6 | 25.4 | 0.202 | 28.8 | 2.61× (+113) | 8.82× (+133) |
 
-**Boundary finding:** `0.35–0.40` is the clean safety boundary. Above `0.40`, domain hallucinations enter (`میرپور خاص` replacing `میرپور بغرض اشاعت بطور خبر` at ratio `0.415`); above `0.50`, fabrications escalate sharply (`بازاراں حویلی لکھاڑاں` for a deadline header, replacing a signature with `(مندرجہ بالا قواعد کے مطابق)`).
+**Boundary finding & why `edit_cap = 0.35` remained frozen:**
+* Although `0.40` scored slightly better than `0.35` on the offline monitor sweep (`10.2%` vs. `10.3%` CER, `26.3%` vs. `26.4%` WER), that entire difference came from unlocking **one single monitor line** (`AJK_0102_p01_L37`, edit ratio `0.379`).
+* Immediately above `0.40`, domain hallucinations begin (`AJK_0102_p01_L44` at ratio `0.415` fabricates `میرپور خاص` in place of `میرپور بغرض اشاعت بطور خبر`), and above `0.50` fabrications escalate sharply (`بازاراں حویلی لکھاڑاں` for a deadline header; replacing a signature with `(مندرجہ بالا قواعد کے مطابق)`).
+* **`0.35` was retained as the frozen configuration** to keep a conservative safety buffer below the `0.415` hallucination onset and to avoid post-hoc threshold tuning on a 1-line monitor gain. Consequently, the held-out 5-page test sample in Section 8 evaluates **`edit_cap = 0.35` only** — not `0.40`.
 
 ### 7.5 Monitor Guardrail Audit (`v2_raw` vs. `v2_guarded`)
-Across 200 attempted Urdu lines: **61 accepted**, **111 unchanged**, **28 rejected** (`15` digit mismatches, `12` identifier mismatches, `13` edit-cap `>0.35`, `1` foreign script, `0` format violations), **0 API failures**.
+Across 200 attempted Urdu lines: **61 accepted**, **111 unchanged**, **28 rejected** (`0` API failures). Because a single rejected line can violate multiple guardrails simultaneously (`rejected_reason` stores `;`-separated flags), **per-reason counts are non-exclusive** (`41` total flags across `28` unique rejected lines):
+* **Non-exclusive reason flags:** `15` `digit_mismatch`, `12` `identifier_mismatch`, `13` `edit_cap_exceeded`, `1` `foreign_script`, `0` format/commentary violations.
+* **Exact multi-reason overlap (`28` rejected lines):** `10` `edit_cap` only, `9` `digit + identifier`, `4` `digit` only, `1` `digit + edit_cap`, `1` `identifier + edit_cap`, `1` `digit + identifier + edit_cap`, `1` `identifier` only, `1` `foreign_script` only (`AJK_0121_p01_L03`, Bengali `ন` inside `کوآرڈینেশন`).
 * Auditing all 28 rejected lines against gold revealed **12 true character-level saves** (blocking 10× fee hallucination `2/7757 → 27,757` where gold was `2775/-`, fabricated dates `S7---25 → 07-01-2025` where gold was `01-8-25`, fabricated session `20-2227 → 2022-24` where gold was `27-2025`, and signature erasure).
-* Guardrails cut newly introduced char errors by **63%** (`100 → 37`) and word errors by **42%** (`24 → 14`).
+* Guardrails cut newly introduced char errors by **63%** (`100 → 37`) and word errors by **42%** (`24 → 14`). Remember that keeping raw OCR on rejected digit lines preserves original OCR numeric errors (e.g., `2/7757`, `S7---25`), which cannot be corrected safely without visual inspection.
 
 ---
 
-## 8. Locked Test-Set Generalization Evaluation (265 Lines / 204 Urdu)
+## 8. Preliminary Held-Out Test-Sample Evaluation (5 of 49 `test` Pages: 265 Lines / 204 Urdu)
 
-To verify that monitor improvements generalize without overfitting, the **frozen `v2_guarded` config** (`gemini-3.5-flash-lite`, `edit_cap=0.35`, zero code/prompt edits) was evaluated on a stratified sample of the locked `test` split (`results/ocr/final_ft_c1s_test.tsv`, which totals 2,495 lines / 1,880 Urdu lines across 49 pages: `46.3%` photo / `53.7%` scan).
+To obtain preliminary held-out evidence without overfitting, the **frozen `v2_guarded` config** (`gemini-3.5-flash-lite`, v2 prompt, `temperature=0.0`, `edit_cap=0.35`, zero code/prompt edits) was evaluated on a stratified 5-page sample from the locked `test` split (`results/ocr/final_ft_c1s_test.tsv`, which totals **2,495 lines / 1,880 OCR-eligible Urdu lines across 49 pages**: `46.3%` photo / `53.7%` scan).
+
+> **Scope disclaimer:** This evaluation covers **5 of 49 pages (10.6% of `test` lines)**. It provides preliminary evidence on held-out test documents, **not** a full `test`-split evaluation. The full 2,495-line `test` split and 818-line `test_unseen` split remain unevaluated under the frozen Gemini pipeline.
 
 ### 8.1 Stratified Whole-Page Sampling Protocol
 Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages were sampled (`results/ocr/test_sample200_c1s.tsv`) to preserve full `±2` page-neighbor context and match the full `test` split's photo/scan balance:
-* **Pages sampled (5):** `AJK_0049_p02` (photo, 82 total / 54 Urdu), `AJK_0059_p01` (photo, 38 / 37), `AJK_0134_p01` (scan, 38 / 26), `AJK_0187_p02` (scan, 66 / 63), `AJK_0330_p01` (scan, 41 / 24).
-* **Totals:** **265 lines** (`120` photo / `145` scan), **204 eligible Urdu lines** (`91` photo [`44.6%`] / `113` scan [`55.4%`]), **61 skipped** non-Urdu/empty lines.
+* **Pages sampled (5 of 49):** `AJK_0049_p02` (photo, 82 total / 54 OCR-eligible), `AJK_0059_p01` (photo, 38 / 37), `AJK_0134_p01` (scan, 38 / 26), `AJK_0187_p02` (scan, 66 / 63), `AJK_0330_p01` (scan, 41 / 24).
+* **Totals:** **265 lines** (`120` photo / `145` scan), **204 OCR-eligible Urdu lines** (`91` photo [`44.6%`] / `113` scan [`55.4%`]), **61 skipped** non-Urdu/empty lines.
 * **Execution:** **204 / 204 API calls succeeded (`0` failures)**, `0.68 s/line` avg latency (`138.6 s` total API time).
 
-### 8.2 Overall Test-Sample Metrics
+### 8.2 Overall 5-Page Test-Sample Metrics
 
 #### All 265 Test Sample Lines
 | System | Lines | CER % | CER_nosp % | WER % | NED | Exact % | Char Fixed/Intro (Net, F/I) | Word Fixed/Intro (Net, F/I) | Lines Word (I/=/W) |
@@ -268,21 +290,26 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
 | **`v2_guarded` (frozen)** | **265** | **7.1** | **5.9** | 26.0 | **0.162** | 24.2 | **179 / 50 (+129, 3.58×)** | **167 / 18 (+149, 9.28×)** | **75 / 177 / 13** |
 | *`original_gold` (Eval A)* | *265* | *17.4* | *15.3* | *58.1* | *0.178* | *21.5* | — | — | — |
 
-#### Eligible Urdu Lines Only (`n = 204`)
+#### OCR-Eligible Urdu Lines Only (`n = 204`)
 | System | CER % | CER_nosp % | WER % | NED | Exact % |
 |---|---:|---:|---:|---:|---:|
 | Plain OCR (`c1s`) | 7.42 | 5.96 | 29.72 | 0.0682 | 18.14 (37/204) |
 | `v2_raw` | 6.68 | 5.44 | 24.08 | 0.0609 | 25.49 (52/204) |
 | **`v2_guarded`** | **6.69** | **5.41** | **24.92** | **0.0612** | **24.02 (49/204)** |
 
-* **Statistical Significance (`v2_guarded` vs. `c1s`, 204 eligible lines):**
-  * **Char sign test:** **78 improved vs. 22 worsened** ($p = 1.59 \times 10^{-8}$); 95% paired bootstrap CI for CER delta: **`[-1.04%, -0.41%]`**.
-  * **Word sign test:** **75 improved vs. 13 worsened** ($p = 9.33 \times 10^{-12}$); 95% paired bootstrap CI for WER delta: **`[-6.10%, -3.53%]`**.
+* **Paired Line-Level Tests (`v2_guarded` vs. `c1s`, 204 OCR-eligible lines):**
+  * **Char sign test:** **78 improved vs. 22 worsened** ($p = 1.59 \times 10^{-8}$); 95% paired line-level bootstrap CI for CER delta: **`[-1.04%, -0.41%]`**.
+  * **Word sign test:** **75 improved vs. 13 worsened** ($p = 9.33 \times 10^{-12}$); 95% paired line-level bootstrap CI for WER delta: **`[-6.10%, -3.53%]`**.
+  * *Methodological limitation (page clustering):* Because all 204 eligible lines are drawn from only **5 pages**, lines within a page are correlated (sharing scan/photo noise, layout, notice phrasing, and `±2` context). Line-level sign tests and line-level bootstrap CIs therefore overstate effective degrees of freedom and **must not be interpreted as proof of document-level generalization** across all 49 `test` pages or unseen FBR documents.
 
-### 8.3 Test Breakdown by Page, Capture Type & Content Type
+### 8.3 Test-Sample Breakdown by Page, Capture Type & Content Type
 
-#### Per-Page Results (Eligible Urdu Lines — 5/5 Pages Improved WER, 0/5 Regressed CER)
-| Page | Type | Eligible | Plain `c1s` CER / WER | `v2_guarded` CER / WER | Exact (`c1s → v2_g`) |
+> **Reconciling OCR-based eligibility (`204 / 61`) vs. reference content-type totals (`203 / 62`):**
+> * **By verified reference (`265` total):** `89` `urdu_only` + `72` `urdu+digits` + `42` `urdu+latin` = **203** Urdu-reference lines; `50` `digits_only` + `12` `latin_only` = **62** non-Urdu-reference lines.
+> * **By OCR eligibility (`265` total):** **204** eligible (`203` Urdu-reference lines **+ 1** `digits_only` reference line whose garbled raw OCR contained an Urdu letter: `AJK_0330_p01_L01` `raw_ocr="لit"` vs. gold `"22"`) and **61** skipped (`49/50` `digits_only` + `12/12` `latin_only`). Gemini returned `AJK_0330_p01_L01` `unchanged`, so `digits_only` shows 0 edits.
+
+#### Per-Page Results (OCR-Eligible Urdu Lines — 5/5 Sampled Pages Improved WER, 0/5 Regressed CER)
+| Page | Type | OCR Eligible | Plain `c1s` CER / WER | `v2_guarded` CER / WER | Exact (`c1s → v2_g`) |
 |---|---|---:|---|---|---:|
 | `AJK_0049_p02` | photo | 54 | 5.85% / 27.80% | **4.58% / 21.14%** | 11.1% → **18.5%** |
 | `AJK_0059_p01` | photo | 37 | 6.99% / 27.82% | **6.04% / 20.82%** | 5.4% → **16.2%** |
@@ -291,17 +318,17 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
 | `AJK_0330_p01` | scan | 24 | 4.33% / 20.20% | 4.33% / **18.72%** | 45.8% → 45.8% |
 
 #### Capture Type & Content Type (`c1s → v2_guarded`)
-| Slice | Lines | Plain `c1s` CER / WER / Exact | `v2_guarded` CER / WER / Exact | Word Fixed/Intro (F/I) |
-|---|---:|---|---|---|
-| Capture: `photo` | 120 | 6.6% / 28.6% / 15.8% | **5.5% / 21.9% / 22.5%** | 126 / 10 (**12.60×**) |
-| Capture: `scan` | 145 | 9.2% / 33.4% / 22.8% | **9.0% / 31.0% / 25.5%** | 41 / 8 (**5.12×**) |
-| `urdu_only` | 89 | 4.0% / 25.8% / 34.8% | **2.9% / 19.8% / 40.4%** | 78 / 9 (8.67×) |
-| `urdu+digits` | 72 | 9.0% / 33.4% / 5.6% | **8.6% / 28.8% / 15.3%** | 59 / 6 (**9.83×**) |
-| `urdu+latin` | 42 | 9.9% / 30.1% / 4.8% | **9.1% / 26.7% / 4.8%** | 30 / 3 (**10.00×**) |
-| `digits_only` *(skipped)* | 50 | 47.8% / 92.3% / 12.0% | 47.8% / 92.3% / 12.0% | 0 / 0 *(untouched)* |
-| `latin_only` *(skipped)* | 12 | 14.6% / 29.4% / 75.0% | 14.6% / 29.4% / 75.0% | 0 / 0 *(untouched)* |
+| Slice (by verified reference) | Lines | OCR Eligible / Skipped | Plain `c1s` CER / WER / Exact | `v2_guarded` CER / WER / Exact | Word Fixed/Intro (F/I) |
+|---|---:|---:|---|---|---|
+| Capture: `photo` | 120 | 91 / 29 | 6.6% / 28.6% / 15.8% | **5.5% / 21.9% / 22.5%** | 126 / 10 (**12.60×**) |
+| Capture: `scan` | 145 | 113 / 32 | 9.2% / 33.4% / 22.8% | **9.0% / 31.0% / 25.5%** | 41 / 8 (**5.12×**) |
+| `urdu_only` | 89 | 89 / 0 | 4.0% / 25.8% / 34.8% | **2.9% / 19.8% / 40.4%** | 78 / 9 (8.67×) |
+| `urdu+digits` | 72 | 72 / 0 | 9.0% / 33.4% / 5.6% | **8.6% / 28.8% / 15.3%** | 59 / 6 (**9.83×**) |
+| `urdu+latin` | 42 | 42 / 0 | 9.9% / 30.1% / 4.8% | **9.1% / 26.7% / 4.8%** | 30 / 3 (**10.00×**) |
+| `digits_only` | 50 | 1 / 49 | 47.8% / 92.3% / 12.0% | 47.8% / 92.3% / 12.0% | 0 / 0 *(1 sent, unchanged)* |
+| `latin_only` | 12 | 0 / 12 | 14.6% / 29.4% / 75.0% | 14.6% / 29.4% / 75.0% | 0 / 0 *(all skipped)* |
 
-### 8.4 Qualitative Highlights & Guardrail Catches on Test
+### 8.4 Qualitative Highlights & Guardrail Catches on Test Sample
 
 **Representative Accepted Wins:**
 * `AJK_0049_p02_L17` (**exact match**, +6w / +5c):
@@ -314,33 +341,76 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
   * Plain OCR: `ال اقل کے امتحان کے اختتام کے فورابعدامتحانی مراکز میں اسی امتحانی عملہ کی زیر نگرانی لیے جائیں کے...`
   * Gemini v2: `سال اول کے امتحان کے اختتام کے فورا بعد امتحانی مراکز میں اسی امتحانی عملہ کی زیر نگرانی لیے جائیں گے...`
 
-**High-Risk Hallucinations Blocked by Guardrails (24 rejected: 20 digit, 15 identifier, 4 format/commentary, 0 edit-cap):**
-* **Arithmetic fee corruption** (`AJK_0049_p02_L21`): OCR misread `2775` as `7755`, so Gemini recomputed `7755 + 2075` and corrupted the **correct** total `-/4850` into a **wrong `-/9850`** — blocked by `digit_mismatch`.
-* **Doubled urgent fee** (`AJK_0049_p02_L38`): Gemini changed urgent fee `/ 2000` into `4000/-` — blocked.
-* **Wrong academic session & fabricated phone** (`AJK_0049_p02_L10`, `AJK_0134_p01_L10`): Gemini changed `20-2025` → `2020-2025` (gold `2025-27`) and turned `055557-9-9-0011` into `055-9290011` — both blocked.
+**Guardrail Rejections on Test Sample (`24` unique rejected lines; `40` non-exclusive reason flags):**
+* **Non-exclusive reason flags:** `20` `digit_mismatch`, `15` `identifier_mismatch`, `4` `commentary_or_markdown` (format), `1` `foreign_script`, `0` `edit_cap_exceeded`.
+* **Exact multi-reason overlap (`24` rejected lines):** `13` `digit + identifier`, `6` `digit` only, `3` `commentary_or_markdown` only, `1` `identifier` only, `1` `commentary + digit + identifier + foreign_script` (`AJK_0187_p02_L22`, where Gemini inserted Bengali `ড` inside `سیکنড`, altered `10-0/--0-24ء → 2024ء`, and started with `نوٹ:`).
+* **High-risk hallucinations blocked:**
+  * **Arithmetic fee corruption** (`AJK_0049_p02_L21`): OCR misread `2775` as `7755`, so Gemini recomputed `7755 + 2075` and corrupted the **correct** total `-/4850` into a **wrong `-/9850`** — blocked by `digit_mismatch` + `identifier_mismatch`. (Note: the original OCR error `-/7755` remains in the guarded output and requires visual verification.)
+  * **Doubled urgent fee** (`AJK_0049_p02_L38`): Gemini changed urgent fee `/ 2000` into `4000/-` — blocked.
+  * **Wrong academic session & fabricated phone** (`AJK_0049_p02_L10`, `AJK_0134_p01_L10`): Gemini changed `20-2025` → `2020-2025` (gold `2025-27`) and turned `055557-9-9-0011` into `055-9290011` — both blocked.
 
 ---
 
-## 9. Error Analysis, Known Limitations & Improvement Roadmap
+## 9. Post-Freeze Development Update (`v2.1`): Validator Guardrail Improvements
 
-### 9.1 Concrete Failure Modes Observed Across Monitor & Test
-1. **Garbled Latin acronyms inside Urdu lines (top unguarded semantic regression):**
-   * On monitor: `R ریڈیو → ریڈیو پاکستان` (gold `FM ریڈیو`), `FO O → پی آئی او` (gold `90 FM`), `Uaal → ارسال` (gold `Upload`), `ال نیوز → اے آر وائی` (gold `JK نیوز`).
-   * On test: `Wwu.sses.t پر aaal ... aaeie))` (gold `www.ajkbise.net پر Upload ... (Revised)`) → `Www.bisess.pk پر اپ لوڈ ... آن لائن` (`AJK_0134_p01_L08`).
-2. **Validator false positive on Urdu `نوٹ:` lines:**
-   * `COMMENTARY_PREFIX_RE` in `llm_correction/validator.py` matches `^\s*نوٹ\s*:` to reject LLM meta-notes, which accidentally rejected 2 real official notice lines starting with `نوٹ:` on test (`AJK_0059_p01_L19` and `AJK_0134_p01_L11`). Fix: only flag `نوٹ:` when the raw OCR did *not* already begin with `نوٹ` / `آنوٹ`.
-3. **All-or-nothing rejection on digit lines:**
-   * Several lines with valid multi-word Urdu fixes were completely discarded because Gemini also touched a single digit token (`15` monitor lines, `20` test lines).
-4. **Untouched non-Urdu error pool (`digits_only` ~48% CER):**
-   * Isolated short numeric cells (serial numbers, dates, fees) remain bypassed by design in Stage 5 and represent a major share of total pipeline CER and NED.
+Following the frozen `v2` experiments (Sections 7–8), two P0 validator defects were fixed in a **separate development iteration (`v2.1`)** without altering the frozen `v2` model, prompt, `temperature`, `edit_cap=0.35`, or any frozen `v2` output files. **No locked test splits were rerun.**
 
-### 9.2 Prioritized Improvement Roadmap
+### 9.1 Failure Modes Addressed
+1. **Urdu `نوٹ:` commentary false positive:** Under frozen `v2`, `COMMENTARY_PREFIX_RE` unconditionally rejected any output starting with `نوٹ:` as LLM commentary. On the 5-page test sample, all 4 `commentary_or_markdown` rejections occurred on genuine official notice lines (`AJK_0059_p01_L19` `آنوٹ: → نوٹ:`, `AJK_0134_p01_L11`, `AJK_0187_p02_L22`, and `AJK_0330_p01_L10`).
+2. **Unsafe Latin-token mutations & Urdu transliterations:** Under frozen `v2`, Gemini frequently removed, substituted, or transliterated Latin OCR tokens into invented Urdu entities or wrong English words — on the monitor set, 7 of 10 accepted Latin-changing edits were hallucinations or wrong guesses (`R ریڈیو → ریڈیو پاکستان` [gold `FM`], `FO O → پی آئی او` [gold `90 FM`], `Uaal → ارسال` [gold `Upload`], `Itaaaad → اطلاع` [gold `Up-loding`], `Asee → accept` [gold `Access`], `ncah entiee → Online entries` [gold `Online Account`], and deleting `Ssa` [gold `Online`]).
 
-| Priority | Improvement | Effort | Expected / Verified Impact |
+### 9.2 Implementation (`llm_correction/validator.py`)
+1. **Raw-relative `نوٹ:` check (`_raw_starts_with_urdu_note_prefix` + `has_commentary_or_markdown`):**
+   * `نوٹ:` is removed from the unconditional `COMMENTARY_PREFIX_RE` and evaluated relative to `raw_ocr`:
+   * A response starting with `نوٹ:` (`URDU_NOTE_PREFIX_RE`) is allowed **only if** `raw_ocr` already begins with `نوٹ:` or a 1-character OCR typo before a colon (`EV.edit(norm(prefix), "نوٹ") <= 1`, e.g., `آنوٹ:`).
+   * If `raw_ocr` does **not** begin with a notice `نوٹ:` header, a `نوٹ:` response is still rejected as `commentary_or_markdown`.
+   * Even when `raw_ocr` begins with `نوٹ:`, markdown syntax, wrapping quotes, and nested commentary prefixes after `نوٹ:` (e.g., `نوٹ: تصحیح: ...`) remain rejected.
+2. **Conservative Latin-token preservation (`extract_latin_tokens` → `latin_token_mismatch`):**
+   * Extracts ordered contiguous ASCII Latin alphabetic tokens via `LATIN_TOKEN_RE = re.compile(r"[A-Za-z]+")`, ignoring surrounding punctuation and whitespace (so fixing `IBCC) → (IBCC)` or `پروسیسOnlineہوگا → پروسیس Online ہوگا` or `PTV/APP → PTV / APP` is allowed).
+   * Rejects any response where `extract_latin_tokens(cand_single) != extract_latin_tokens(raw_ocr)` — catching Latin token removal, Latin-to-Urdu transliteration, substitution with a different Latin token, or invention of new Latin tokens, while leaving ordinary Urdu corrections alongside unchanged Latin tokens unaffected.
+
+### 9.3 Automated Regression Tests (`scripts/test_llm_correction.py`)
+Two new regression test functions were added (`urdu_note_prefix_allows_genuine_notices_and_rejects_commentary` and `latin_token_preservation_guardrail`), covering:
+* Genuine `نوٹ:` notices (exact and 1-char typo `آنوٹ:`), unchanged `نوٹ:` preservation, LLM commentary `نوٹ:` rejection when `raw_ocr` lacks `نوٹ:`, non-note colon prefixes (`تاریخ:`), and existing markdown/quote/commentary rejections (including nested `نوٹ: تصحیح:`).
+* Exact Latin preservation, removal, Latin-to-Urdu transliteration (`Upload → اپ لوڈ`, `FO O → پی آئی او`), Latin substitution & invention (`IBCC → FBISE`, `Online → Offline`, injected `FM`), legitimate Urdu fixes alongside unchanged English tokens, multiple Latin tokens per line, and punctuation/spacing changes around Latin tokens.
+
+**Verification results:**
+* `.\.venv\Scripts\python.exe scripts\test_eval_ocr.py` → **15 / 15 passed**.
+* `.\.venv\Scripts\python.exe scripts\test_llm_correction.py` → **11 / 11 passed** (all 9 existing checks + 2 new regression suites).
+
+### 9.4 Separate Monitor-Only Benchmark (`v2.1_guarded` vs. Frozen `v2_guarded`, 0 API Calls)
+To measure the updated validator without spending API quota or touching locked splits, `run_llm_correction.py` was run on the authorized **257-line monitor set** reusing the existing 200-line v2 cache (`build/llm_cache/mon_c1s_gemini_gemini-3.5-flash-lite.jsonl`, 200/200 cache hits), writing to separate files (`results/ocr/mon_c1s_llm_gemini_v2_1_*`):
+
+| Monitor System (257 lines) | Accepted / Unchanged / Rejected | CER % | CER_nosp % | WER % | NED | Exact % | Char Fixed/Intro (Net, F/I) | Word Fixed/Intro (Net, F/I) | Worsened Lines (W / C) |
+|---|---|---:|---:|---:|---:|---:|---|---|---|
+| Plain OCR (`mon_route_c1s`) | — | 11.0 | 10.2 | 31.0 | 0.205 | 24.5 | baseline | baseline | — |
+| Frozen `v2_guarded` *(historical)* | 61 / 111 / 28 | 10.3 | 9.6 | **26.4** | 0.199 | **29.2** | 136 / 37 (+99, 3.68×) | 122 / 14 (+108, 8.71×) | 9 / 11 (13 total) |
+| **`v2_1_guarded` *(dev update)*** | **51 / 111 / 38** | **10.3** | **9.6** | 26.8 | **0.199** | 28.8 | **122 / 22 (+100, 5.55×)** | **111 / 12 (+99, 9.25×)** | **7 / 8 (10 total)** |
+
+* **Non-exclusive rejection flags in `v2_1_guarded` (`38` unique rejected lines, `57` flags):** `15` `digit_mismatch`, `12` `identifier_mismatch`, `13` `edit_cap_exceeded`, `1` `foreign_script`, `16` `latin_token_mismatch`, `0` format/commentary.
+* **Observed effect on monitor:** `v2_1_guarded` cut newly introduced character errors by **41%** (`37 → 22`), lifted overall char F/I from **`3.68×` → `5.55×`** (and on `photo` from `5.73×` → **`10.45×`**), lifted word F/I from **`8.71×` → `9.25×`**, improved `urdu+latin` CER (`11.8% → 11.7%`) and NED (`0.109 → 0.106`), and reduced worsened lines from `13 → 10`.
+
+### 9.5 Remaining Limitations of `v2.1`
+1. **Conservative recall trade-off on benign Latin typos:** Because `latin_token_mismatch` enforces exact Latin token sequence preservation, it intentionally rejects legitimate 1–2 character English OCR fixes such as `Oniine → Online` (`AJK_0116_p02_L06`) and `FBCC → PBCC` (`AJK_0478_p01_L03`). On the monitor set, this traded `+0.4` pts WER (`26.4% → 26.8%`) and 1 exact match (`29.2% → 28.8%`) in exchange for blocking 7 unsafe Latin hallucinations and halving introduced character errors.
+2. **Upstream Latin-to-Urdu OCR corruption cannot be detected from text alone:** When upstream OCR already misreads a Latin acronym as Urdu letters (e.g., `JK نیوز` misread as `ال نیوز` on `AJK_0478_p01_L34`, which Gemini replaced with `اے آر وائی`), `raw_ocr` contains no Latin tokens for the guardrail to protect. Fixing such cases requires image-assisted (multimodal) verification.
+3. **Not yet validated on held-out test splits:** Because `v2.1` was developed after the frozen `v2` test-sample run, its performance on `test` and `test_unseen` has not been evaluated.
+
+---
+
+## 10. Error Analysis, Known Limitations & Improvement Roadmap
+
+### 10.1 Remaining Failure Modes
+1. **All-or-nothing rejection on digit lines:** Lines with valid multi-word Urdu fixes are still discarded completely when Gemini also modifies a single digit token (`15` monitor lines, `20` test-sample lines).
+2. **Untouched non-Urdu error pool (`digits_only` ~48% CER):** Isolated short numeric cells (serial numbers, dates, fees) remain bypassed by design in Stage 5 and represent a major share of total pipeline CER and NED.
+3. **Upstream OCR errors in numeric and Latin fields:** Text-only guardrails preserve original digits and Latin tokens as recognized by OCR; correcting genuine OCR errors in those spans requires looking at the image crop.
+
+### 10.2 Prioritized Improvement Roadmap
+
+| Priority | Improvement | Effort | Status / Expected Impact |
 |---|---|---|---|
-| **P0** | **Fix `نوٹ:` prefix rule + Latin-token preservation guardrail** in `validator.py` | Low (0 API calls) | Eliminates `نوٹ:` false rejections and blocks Latin-to-Urdu entity hallucinations (`R → ریڈیو پاکستان`, `FO O → پی آئی او`, `Uaal → ارسال`); verified `-0.19` CER on monitor offline when paired with `edit_cap=0.40`. |
+| **P0** | **Raw-relative `نوٹ:` check + conservative Latin-token preservation** (`validator.py`) | Low (0 API calls) | **Implemented in `v2.1` (Section 9).** Monitor-only benchmark raised char F/I `3.68× → 5.55×`, word F/I `8.71× → 9.25×`, and reduced worsened lines `13 → 10` (with a small `+0.4` WER trade-off from blocking benign Latin typo edits). |
 | **P1** | **Mask digits & protected IDs (`<NUM_0>`, `<ID_0>`) before prompting, restore after** | Low–Medium | Structurally prevents digit tampering while rescuing valid Urdu fixes currently discarded by whole-line `digit_mismatch` rejections. |
-| **P2** | **Selective Multimodal (Image + OCR) Fallback on Flagged / Latin / Digit Lines** | Medium | Highest ceiling: send cropped line images + OCR draft to Gemini Vision *only* on the ~12% rejected lines (`needs_human_review=1`), `urdu+latin` lines, and `digits_only` lines so Gemini can read `FM`, `JK`, `Upload`, `2775/-`, and `2025-27` directly from pixels. |
+| **P2** | **Selective Multimodal (Image + OCR) Fallback on Flagged / Latin / Digit Lines** | Medium | Highest ceiling: send cropped line images + OCR draft to Gemini Vision *only* on rejected lines (`needs_human_review=1`), `urdu+latin` lines, and `digits_only` lines so Gemini can read `FM`, `JK`, `Upload`, `2775/-`, and `2025-27` directly from pixels. |
 | **P3** | **CTC Confidence Gating** | Medium | Skip text-only LLM calls on already high-confidence clean-scan lines to cut API cost/latency and eliminate ultra-clean-scan over-editing. |
 | **P4** | **Upstream UTRNet Fine-Tuning (Photo Degradation + Tight Digit Crops)** | High | Directly targets the remaining 5–6% character deletion floor on blurry/glare mobile photos and short numeric cells. |
 
@@ -348,9 +418,9 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
 
 ---
 
-## 10. Reproducibility & Artifact Reference
+## 11. Reproducibility & Artifact Reference
 
-### 10.1 Exact CLI Commands
+### 11.1 Exact CLI Commands
 
 ```powershell
 # 1. Automated verification suite
@@ -361,14 +431,23 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
 .\.venv\Scripts\python.exe scripts/run_llm_correction.py --check-key
 .\.venv\Scripts\python.exe scripts/run_llm_correction.py --test-api --llm-model gemini-3.5-flash-lite
 
-# 3. Monitor benchmark (257 lines / 200 Urdu)
+# 3. Monitor benchmark (frozen v2: 257 lines / 200 Urdu)
 .\.venv\Scripts\python.exe scripts/run_llm_correction.py `
   --llm-model gemini-3.5-flash-lite --edit-cap 0.35 --min-delay-s 0.4 `
   --out-raw results/ocr/mon_c1s_llm_gemini_v2_raw.tsv `
   --out-guarded results/ocr/mon_c1s_llm_gemini_v2_guarded.tsv `
   --config-out results/ocr/mon_c1s_llm_gemini_v2.config.json
 
-# 4. Test-set stratified sample benchmark (265 lines / 204 Urdu, frozen v2_guarded)
+# 4. Separate monitor-only v2.1 benchmark (0 new API calls via existing v2 cache)
+.\.venv\Scripts\python.exe scripts/run_llm_correction.py `
+  --input results/ocr/mon_route_c1s.tsv `
+  --llm-model gemini-3.5-flash-lite --edit-cap 0.35 `
+  --cache build/llm_cache/mon_c1s_gemini_gemini-3.5-flash-lite.jsonl `
+  --out-raw results/ocr/mon_c1s_llm_gemini_v2_1_raw.tsv `
+  --out-guarded results/ocr/mon_c1s_llm_gemini_v2_1_guarded.tsv `
+  --config-out results/ocr/mon_c1s_llm_gemini_v2_1.config.json
+
+# 5. Preliminary 5-page test-sample benchmark (frozen v2: 265 lines / 204 Urdu)
 .\.venv\Scripts\python.exe scripts/run_llm_correction.py `
   --input results/ocr/test_sample200_c1s.tsv `
   --llm-model gemini-3.5-flash-lite --edit-cap 0.35 --min-delay-s 0.6 --retries 4 `
@@ -378,7 +457,7 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
   --out-guarded results/ocr/test_sample200_c1s_llm_gemini_v2_guarded.tsv `
   --config-out results/ocr/test_sample200_c1s_llm_gemini_v2.config.json
 
-# 5. Official scoring & paired audit
+# 6. Official scoring & paired audit
 .\.venv\Scripts\python.exe scripts/eval_ocr.py `
   results/ocr/test_sample200_c1s.tsv `
   results/ocr/test_sample200_c1s_llm_gemini_v2_raw.tsv `
@@ -393,13 +472,14 @@ Using `seed=42` blind to ground truth and OCR error rates, 5 complete test pages
   --cache build/llm_cache/test_sample200_c1s_gemini-3.5-flash-lite.jsonl `
   --out results/ocr/test_sample200_c1s_llm_gemini_v2_audit.report.md
 
-# 6. Single-page end-to-end OCR demo with optional Gemini correction
+# 7. Single-page end-to-end OCR demo with optional Gemini correction
 .\.venv-utrnet\Scripts\python.exe scripts/ocr_image.py data/interim/images/AJK_0075_p01.png `
   --out-dir results/single/demo_with_llm --llm --llm-model gemini-3.5-flash-lite
 ```
 
-### 10.2 Generated Result Artifacts
-* **Monitor v1:** `results/ocr/mon_c1s_llm_gemini_{raw,guarded}.tsv`, `mon_c1s_llm_gemini.config.json`, `mon_c1s_llm_gemini_{eval,audit}.report.md`, `mon_c1s_llm_gemini_audit.summary.json`
-* **Monitor v2:** `results/ocr/mon_c1s_llm_gemini_v2_{raw,guarded}.tsv`, `mon_c1s_llm_gemini_v2.config.json`, `mon_c1s_llm_gemini_v2_{eval,audit}.report.md`, `mon_c1s_llm_gemini_v2_audit.summary.json`
-* **Test Sample v2:** `results/ocr/test_sample200_c1s.tsv`, `results/ocr/test_sample200_c1s_llm_gemini_v2_{raw,guarded}.tsv`, `test_sample200_c1s_llm_gemini_v2.config.json`, `test_sample200_c1s_llm_gemini_v2_{eval,audit}.report.md`, `test_sample200_c1s_llm_gemini_v2_audit.summary.json`
+### 11.2 Generated Result Artifacts
+* **Monitor v1 (historical):** `results/ocr/mon_c1s_llm_gemini_{raw,guarded}.tsv`, `mon_c1s_llm_gemini.config.json`, `mon_c1s_llm_gemini_{eval,audit}.report.md`, `mon_c1s_llm_gemini_audit.summary.json`
+* **Monitor v2 (frozen, untouched):** `results/ocr/mon_c1s_llm_gemini_v2_{raw,guarded}.tsv`, `mon_c1s_llm_gemini_v2.config.json`, `mon_c1s_llm_gemini_v2_{eval,audit}.report.md`, `mon_c1s_llm_gemini_v2_audit.summary.json`
+* **Monitor v2.1 (post-freeze guardrail update, monitor-only):** `results/ocr/mon_c1s_llm_gemini_v2_1_{raw,guarded}.tsv`, `mon_c1s_llm_gemini_v2_1.config.json`, `mon_c1s_llm_gemini_v2_1_audit.report.md`
+* **5-Page Test Sample v2 (frozen, untouched):** `results/ocr/test_sample200_c1s.tsv`, `results/ocr/test_sample200_c1s_llm_gemini_v2_{raw,guarded}.tsv`, `test_sample200_c1s_llm_gemini_v2.config.json`, `test_sample200_c1s_llm_gemini_v2_{eval,audit}.report.md`, `test_sample200_c1s_llm_gemini_v2_audit.summary.json`
 * **Resumable Caches (git-ignored):** `build/llm_cache/mon_c1s_gemini_gemini-flash-lite-latest.jsonl`, `build/llm_cache/mon_c1s_gemini_gemini-3.5-flash-lite.jsonl`, `build/llm_cache/test_sample200_c1s_gemini-3.5-flash-lite.jsonl`

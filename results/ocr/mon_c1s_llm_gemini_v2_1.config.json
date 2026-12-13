@@ -1,0 +1,50 @@
+{
+  "created_at_utc": "2026-12-13T14:54:14.835323+00:00",
+  "input": "results/ocr/mon_route_c1s.tsv",
+  "input_rows": 257,
+  "eligible_urdu_rows": 200,
+  "attempted_rows": 200,
+  "provider": "google-genai",
+  "model": "gemini-3.5-flash-lite",
+  "api_key_source": "file:.env",
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "context_window": 2,
+  "guardrails": {
+    "digit_sequence_preservation": true,
+    "protected_identifier_preservation": true,
+    "latin_token_preservation": true,
+    "foreign_script_rejection": true,
+    "single_line_only": true,
+    "reject_empty_or_malformed": true,
+    "reject_commentary_or_markdown": true,
+    "edit_distance_cap": 0.35,
+    "fallback_to_raw_ocr_on_failure": true
+  },
+  "prompt_sha256": "91b25690f9b7a87d229f321c988b8bdde10556408519f75ae56a689dd08d6384",
+  "cache_path": "build/llm_cache/mon_c1s_gemini_gemini-3.5-flash-lite.jsonl",
+  "outputs": {
+    "raw_tsv": "results/ocr/mon_c1s_llm_gemini_v2_1_raw.tsv",
+    "guarded_tsv": "results/ocr/mon_c1s_llm_gemini_v2_1_guarded.tsv"
+  },
+  "summary": {
+    "stats": {
+      "cache_hit": 200,
+      "reason_digit_mismatch": 15,
+      "reason_edit_cap_exceeded": 13,
+      "reason_foreign_script": 1,
+      "reason_identifier_mismatch": 12,
+      "reason_latin_token_mismatch": 16,
+      "skipped_empty": 3,
+      "skipped_no_urdu": 54,
+      "status_accepted": 51,
+      "status_api_failed": 0,
+      "status_rejected": 38,
+      "status_unchanged": 111
+    },
+    "avg_latency_s": 0.6463,
+    "total_latency_s": 129.27
+  }
+}

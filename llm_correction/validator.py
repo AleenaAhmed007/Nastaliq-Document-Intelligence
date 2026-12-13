@@ -1,15 +1,16 @@
 """
 Safety and validation guardrails for LLM OCR error correction.
 
-Enforces all 8 safeguards:
+Enforces safety safeguards:
   1. Preserve all digit sequences (ASCII 0-9, Urdu ۰-۹, Arabic-Indic ٠-٩) in exact order & script.
   2. Protect dates, reference numbers, SRO numbers, amounts, and alphanumeric identifiers containing digits.
-  3. Reject empty or malformed API responses.
-  4. Reject multi-line responses when a single line was requested.
-  5. Reject markdown/commentary/wrapping-quote leakage.
-  6. Reject excessive edits above a configurable normalised character edit-distance cap (default 0.35).
-  7. Fall back to the original OCR prediction whenever validation fails.
-  8. Explicitly record status (accepted / unchanged / rejected / skipped_*) and flag uncertain/rejected lines for review.
+  3. Preserve Latin-script tokens conservatively (reject removal, alteration, transliteration, or invention).
+  4. Reject newly introduced foreign-script characters (e.g., Bengali, Devanagari, CJK).
+  5. Reject empty or malformed API responses.
+  6. Reject multi-line responses when a single line was requested.
+  7. Reject markdown/commentary/wrapping-quote leakage (while allowing genuine notice-header `نوٹ:` lines).
+  8. Reject excessive edits above a configurable normalised character edit-distance cap (default 0.35).
+  9. Fall back to the original OCR prediction whenever validation fails and flag for human review.
 """
 from __future__ import annotations
 
@@ -27,6 +28,13 @@ import eval_ocr as EV  # noqa: E402
 
 # Digit sequences across ASCII, Urdu (Extended Arabic-Indic), and Arabic-Indic scripts
 DIGIT_SEQ_RE = re.compile(r"[0-9۰-۹٠-٩]+")
+
+# Contiguous ASCII Latin alphabetic tokens (ignores surrounding punctuation/spaces)
+LATIN_TOKEN_RE = re.compile(r"[A-Za-z]+")
+
+# Urdu official notice prefix ("نوٹ:") handled relative to raw_ocr rather than unconditionally rejected
+URDU_NOTE_PREFIX_RE = re.compile(r"^\s*نوٹ\s*[:：]")
+RAW_COLON_PREFIX_RE = re.compile(r"^\s*([^\s:：]{1,6})\s*[:：]")
 
 # Structured numeric identifiers: dates (12-11-2026, 2026/02/09), ref/SRO ranges (8389-8400, 21A, F/1),
 # currency/fee notations (-/2000, 2000/-), phone numbers (05827-960006), decimals (12.5)
@@ -59,7 +67,6 @@ COMMENTARY_PREFIX_RE = re.compile(
     r"\[(?:previous|target|next)\s+context|"
     r"تصحیح\s*:|"
     r"درست(?:\s+لائن)?\s*:|"
-    r"نوٹ\s*:|"
     r"وضاحت\s*:"
     r")",
     re.IGNORECASE,
@@ -84,6 +91,23 @@ def extract_digit_sequences(text: str) -> list[str]:
 
 def extract_protected_identifiers(text: str) -> list[str]:
     return PROTECTED_ID_RE.findall(text or "")
+
+
+def extract_latin_tokens(text: str) -> list[str]:
+    """Extract ordered contiguous ASCII Latin alphabetic tokens, ignoring surrounding punctuation/spaces."""
+    return LATIN_TOKEN_RE.findall(text or "")
+
+
+def _raw_starts_with_urdu_note_prefix(raw_ocr: str) -> bool:
+    """Return True if raw_ocr already begins with an official notice `نوٹ:` header (or 1-char OCR typo like `آنوٹ:`)."""
+    raw = raw_ocr or ""
+    if URDU_NOTE_PREFIX_RE.match(raw):
+        return True
+    m = RAW_COLON_PREFIX_RE.match(raw)
+    if not m:
+        return False
+    norm_tok = EV.normalise(m.group(1))
+    return bool(norm_tok) and EV.edit(norm_tok, "نوٹ") <= 1
 
 
 def _is_allowed_letter(ch: str) -> bool:
@@ -122,6 +146,13 @@ def has_commentary_or_markdown(raw_ocr: str, stripped_resp: str) -> bool:
             return True
     if COMMENTARY_PREFIX_RE.search(stripped_resp):
         return True
+    m_note = URDU_NOTE_PREFIX_RE.match(stripped_resp)
+    if m_note:
+        if not _raw_starts_with_urdu_note_prefix(raw_ocr):
+            return True
+        remainder = stripped_resp[m_note.end():]
+        if COMMENTARY_PREFIX_RE.search(remainder):
+            return True
     for q_open, q_close in (('"', '"'), ("'", "'"), ("«", "»")):
         if (stripped_resp.startswith(q_open) and stripped_resp.endswith(q_close) and len(stripped_resp) >= 2
                 and not (raw_ocr.strip().startswith(q_open) and raw_ocr.strip().endswith(q_close))):
@@ -182,6 +213,10 @@ def validate_correction(raw_ocr: str, raw_response: str | None, edit_cap: float 
     # 5b. Foreign-script rejection (e.g., Bengali / Devanagari / CJK hallucinations)
     if has_new_foreign_script(raw_ocr or "", cand_single):
         reasons.append("foreign_script")
+
+    # 5c. Conservative Latin-token preservation (prevent removal, transliteration, alteration, or invention)
+    if extract_latin_tokens(cand_single) != extract_latin_tokens(raw_ocr or ""):
+        reasons.append("latin_token_mismatch")
 
     # 6. Edit-distance safety cap (on project-normalised text)
     norm_orig = EV.normalise(raw_ocr or "")

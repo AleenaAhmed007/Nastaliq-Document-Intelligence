@@ -317,6 +317,8 @@ def run_batch(
         "guardrails": {
             "digit_sequence_preservation": True,
             "protected_identifier_preservation": True,
+            "latin_token_preservation": True,
+            "foreign_script_rejection": True,
             "single_line_only": True,
             "reject_empty_or_malformed": True,
             "reject_commentary_or_markdown": True,

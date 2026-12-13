@@ -15,6 +15,8 @@ Verifies:
      original OCR immutability, unmodified eval_ocr.py compatibility, and eval_llm_correction.py metrics.
   8. Optional --llm integration helper (no-op without --llm, guarded correction with --llm).
   9. Locked split protection (refuses test / test_unseen / >257 val rows during development).
+ 10. Official notice `نوٹ:` prefix handling (allows genuine notice headers, still rejects LLM commentary).
+ 11. Conservative Latin-token preservation (preservation, removal, transliteration, replacement, spacing/punctuation).
 """
 from __future__ import annotations
 
@@ -320,6 +322,116 @@ def locked_splits_refused_during_development():
             raise AssertionError("expected locked split refusal")
         except SystemExit as e:
             assert "locked split" in str(e), str(e)
+
+
+@check
+def urdu_note_prefix_allows_genuine_notices_and_rejects_commentary():
+    # 1. Raw OCR begins with نوٹ: and Gemini returns a corrected official notice -> accepted
+    raw_note = "نوٹ: ایسے تعلیمی ادارہ جات جن کے ذمہ تجدید الحاق فیس واجب الاداہیں"
+    fixed_note = "نوٹ: ایسے تعلیمی ادارہ جات جن کے ذمہ تجدید الحاق فیس واجب الادا ہیں"
+    v_ok = validate_correction(raw_note, fixed_note)
+    assert v_ok["accepted"] and v_ok["guard_status"] == "accepted" and not v_ok["reasons"], v_ok
+    assert v_ok["guarded_pred"] == fixed_note
+
+    # Minor 1-char OCR typo on notice prefix (آنوٹ: -> نوٹ:) -> accepted
+    raw_typo_note = "آنوٹ: فزکس کے امیدواران جوڈویژن امپر وو کر رہے ہیں"
+    fixed_typo_note = "نوٹ: فزکس کے امیدواران جو ڈویژن امپروو کر رہے ہیں"
+    v_typo = validate_correction(raw_typo_note, fixed_typo_note)
+    assert v_typo["accepted"] and v_typo["guard_status"] == "accepted", v_typo
+
+    # 4. Unchanged legitimate official notice beginning with نوٹ: -> unchanged & preserved
+    v_same = validate_correction(fixed_note, fixed_note)
+    assert v_same["accepted"] and v_same["guard_status"] == "unchanged" and v_same["guarded_pred"] == fixed_note, v_same
+
+    # 2. Raw OCR does NOT begin with نوٹ:, but Gemini returns a commentary-style نوٹ: response -> rejected
+    raw_body = "پرنسل صاحبان جملہ کالجز میرپور"
+    v_comm1 = validate_correction(raw_body, "نوٹ: پرنسپل صاحبان جملہ کالجز میرپور")
+    assert not v_comm1["accepted"] and "commentary_or_markdown" in v_comm1["reasons"], v_comm1
+    assert v_comm1["guarded_pred"] == raw_body and v_comm1["needs_human_review"]
+
+    v_comm2 = validate_correction(raw_body, "نوٹ: اس لائن میں کوئی غلطی نہیں ہے۔")
+    assert not v_comm2["accepted"] and "commentary_or_markdown" in v_comm2["reasons"], v_comm2
+
+    # Non-note colon prefix (e.g. تاریخ:) does NOT unlock نوٹ: commentary
+    v_other_colon = validate_correction("تاریخ: 12-02-2026 امتحان", "نوٹ: تاریخ 12-02-2026 امتحان")
+    assert not v_other_colon["accepted"] and "commentary_or_markdown" in v_other_colon["reasons"], v_other_colon
+
+    # 3. Existing commentary / markdown / quote rejections still work (including nested commentary after نوٹ:)
+    assert "commentary_or_markdown" in validate_correction(raw_body, "تصحیح: پرنسپل صاحبان جملہ کالجز میرپور")["reasons"]
+    assert "commentary_or_markdown" in validate_correction(raw_body, "وضاحت: پرنسپل صاحبان")["reasons"]
+    assert "commentary_or_markdown" in validate_correction(raw_body, "Note: پرنسپل صاحبان")["reasons"]
+    assert "commentary_or_markdown" in validate_correction(raw_note, "نوٹ: تصحیح: " + fixed_note[5:])["reasons"]
+    assert "commentary_or_markdown" in validate_correction(raw_note, f"**{fixed_note}**")["reasons"]
+    assert "commentary_or_markdown" in validate_correction(raw_note, f'"{fixed_note}"')["reasons"]
+
+
+@check
+def latin_token_preservation_guardrail():
+    # 1. Exact Latin token preservation (unchanged)
+    line_en = "تبدیلی گروپ کا پروسیس Online ہوگا۔"
+    v_exact = validate_correction(line_en, line_en)
+    assert v_exact["accepted"] and v_exact["guard_status"] == "unchanged", v_exact
+
+    # 2. Latin token removal -> rejected
+    raw_rem = "13۔ نیوز ایڈیٹر صاحب R ریڈیو بالائی منزل میرپور بطور خبر۔"
+    v_rem = validate_correction(raw_rem, "13۔ نیوز ایڈیٹر صاحب ریڈیو بالائی منزل میرپور بطور خبر۔")
+    assert not v_rem["accepted"] and "latin_token_mismatch" in v_rem["reasons"] and v_rem["guarded_pred"] == raw_rem, v_rem
+
+    # 3. Latin-to-Urdu transliteration -> rejected
+    raw_tr1 = "4۔ سسٹم انالسٹ صاحبہ شعبہ کمپیوٹر بورڈ ہذا بغرض Upload بطور خبر۔"
+    v_tr1 = validate_correction(raw_tr1, "4۔ سسٹم انالسٹ صاحبہ شعبہ کمپیوٹر بورڈ ہذا بغرض اپ لوڈ بطور خبر۔")
+    assert not v_tr1["accepted"] and "latin_token_mismatch" in v_tr1["reasons"] and v_tr1["guarded_pred"] == raw_tr1, v_tr1
+
+    raw_tr2 = "8۔ نیوز آڈیٹر صاحب FO O میرپور"
+    v_tr2 = validate_correction(raw_tr2, "8۔ نیوز آڈیٹر صاحب پی آئی او میرپور")
+    assert not v_tr2["accepted"] and "latin_token_mismatch" in v_tr2["reasons"] and v_tr2["guarded_pred"] == raw_tr2, v_tr2
+
+    # 4. Replacement with a different Latin token (and inventing a new Latin token) -> rejected
+    raw_rep = "انٹر بورڈ کمیٹی (IBCC) کی منظوری کی روشنی میں"
+    v_rep = validate_correction(raw_rep, "انٹر بورڈ کمیٹی (FBISE) کی منظوری کی روشنی میں")
+    assert not v_rep["accepted"] and "latin_token_mismatch" in v_rep["reasons"] and v_rep["guarded_pred"] == raw_rep, v_rep
+
+    raw_rep2 = "تبدیلی گروپ کا پروسیس Online ہوگا۔"
+    v_rep2 = validate_correction(raw_rep2, "تبدیلی گروپ کا پروسیس Offline ہوگا۔")
+    assert not v_rep2["accepted"] and "latin_token_mismatch" in v_rep2["reasons"], v_rep2
+
+    raw_inv = "نیوز ایڈیٹر صاحب ریڈیو میرپور"
+    v_inv = validate_correction(raw_inv, "نیوز ایڈیٹر صاحب FM ریڈیو میرپور")
+    assert not v_inv["accepted"] and "latin_token_mismatch" in v_inv["reasons"], v_inv
+
+    # 5. Legitimate Urdu correction alongside an unchanged English token -> accepted
+    raw_mix = "تبدیلی مضمون کا پروسیس Online مقررہے اور داخلہ فارم"
+    fixed_mix = "تبدیلی مضمون کا پروسیس Online مقرر ہے اور داخلہ فارم"
+    v_mix = validate_correction(raw_mix, fixed_mix)
+    assert v_mix["accepted"] and v_mix["guard_status"] == "accepted" and v_mix["guarded_pred"] == fixed_mix, v_mix
+
+    # 6. Multiple Latin tokens in one line: all preserved -> accepted; one dropped/altered -> rejected
+    raw_multi = "نمائیندہ صاحبان PPE/MPP/آج/NR۷/ریڈیو FR میرپور"
+    fixed_multi = "نمائندہ صاحبان PPE/MPP/آج/NR۷/ریڈیو FR میرپور"
+    v_m_ok = validate_correction(raw_multi, fixed_multi)
+    assert v_m_ok["accepted"] and v_m_ok["guard_status"] == "accepted", v_m_ok
+
+    v_m_drop = validate_correction(raw_multi, "نمائندہ صاحبان PPE/آج/NR۷/ریڈیو FR میرپور")
+    assert not v_m_drop["accepted"] and "latin_token_mismatch" in v_m_drop["reasons"], v_m_drop
+
+    v_m_swap = validate_correction(raw_multi, "نمائندہ صاحبان PPE/APP/آج/NR۷/ریڈیو FR میرپور")
+    assert not v_m_swap["accepted"] and "latin_token_mismatch" in v_m_swap["reasons"], v_m_swap
+
+    # 7. Punctuation and spacing around Latin tokens -> preserved cleanly without false rejection
+    raw_punc = "انٹر بورڈ کو آڈینیشن کمیٹی IBCC) اور بورڈ آف گورنزز"
+    fixed_punc = "انٹر بورڈ کوآرڈینیشن کمیٹی (IBCC) اور بورڈ آف گورنرز"
+    v_punc = validate_correction(raw_punc, fixed_punc)
+    assert v_punc["accepted"] and v_punc["guard_status"] == "accepted", v_punc
+
+    raw_sp = "تبدیلی مضمون کا پروسیسOnlineہوگا۔"
+    fixed_sp = "تبدیلی مضمون کا پروسیس Online ہوگا۔"
+    v_sp = validate_correction(raw_sp, fixed_sp)
+    assert v_sp["accepted"] and v_sp["guard_status"] == "accepted", v_sp
+
+    raw_slash = "نمائیندگان PTV/APP، روزنامہ نوائے وقت"
+    fixed_slash = "نمائندگان PTV / APP، روزنامہ نوائے وقت"
+    v_slash = validate_correction(raw_slash, fixed_slash)
+    assert v_slash["accepted"] and v_slash["guard_status"] == "accepted", v_slash
 
 
 if __name__ == "__main__":

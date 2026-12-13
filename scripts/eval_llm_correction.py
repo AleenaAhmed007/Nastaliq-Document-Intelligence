@@ -137,6 +137,7 @@ def load_cache_stats(cache_path: str | None, crops_set: set[str]):
 def guardrail_summary(rows: list[dict]) -> dict:
     attempted = skipped = api_failed = accepted = unchanged = rejected = needs_review = 0
     digit_violations = identifier_violations = format_violations = edit_cap_violations = 0
+    latin_violations = foreign_script_violations = 0
     reason_counts = Counter()
     rejected_rows = []
 
@@ -175,6 +176,10 @@ def guardrail_summary(rows: list[dict]) -> dict:
             format_violations += 1
         if "edit_cap_exceeded" in reasons:
             edit_cap_violations += 1
+        if "latin_token_mismatch" in reasons:
+            latin_violations += 1
+        if "foreign_script" in reasons:
+            foreign_script_violations += 1
 
     pct = lambda a, b: (100.0 * a / b) if b else 0.0
     return {
@@ -192,6 +197,8 @@ def guardrail_summary(rows: list[dict]) -> dict:
         "format_violations": format_violations,
         "format_violation_rate_pct": round(pct(format_violations, attempted), 2),
         "edit_cap_violations": edit_cap_violations,
+        "latin_violations": latin_violations,
+        "foreign_script_violations": foreign_script_violations,
         "reason_counts": dict(reason_counts),
         "rejected_rows": rejected_rows,
     }
