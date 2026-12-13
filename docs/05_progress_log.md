@@ -383,7 +383,7 @@ result with its caveat, and who did it.
 ### 2026-12-11  One-page command with the fine-tuned model
 - What: `scripts/ocr_image.py` (one page image, crude projection-profile line detection, then line OCR) now loads `models/utrnet_ft_run1/best.pt` by default when it exists
   (else the pretrained weights; `--weights` overrides) and applies the serial-dash rule (`--no-serial-rule` turns it off). The Tesseract routing is not part of this script.
-- Test: `python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir results/single/AJK_0075_p01_ft` (a test-split page; 23 lines detected, CPU, a few minutes).
+- Test: `python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir archive/old_utrnet_runs/results_single/AJK_0075_p01_ft` (a test-split page; 23 lines detected, CPU, a few minutes).
   Single-line headings and paragraph lines read well (for example the department header and the notification body lines); tables, multi-line blocks (merged by the projection-profile detector) and the
   small-print list items come out as garbage. That is a line-detection limit (no layout detector yet), not a recogniser result: the scored numbers use the annotated line boxes.
 - By: Claude.
@@ -406,6 +406,15 @@ result with its caveat, and who did it.
   (test 8.2% CER / 28.7% WER; FBR 12.3% / 30.1%).
 - How: documentation-only edit on `main` content; no model or data change.
 - By: Aleena Ahmed.
+
+### 2026-12-13  Repository cleanup: early UTRNet runs archived
+- Check: `origin/main` already contains `testing` and `verified-test-rescoring`; the work of 2026-12-02 to 2026-12-11 (commit de5ca5d, branch `utrnet-finetune-and-docs`) is **not yet merged into `main`**.
+- What: 32 items moved with `git mv` (history kept) from `results/ocr/` and `results/single/` to `archive/old_utrnet_runs/` (29 files + 3 one-page folders): the early width-400 and exploratory width-800 pretrained runs, engine and width
+  comparisons, rule-A-only hybrids, first (unverified) and pre-V1/V2 verified reports, the monitor-routing intermediates (`mon_route_c0..c5`), and the early one-page tests. Nothing deleted.
+  Kept in `results/ocr/`: the frozen baseline (config, hybrid, deterministic w800 predictions, Tesseract outputs, `*_v2` reports) and everything from the fine-tuned model and its variants.
+  `archive/old_utrnet_runs/README.md` lists each file and why it was archived.
+- Paths in README, PROJECT_DOCUMENTATION, docs 04 and 05 and in script docstrings were updated to the archive location. All scripts compile; `test_eval_ocr.py`: 15 of 15 checks pass. Reports were not edited.
+- By: Claude.
 
 ### Template for new entries
 ```

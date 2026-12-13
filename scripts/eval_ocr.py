@@ -2,7 +2,7 @@
 """
 eval_ocr.py: score line-OCR predictions against the gold text_line transcriptions.
 
-    python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val.tsv
+    python scripts/eval_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv
     python scripts/eval_ocr.py results/ocr/a.tsv results/ocr/b.tsv     # side-by-side, same lines only
 
 Prediction file: TSV with at least `crop` and `pred` columns (crop = path as written in lines.tsv).

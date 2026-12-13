@@ -483,3 +483,4 @@ models/**/*.pth
 # single-page OCR runs: keep text and tables, not the cut line crops
 results/single/*/lines/
 results/single/*/*/lines/
+archive/**/lines/

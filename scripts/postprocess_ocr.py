@@ -2,7 +2,7 @@
 """
 postprocess_ocr.py: put dates / reference numbers that UTRNet reads backwards into logical order.
 
-    python scripts/postprocess_ocr.py results/ocr/utrnet_large_w400_val.tsv --out results/ocr/utrnet_large_w400_val_pp.tsv
+    python scripts/postprocess_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv --out archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_pp.tsv
 
 The raw prediction file is never modified.
 

@@ -555,7 +555,7 @@ Verification workflow (`make_review_sheet.py` → reviewers → `merge_review.py
 
 ### 12.6 Results on human-verified val
 
-All systems scored on the same 1,067 verified lines (`results/ocr/final_val_verified.report.md`).
+All systems scored on the same 1,067 verified lines (`archive/old_utrnet_runs/results_ocr/final_val_verified.report.md`).
 
 | System | CER | WER | Exact lines |
 |---|---|---|---|
@@ -623,7 +623,7 @@ re-scored with `eval_ocr.py --verified`. No model, threshold, routing or post-pr
 `data/annotations/gt_audit/needs_human_check.tsv` are excluded (filtered copy:
 `results/ocr/verified_lines_excl_pending14.tsv`; `verified_lines.tsv` itself is untouched). test: 2,546 lines minus 31
 excluded, 8 illegible and 14 pending = 2,493 scored; test_unseen: 823 scored. Reports:
-`results/ocr/final_test_verified.report.md`, `results/ocr/final_test_unseen_verified.report.md`.
+`archive/old_utrnet_runs/results_ocr/final_test_verified.report.md`, `archive/old_utrnet_runs/results_ocr/final_test_unseen_verified.report.md`.
 
 | System (verified reference) | test CER | WER | exact | test_unseen CER | WER | exact |
 |---|---|---|---|---|---|---|

@@ -3,7 +3,7 @@
 combine_ocr.py: route each line to the OCR system that suits its script.
 
     python scripts/combine_ocr.py results/ocr/utrnet_large_w800_val_det.tsv results/ocr/tesseract_eng_val.tsv \
-        --out results/ocr/hybrid_utrnet_w800_tesseract_eng_val.tsv
+        --out archive/old_utrnet_runs/results_ocr/hybrid_utrnet_w800_tesseract_eng_val.tsv
 
 UTRNet is far better on Nastaliq Urdu; Tesseract (eng) is far better on digits and English. The rule is decided
 from the PREDICTIONS only, never from the reference text:

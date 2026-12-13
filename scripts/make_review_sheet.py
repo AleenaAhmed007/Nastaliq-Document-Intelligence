@@ -2,7 +2,7 @@
 """
 make_review_sheet.py: build Excel sheets for human verification of the text_line transcriptions.
 
-    python scripts/make_review_sheet.py --pred results/ocr/utrnet_large_w400_val.tsv --split val --batches 4
+    python scripts/make_review_sheet.py --pred archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv --split val --batches 4
 
 Writes data/review/<split>_review_b<N>.xlsx, one file per reviewer. Pages are never split across
 files. Each row shows the line crop image, the original gold text, the UTRNet prediction, how

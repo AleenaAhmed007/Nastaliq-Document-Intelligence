@@ -277,7 +277,7 @@ python scripts/export_to_json.py --export data/annotations/export.json --out dat
 
 # predict (writes results/ocr/<name>.tsv), then score against the text_line transcriptions
 .venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split val --sample 30
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val_n30.tsv
+python scripts/eval_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_n30.tsv
 ```
 
 Setup notes: `.venv-utrnet` only works on the machine that created it. Rebuild it on another PC with the commands
@@ -297,7 +297,7 @@ Resume, rerun and batch size give identical output (checked 30/30). These runs a
 ```powershell
 .venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split val --imgW 400 --per-line-seed --resume
 .venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split val --imgW 800 --per-line-seed --resume
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val_det.tsv results/ocr/utrnet_large_w800_val_det.tsv --out results/ocr/compare_w400_w800_val_det.report.md
+python scripts/eval_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_det.tsv results/ocr/utrnet_large_w800_val_det.tsv --out archive/old_utrnet_runs/results_ocr/compare_w400_w800_val_det.report.md
 ```
 
 ### Second OCR system: Tesseract
@@ -348,8 +348,8 @@ deciding from the prediction only, and keeps the raw file. It leaves list marker
 (`5-` for a printed `-5`), because that is the reading order the review rules ask for:
 
 ```powershell
-python scripts/postprocess_ocr.py results/ocr/utrnet_large_w400_val.tsv --out results/ocr/utrnet_large_w400_val_pp.tsv
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val.tsv results/ocr/utrnet_large_w400_val_pp.tsv --out results/ocr/utrnet_large_w400_val_pp.report.md
+python scripts/postprocess_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv --out archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_pp.tsv
+python scripts/eval_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_pp.tsv --out archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_pp.report.md
 python scripts/test_eval_ocr.py      # needs only requirements.txt (openpyxl, pillow); not the UTRNet venv
 ```
 
@@ -370,8 +370,8 @@ When reporting, keep three numbers apart: raw UTRNet (the pretrained model as it
 These were the first numbers, kept for comparison. They are superseded by
 [Results on human-verified val](#results-on-human-verified-val). All 1,437 val lines, scored against the
 **original, unverified** line text. 5 lines with a clearly invalid
-reference are excluded, so 1,432 lines are scored. Full tables: `results/ocr/compare_engines_val.report.md` and
-`results/ocr/compare_w400_w800_val_det.report.md`.
+reference are excluded, so 1,432 lines are scored. Full tables: `archive/old_utrnet_runs/results_ocr/compare_engines_val.report.md` and
+`archive/old_utrnet_runs/results_ocr/compare_w400_w800_val_det.report.md`.
 
 | System | Overall CER | Printed Urdu (960) | Numbers / English (367) |
 |---|---|---|---|
@@ -404,7 +404,7 @@ stored separately:
 ```powershell
 # 1. one Excel file per reviewer (crop image + original gold + UTRNet prediction + columns to fill);
 #    80 random lines go to two reviewers each, to measure inter-reviewer agreement
-python scripts/make_review_sheet.py --pred results/ocr/utrnet_large_w400_val.tsv --split val --batches 4 --overlap 80
+python scripts/make_review_sheet.py --pred archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv --split val --batches 4 --overlap 80
 #    -> data/review/val_review_b1.xlsx ... b4.xlsx + val_review_manifest.json (dataset version, file assignment)
 
 # 2. reviewers set status (gold_ok / utrnet_ok / corrected / exclude / illegible), verified_text, reviewer
@@ -416,10 +416,10 @@ python scripts/merge_review.py
 #    -> data/annotations/review_conflicts.tsv  double-reviewed lines where reviewers disagree
 
 # 3b. adjudicate conflicts: a third person fills this sheet; files named *adjudication* override
-python scripts/make_review_sheet.py --pred results/ocr/utrnet_large_w400_val.tsv --split val --only data/annotations/review_conflicts.tsv --name val_adjudication --batches 1
+python scripts/make_review_sheet.py --pred archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv --split val --only data/annotations/review_conflicts.tsv --name val_adjudication --batches 1
 
 # 4. score against verified text only
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val.tsv --verified data/annotations/verified_lines.tsv
+python scripts/eval_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val.tsv --verified data/annotations/verified_lines.tsv
 ```
 
 With `--verified`, the report has two parts:
@@ -450,10 +450,10 @@ Of the 38 lines reviewed by two people, 60.5% match exactly and the inter-review
 ### Results on human-verified val
 
 1,067 human-verified val lines; every system is scored on exactly the same lines. Full report:
-[`results/ocr/final_val_verified.report.md`](results/ocr/final_val_verified.report.md).
+[`archive/old_utrnet_runs/results_ocr/final_val_verified.report.md`](archive/old_utrnet_runs/results_ocr/final_val_verified.report.md).
 
 ```powershell
-python scripts/eval_ocr.py results/ocr/utrnet_large_w400_val_det.tsv results/ocr/utrnet_large_w800_val_det.tsv results/ocr/tesseract_urd-eng_val.tsv results/ocr/tesseract_eng_val.tsv results/ocr/hybrid_utrnet_w400_tesseract_eng_val.tsv results/ocr/hybrid_utrnet_w800_tesseract_eng_val.tsv results/ocr/hybrid_final_val.tsv --verified data/annotations/verified_lines.tsv --out results/ocr/final_val_verified.report.md
+python scripts/eval_ocr.py archive/old_utrnet_runs/results_ocr/utrnet_large_w400_val_det.tsv results/ocr/utrnet_large_w800_val_det.tsv results/ocr/tesseract_urd-eng_val.tsv results/ocr/tesseract_eng_val.tsv archive/old_utrnet_runs/results_ocr/hybrid_utrnet_w400_tesseract_eng_val.tsv archive/old_utrnet_runs/results_ocr/hybrid_utrnet_w800_tesseract_eng_val.tsv results/ocr/hybrid_final_val.tsv --verified data/annotations/verified_lines.tsv --out archive/old_utrnet_runs/results_ocr/final_val_verified.report.md
 ```
 
 | System | CER | WER | Exact lines |
@@ -519,23 +519,23 @@ these numbers as upper bounds and for comparing systems, not as final accuracy.
 .venv-utrnet\Scripts\python scripts/ocr_utrnet.py --split test_unseen --imgW 800 --per-line-seed --resume
 python scripts/ocr_tesseract.py --split test --lang eng --tessdata third_party/tessdata     # and test_unseen, urd+eng
 cd scripts; python combine_ocr.py ../results/ocr/utrnet_large_w800_test_det.tsv ../results/ocr/tesseract_eng_test.tsv --out ../results/ocr/hybrid_final_test.tsv; cd ..
-python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --out results/ocr/final_test_unverified.report.md
+python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --out archive/old_utrnet_runs/results_ocr/final_test_unverified.report.md
 ```
 
-Superseded first scoring (original, unverified text): [`final_test_unverified.report.md`](results/ocr/final_test_unverified.report.md),
-[`final_test_unseen_unverified.report.md`](results/ocr/final_test_unseen_unverified.report.md) (hybrid 23.1% / 16.4%).
+Superseded first scoring (original, unverified text): [`final_test_unverified.report.md`](archive/old_utrnet_runs/results_ocr/final_test_unverified.report.md),
+[`final_test_unseen_unverified.report.md`](archive/old_utrnet_runs/results_ocr/final_test_unseen_unverified.report.md) (hybrid 23.1% / 16.4%).
 
 **Verified re-scoring** (same frozen predictions, no retraining, tuning, re-routing or post-processing; scored against
 `data/annotations/verified_lines.tsv`, minus the 14 lines in `data/annotations/gt_audit/needs_human_check.tsv`, see
 `results/ocr/verified_lines_excl_pending14.tsv`):
 
 ```powershell
-python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --verified results/ocr/verified_lines_excl_pending14.tsv --out results/ocr/final_test_verified.report.md
-python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_unseen_det.tsv results/ocr/tesseract_urd-eng_test_unseen.tsv results/ocr/tesseract_eng_test_unseen.tsv results/ocr/hybrid_final_test_unseen.tsv --verified results/ocr/verified_lines_excl_pending14.tsv --out results/ocr/final_test_unseen_verified.report.md
+python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_det.tsv results/ocr/tesseract_urd-eng_test.tsv results/ocr/tesseract_eng_test.tsv results/ocr/hybrid_final_test.tsv --verified results/ocr/verified_lines_excl_pending14.tsv --out archive/old_utrnet_runs/results_ocr/final_test_verified.report.md
+python scripts/eval_ocr.py results/ocr/utrnet_large_w800_test_unseen_det.tsv results/ocr/tesseract_urd-eng_test_unseen.tsv results/ocr/tesseract_eng_test_unseen.tsv results/ocr/hybrid_final_test_unseen.tsv --verified results/ocr/verified_lines_excl_pending14.tsv --out archive/old_utrnet_runs/results_ocr/final_test_unseen_verified.report.md
 ```
 
-Reports: [`final_test_verified.report.md`](results/ocr/final_test_verified.report.md),
-[`final_test_unseen_verified.report.md`](results/ocr/final_test_unseen_verified.report.md).
+Reports: [`final_test_verified.report.md`](archive/old_utrnet_runs/results_ocr/final_test_verified.report.md),
+[`final_test_unseen_verified.report.md`](archive/old_utrnet_runs/results_ocr/final_test_unseen_verified.report.md).
 
 | System (verified reference) | test CER / WER / exact (2,493 lines*) | test_unseen CER / WER / exact (823) |
 |---|---|---|

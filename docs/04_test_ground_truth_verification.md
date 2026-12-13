@@ -150,7 +150,7 @@ python scripts/merge_review.py data/review/test_review_b*.xlsx data/review/test_
 
 The first scores in `PROJECT_DOCUMENTATION.md` §12.8 (hybrid 23.1% test / 16.4% test_unseen) used the
 **unverified** reference. The frozen predictions were re-scored against the verified text without changing the
-configuration, excluding the 14 pending lines (`results/ocr/final_test_verified.report.md`,
+configuration, excluding the 14 pending lines (`archive/old_utrnet_runs/results_ocr/final_test_verified.report.md`,
 `final_test_unseen_verified.report.md`): hybrid **13.8% CER on test (2,493 lines) and 13.8% on test_unseen (823)**.
 Command:
 

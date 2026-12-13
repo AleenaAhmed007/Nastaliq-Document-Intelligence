@@ -350,4 +350,5 @@ flowchart LR
 | Scoring | `scripts/eval_ocr.py` (use `--verified data/annotations/verified_lines.tsv`) |
 | Verified text | `data/annotations/verified_lines.tsv` |
 | Frozen baseline config and reports | `results/ocr/` |
-| Run 1 checkpoint and history | `models/utrnet_ft_run1/` (git-ignored) |
+| Run 1 checkpoint and history | `models/utrnet_ft_run1/` (checkpoints git-ignored) |
+| Early pretrained-UTRNet runs and superseded reports | `archive/old_utrnet_runs/` (see its README) |
