@@ -121,6 +121,19 @@ def detect_lines(gray, min_h=14, pad=4):
     return boxes
 
 
+def apply_optional_llm(preds, enabled=False, model="gemini-flash-lite-latest", edit_cap=0.35, corrector=None):
+    """Optional Stage 5: Gemini API post-OCR error correction. No-op when enabled=False."""
+    if not enabled:
+        return preds, None
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from llm_correction import GeminiOCRCorrector
+    corr = corrector or GeminiOCRCorrector(model=model, edit_cap=edit_cap)
+    results = corr.correct_page_lines(preds)
+    return [r.guarded_pred for r in results], results
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
@@ -135,6 +148,9 @@ def main():
     ap.add_argument("--imgW", type=int, default=800)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min-h", type=int, default=14, help="ignore ink bands shorter than this many pixels")
+    ap.add_argument("--llm", action="store_true", help="enable optional Gemini API OCR error correction")
+    ap.add_argument("--llm-model", default="gemini-flash-lite-latest", help="Gemini model name when --llm is enabled")
+    ap.add_argument("--llm-edit-cap", type=float, default=0.35, help="max normalised char edit ratio for --llm")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")                        # Urdu on a Windows console
 
@@ -176,18 +192,43 @@ def main():
             preds.append(line if args.no_serial_rule else SERIAL_PAT.sub(lambda m: m.group(1) + "۔", line))
             print("  line %d/%d: %s" % (len(preds), len(crops), preds[-1]), flush=True)
 
-    rows_txt, last = [], None
-    for b, p_ in zip(boxes, preds):
-        if b[4] == last:
-            rows_txt[-1].append(p_)
-        else:
-            rows_txt.append([p_]); last = b[4]
+    raw_preds = list(preds)
+    final_preds, llm_results = apply_optional_llm(
+        raw_preds, enabled=args.llm, model=args.llm_model, edit_cap=args.llm_edit_cap,
+    )
+
+    def _join_rows(line_texts):
+        rows_txt, last = [], None
+        for b, p_ in zip(boxes, line_texts):
+            if b[4] == last:
+                rows_txt[-1].append(p_)
+            else:
+                rows_txt.append([p_]); last = b[4]
+        return "\n".join("  |  ".join(r) for r in rows_txt) + "\n"
+
     with open(os.path.join(out, name + ".txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join("  |  ".join(r) for r in rows_txt) + "\n")        # table cells of one row joined with |, right to left
-    with open(os.path.join(out, name + "_lines.tsv"), "w", encoding="utf-8", newline="") as f:
-        f.write("crop\tbbox\tpred\n")
-        for p, b, t in zip(crops, boxes, preds):
-            f.write("%s\t%s\t%s\n" % (p, ",".join(map(str, b[:4])), t.replace("\t", " ")))
+        f.write(_join_rows(final_preds))        # table cells of one row joined with |, right to left
+    if llm_results is not None:
+        with open(os.path.join(out, name + "_ocr_raw.txt"), "w", encoding="utf-8") as f:
+            f.write(_join_rows(raw_preds))
+        with open(os.path.join(out, name + "_lines.tsv"), "w", encoding="utf-8", newline="") as f:
+            f.write("crop\tbbox\tpred\traw_ocr\tchanged\tguard_status\trejected_reason\tneeds_human_review\n")
+            for p, b, res in zip(crops, boxes, llm_results):
+                f.write("\t".join([
+                    p,
+                    ",".join(map(str, b[:4])),
+                    res.guarded_pred.replace("\t", " "),
+                    res.raw_ocr.replace("\t", " "),
+                    "1" if res.changed_guarded else "0",
+                    res.guard_status,
+                    res.rejected_reason.replace("\t", " "),
+                    "1" if res.needs_human_review else "0",
+                ]) + "\n")
+    else:
+        with open(os.path.join(out, name + "_lines.tsv"), "w", encoding="utf-8", newline="") as f:
+            f.write("crop\tbbox\tpred\n")
+            for p, b, t in zip(crops, boxes, final_preds):
+                f.write("%s\t%s\t%s\n" % (p, ",".join(map(str, b[:4])), t.replace("\t", " ")))
     print("\nwrote %s" % out)
 
 

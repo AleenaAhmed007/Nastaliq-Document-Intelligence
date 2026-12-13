@@ -1,0 +1,112 @@
+{
+  "lines_scored": 257,
+  "baseline": [
+    "257",
+    "11.0",
+    "10.2",
+    "31.0",
+    "0.205",
+    "24.5"
+  ],
+  "candidates": {
+    "gemini_raw": {
+      "ocr": [
+        "257",
+        "10.9",
+        "10.4",
+        "26.1",
+        "0.205",
+        "29.2"
+      ],
+      "delta": [
+        "257",
+        "90",
+        "209",
+        "186",
+        "+23",
+        "1.12x",
+        "159",
+        "44",
+        "+115",
+        "3.61x",
+        "55/183/19",
+        "54/171/32"
+      ],
+      "guardrails": {
+        "total_lines": 257,
+        "attempted_urdu_lines": 200,
+        "skipped_lines": 57,
+        "api_failures": 7,
+        "accepted_edits": 64,
+        "unchanged_lines": 103,
+        "rejected_edits": 26,
+        "needs_human_review": 33,
+        "digit_violations": 13,
+        "digit_violation_rate_pct": 6.5,
+        "identifier_violations": 10,
+        "format_violations": 0,
+        "format_violation_rate_pct": 0.0,
+        "edit_cap_violations": 13,
+        "reason_counts": {
+          "digit_mismatch": 13,
+          "identifier_mismatch": 10,
+          "edit_cap_exceeded": 13
+        }
+      },
+      "worsened_lines_count": 34
+    },
+    "gemini_guarded": {
+      "ocr": [
+        "257",
+        "10.4",
+        "9.7",
+        "27.2",
+        "0.201",
+        "28.4"
+      ],
+      "delta": [
+        "257",
+        "64",
+        "135",
+        "53",
+        "+82",
+        "2.55x",
+        "112",
+        "22",
+        "+90",
+        "5.09x",
+        "40/203/14",
+        "44/195/18"
+      ],
+      "guardrails": {
+        "total_lines": 257,
+        "attempted_urdu_lines": 200,
+        "skipped_lines": 57,
+        "api_failures": 7,
+        "accepted_edits": 64,
+        "unchanged_lines": 103,
+        "rejected_edits": 26,
+        "needs_human_review": 33,
+        "digit_violations": 13,
+        "digit_violation_rate_pct": 6.5,
+        "identifier_violations": 10,
+        "format_violations": 0,
+        "format_violation_rate_pct": 0.0,
+        "edit_cap_violations": 13,
+        "reason_counts": {
+          "digit_mismatch": 13,
+          "identifier_mismatch": 10,
+          "edit_cap_exceeded": 13
+        }
+      },
+      "worsened_lines_count": 20
+    }
+  },
+  "cache": {
+    "cached_lines": 200,
+    "ok_requests": 193,
+    "failed_requests": 7,
+    "avg_latency_s": 1.687278,
+    "total_latency_s": 337.4556
+  }
+}

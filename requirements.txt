@@ -9,3 +9,5 @@ numpy
 label-studio
 # OCR review sheets + evaluation tests (make_review_sheet.py, merge_review.py, test_eval_ocr.py)
 openpyxl
+# Optional Gemini API-based OCR error correction (llm_correction/, scripts/run_llm_correction.py)
+google-genai

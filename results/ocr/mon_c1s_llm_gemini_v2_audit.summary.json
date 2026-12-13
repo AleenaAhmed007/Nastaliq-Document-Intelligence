@@ -1,0 +1,160 @@
+{
+  "lines_scored": 257,
+  "baseline": [
+    "257",
+    "11.0",
+    "10.2",
+    "31.0",
+    "0.205",
+    "24.5"
+  ],
+  "candidates": {
+    "v1_guarded": {
+      "ocr": [
+        "257",
+        "10.4",
+        "9.7",
+        "27.2",
+        "0.201",
+        "28.4"
+      ],
+      "delta": [
+        "257",
+        "64",
+        "135",
+        "53",
+        "+82",
+        "2.55x",
+        "112",
+        "22",
+        "+90",
+        "5.09x",
+        "40/203/14",
+        "44/195/18"
+      ],
+      "guardrails": {
+        "total_lines": 257,
+        "attempted_urdu_lines": 200,
+        "skipped_lines": 57,
+        "api_failures": 7,
+        "accepted_edits": 64,
+        "unchanged_lines": 103,
+        "rejected_edits": 26,
+        "needs_human_review": 33,
+        "digit_violations": 13,
+        "digit_violation_rate_pct": 6.5,
+        "identifier_violations": 10,
+        "format_violations": 0,
+        "format_violation_rate_pct": 0.0,
+        "edit_cap_violations": 13,
+        "reason_counts": {
+          "digit_mismatch": 13,
+          "identifier_mismatch": 10,
+          "edit_cap_exceeded": 13
+        }
+      },
+      "worsened_lines_count": 20
+    },
+    "v2_raw": {
+      "ocr": [
+        "257",
+        "10.3",
+        "9.7",
+        "24.1",
+        "0.203",
+        "29.2"
+      ],
+      "delta": [
+        "257",
+        "88",
+        "206",
+        "100",
+        "+106",
+        "2.06x",
+        "186",
+        "24",
+        "+162",
+        "7.75x",
+        "54/190/13",
+        "57/177/23"
+      ],
+      "guardrails": {
+        "total_lines": 257,
+        "attempted_urdu_lines": 200,
+        "skipped_lines": 57,
+        "api_failures": 0,
+        "accepted_edits": 61,
+        "unchanged_lines": 111,
+        "rejected_edits": 28,
+        "needs_human_review": 28,
+        "digit_violations": 15,
+        "digit_violation_rate_pct": 7.5,
+        "identifier_violations": 12,
+        "format_violations": 0,
+        "format_violation_rate_pct": 0.0,
+        "edit_cap_violations": 13,
+        "reason_counts": {
+          "digit_mismatch": 15,
+          "identifier_mismatch": 12,
+          "edit_cap_exceeded": 13,
+          "foreign_script": 1
+        }
+      },
+      "worsened_lines_count": 26
+    },
+    "v2_guarded": {
+      "ocr": [
+        "257",
+        "10.3",
+        "9.6",
+        "26.4",
+        "0.199",
+        "29.2"
+      ],
+      "delta": [
+        "257",
+        "60",
+        "136",
+        "37",
+        "+99",
+        "3.68x",
+        "122",
+        "14",
+        "+108",
+        "8.71x",
+        "40/208/9",
+        "46/200/11"
+      ],
+      "guardrails": {
+        "total_lines": 257,
+        "attempted_urdu_lines": 200,
+        "skipped_lines": 57,
+        "api_failures": 0,
+        "accepted_edits": 61,
+        "unchanged_lines": 111,
+        "rejected_edits": 28,
+        "needs_human_review": 28,
+        "digit_violations": 15,
+        "digit_violation_rate_pct": 7.5,
+        "identifier_violations": 12,
+        "format_violations": 0,
+        "format_violation_rate_pct": 0.0,
+        "edit_cap_violations": 13,
+        "reason_counts": {
+          "digit_mismatch": 15,
+          "identifier_mismatch": 12,
+          "edit_cap_exceeded": 13,
+          "foreign_script": 1
+        }
+      },
+      "worsened_lines_count": 13
+    }
+  },
+  "cache": {
+    "cached_lines": 200,
+    "ok_requests": 200,
+    "failed_requests": 0,
+    "avg_latency_s": 0.6463450000000001,
+    "total_latency_s": 129.269
+  }
+}
