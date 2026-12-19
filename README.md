@@ -17,8 +17,10 @@ flowchart TD
     C --> D["3. Annotation<br/>• 250 Label Studio / human_gold source pages<br/>• 539 Gemini Vision source pages"]
     D --> E["4. Visual QA Previews (gemini_batch_annotate.py)<br/>Color-coded bounding boxes & Urdu text overlay for all 789 pages"]
     E --> F["5. Clean Dataset Export (export_to_json.py)<br/>789 structured JSON records, outcomes.json, all_pages.jsonl"]
-    F --> G["6. Line OCR (done)<br/>Verified gold → pretrained hybrid baseline → UTRNet fine-tune (Kaggle) → FT + Tesseract routing"]
-    G --> H["7. Layout, Field Extraction & LLM Correction (Planned)<br/>Layout mAP@0.5, Field F1, CER/WER"]
+    F --> H["6. YOLO layout baseline<br/>Regions and text lines"]
+    F -->|Annotated line crops| G["7. Line OCR<br/>UTRNet fine-tune (Kaggle) + Tesseract routing"]
+    H -->|Predicted line crops| I["Evidence-linked UTRNet OCR"]
+    I --> J["Field extraction (planned)"]
 ```
 
 ---
@@ -37,8 +39,9 @@ flowchart TD
 | 8 | **Line OCR baselines** | `data/processed/lines.tsv` + 5,407 line crops | `results/ocr/*.tsv` (UTRNet-Large w400/w800, Tesseract, pretrained hybrid) | `ocr_utrnet.py`, `ocr_tesseract.py`, `combine_ocr.py`, `postprocess_ocr.py` (done) |
 | 9 | **Line-text verification** | review sheets with crop + gold + prediction | `data/annotations/verified_lines.tsv` (val 1,081 usable; test + test_unseen ~3,313 usable) | `make_review_sheet.py`, `merge_review.py` (done; 343 val b4 lines still open) |
 | 10 | **UTRNet fine-tuning** | verified val lines + synthetic + public Urdu sets | `models/utrnet_ft_run1/`, frozen FT test scores | `utrnet_ft.py`, notebooks 03–05 (Kaggle run 1 done) |
-| 11 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) | *planned* |
-| 12 | **Evaluation** | records + ground truth | CER/WER against verified text (OCR done), layout mAP@0.5, field F1 | OCR done; layout/fields *planned* |
+| 11 | **Layout detection** | original pages + region and line annotations | YOLO pixel boxes, overlays, crops and OCR evidence | [Validation baseline](reports/layout_analysis_report.md) |
+| 12 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) | *planned* |
+| 13 | **Evaluation** | records + ground truth | CER/WER, layout precision/recall and mAP, field F1 | OCR done; layout validation only; fields *planned* |
 
 ---
 
@@ -115,14 +118,14 @@ From official validation report (`data/processed/report.txt`):
 
 - **Total Annotated Pages:** 789 / 789 (100%)
 - **Pages Not Annotated Yet:** 0
-- **Total Detected Region Boxes:** 12,475 boxes
+- **Total Annotated Region Boxes:** 12,473 boxes
   - `header_department`: 744 boxes
   - `subject`: 703 boxes
   - `reference_no`: 663 boxes
   - `date`: 616 boxes
-  - `table`: 362 boxes
+  - `table`: 361 boxes
   - `stamp_signature`: 898 boxes
-  - `distribution_list`: 702 boxes
+  - `distribution_list`: 701 boxes
   - `body`: 2,380 boxes
   - `text_line`: 5,407 lines
 
@@ -133,7 +136,7 @@ The current dataset summary and 14 charts are in [`data/eda/`](data/eda/). The f
 | EDA measure | Result |
 |---|---|
 | Documents / rendered pages | 684 documents / 789 pages |
-| Annotation boxes | 12,475 |
+| Annotation boxes (current processed export) | 12,473 |
 | Source pages | AJK: 759; FBR: 30 |
 | Split | Train: 675; validation: 32; test: 52; unseen test: 30 |
 | Capture type | Photo: 409; scan: 350; digital: 30 |
@@ -258,6 +261,39 @@ Get-Content data/processed/report.txt
 
 ---
 
+## YOLO layout analysis
+
+Run from the repository root in an isolated Python 3.11+ environment. The eight semantic
+classes use every page. Only 10 training pages have `text_line` boxes, so a second detector
+uses just the line-annotated subset. Neither checkpoint detects words.
+
+```powershell
+python -m venv build/layout-env
+.\build\layout-env\Scripts\Activate.ps1
+python -m pip install -r requirements-layout.txt
+python scripts/export_layout_annotations.py
+python scripts/validate_layout_dataset.py --overlays results/layout/annotations --review results/layout/field_review.json
+python scripts/test_layout.py
+
+# Train from pretrained YOLOv8n (downloaded on first use). Adjust batch/size to fit memory.
+python scripts/train_layout_yolo.py regions
+python scripts/train_layout_yolo.py lines
+$models = @("--regions", "models/layout/regions/weights/best.pt", "--lines", "models/layout/lines/weights/best.pt")
+python scripts/evaluate_layout.py @models --split val --select-confidence
+$settings = (Get-Content results/layout/metrics/val.json -Raw | ConvertFrom-Json).settings
+python scripts/predict_layout.py @models --conf $settings.conf --line-conf $settings.line_conf data/interim/images/AJK_0150_p01.png
+```
+
+Omit `--lines` for region-only inference. JSON, crops and previews go under `results/layout/`.
+To recognize detected lines, use the UTRNet environment described below:
+
+```powershell
+.venv-utrnet\Scripts\python scripts/ocr_image.py data/interim/images/AJK_0150_p01.png --layout results/layout/predictions/AJK_0150_p01.json --out-dir results/layout/ocr_demo
+```
+
+See the [layout report](reports/layout_analysis_report.md) for the **local CPU checkpoint paths**,
+validation results, label issues, and the required freeze before held-out evaluation.
+
 ## OCR baseline: UTRNet
 
 [UTRNet](https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition) (ICDAR 2023, HRNet + DBiLSTM + CTC)
@@ -269,7 +305,7 @@ runs in its own venv so its dependencies stay out of the main environment. Code 
 git clone --depth 1 https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition.git third_party/UTRNet
 py -3.13 -m venv .venv-utrnet
 .venv-utrnet\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv-utrnet\Scripts\python -m pip install numpy pillow gdown
+.venv-utrnet\Scripts\python -m pip install numpy pillow gdown opencv-python
 .venv-utrnet\Scripts\python -m gdown 1xXG7vsSePBw4vtapIEdPWEZ-qrbR9Q9K -O third_party/UTRNet/saved_models/UTRNet-Large/best_norm_ED.pth
 
 # line crops -> data/processed/lines.tsv + lines/*.png
@@ -627,7 +663,8 @@ python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir resul
 - [x] Recommended FT pipeline: Tesseract routing A+B + serial-dash rule (test **8.2% / 28.7%**, FBR **12.3% / 30.1%**)
 - [ ] Re-review val batch b4 (343 lines)
 - [ ] Confirm recommended routing on annotated `test_unseen_web` pages
-- [ ] Layout model training (YOLO / multimodal models)
+- [x] YOLO layout baseline, validation metrics, overlays and OCR evidence interface
+- [ ] Review layout labels and errors, freeze configuration, then score held-out splits once
 - [ ] Field extraction and normalization rules
 - [ ] LLM correction; final evaluation (Layout mAP@0.5, Field F1)
 

@@ -50,7 +50,7 @@ result with its caveat, and who did it.
 | 9b | **Data audit and verification list** (`07_data_audit_and_verification_list.md`) | Done; team verification (V1 to V9) open |
 | 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
-| 11 | Layout detector (mAP@0.5) | Not started |
+| 11 | Layout detector (mAP@0.5) | [YOLO validation baseline](../reports/layout_analysis_report.md): 49.3% mAP50, text_line AP50 82.6%; review dates/references before freeze |
 | 12 | Field extraction and field F1, values linked to image regions | Not started |
 | 13 | LLM correction, with errors fixed and introduced counted | Not started |
 | 14 | Clean vs low-resolution vs phone-photo comparison | Not started; tags exist |
@@ -406,6 +406,18 @@ result with its caveat, and who did it.
   (test 8.2% CER / 28.7% WER; FBR 12.3% / 30.1%).
 - How: documentation-only edit on `main` content; no model or data change.
 - By: Aleena Ahmed.
+
+### 2026-12-19  Phase 11: page layout and OCR evidence baseline
+- What: exported the eight semantic classes on all pages and trained `text_line` separately on
+  the 10 pass-2 training pages (601 lines). Reused the verified local semantic checkpoint.
+- How: `scripts/export_layout_annotations.py`, `validate_layout_dataset.py`, `train_layout_yolo.py`,
+  `evaluate_layout.py`, `predict_layout.py`, and `ocr_image.py --layout`. Commands, checkpoint
+  paths and settings are in the [layout report](../reports/layout_analysis_report.md).
+- Result: 789 pages and 12,473 boxes. Combined validation on 32 pages (31 with line boxes):
+  49.3% mAP50, 26.3% mAP50:95 against mixed-source layout annotations, not verified OCR text.
+- Decision / next: 3/30 date matches. Review the [74 flagged pages](../reports/layout/field_review.json),
+  improve small-field detection, then freeze before any held-out layout scoring. Word detection stays separate.
+- By: coding assistant on `feature/layout-analysis`.
 
 ### Template for new entries
 ```

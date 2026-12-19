@@ -4,6 +4,7 @@ ocr_image.py: OCR ONE new page image end to end (line detection -> UTRNet-Large 
 
     .venv-utrnet\\Scripts\\python scripts/ocr_image.py path\\to\\page.jpg
     .venv-utrnet\\Scripts\\python scripts/ocr_image.py page.jpg --out-dir results/single --imgW 800
+    python scripts/ocr_image.py page.jpg --layout results/layout/predictions/page.json
 
 Output (in --out-dir, default results/single/<image name>/):
     <name>.txt          recognised text, one line per detected text line (top to bottom)
@@ -11,15 +12,18 @@ Output (in --out-dir, default results/single/<image name>/):
     <name>_boxes.png    the page with the detected line boxes, to check the segmentation
     lines/*.png         the line crops
 
-Line detection is a simple horizontal projection profile, NOT the annotated text_line boxes the
+By default line detection is a simple horizontal projection profile, NOT the annotated text_line boxes the
 project's evaluation used. It works for straight, clean printed pages; skewed photos, tables,
 stamps and touching lines will be split or merged wrongly. Check <name>_boxes.png.
+With --layout, use only the predicted text_line boxes and write <name>_evidence.json.
 Uses UTRNet-Large at width 800 + the digit-order post-processing + the serial-dash rule (a leading "5-" becomes "5۔").
 By default it loads the fine-tuned checkpoint models/utrnet_ft_run1/best.pt if that file exists, else the pretrained
 weights; pass --weights to choose. The Tesseract routing (digit-only and English-only lines) is not included here.
 UTRNet code and weights: CC BY-NC-SA 4.0, non-commercial research use only.
 """
 import argparse
+import hashlib
+import json
 import os
 import sys
 
@@ -134,9 +138,33 @@ def apply_optional_llm(preds, enabled=False, model="gemini-flash-lite-latest", e
     return [r.guarded_pred for r in results], results
 
 
+def layout_boxes(record, image_path, width, height):
+    """Reject mismatched pages and invalid crops before feeding any pixels to OCR."""
+    with open(image_path, "rb") as image:
+        checksum = hashlib.file_digest(image, "sha256").hexdigest()
+    page_id = os.path.splitext(os.path.basename(image_path))[0]
+    if (record["image_sha256"] != checksum or record["page_id"] != page_id
+            or (record["image_width"], record["image_height"]) != (width, height)):
+        raise ValueError("Layout does not match the supplied page")
+    detections = {d["detection_id"]: d for d in record["detections"]}
+    boxes = []
+    for line in record["lines"]:
+        x, y, right, bottom = line["bbox_xyxy"]
+        detection = detections[line["detection_id"]]
+        if (line["class_name"] != "text_line" or detection["class_name"] != "text_line"
+                or any(line[key] != record[key] for key in ("document_id", "page_number", "page_id"))
+                or detection["bbox_xyxy"] != line["bbox_xyxy"]
+                or not all(isinstance(v, int) for v in line["bbox_xyxy"])
+                or not (0 <= x < right <= width and 0 <= y < bottom <= height)):
+            raise ValueError("Invalid layout line; refusing to crop a semantic region")
+        boxes.append((x, y, right-x, bottom-y, line["row"]))
+    return boxes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
+    ap.add_argument("--layout", help="Page JSON from predict_layout.py with text_line detections")
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--utrnet", default=os.path.join("third_party", "UTRNet"))
     FT = os.path.join("models", "utrnet_ft_run1", "best.pt")
@@ -163,7 +191,16 @@ def main():
     if img is None:
         sys.exit("cannot read image: %s" % args.image)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    boxes = detect_lines(gray, args.min_h)
+    layout = None
+    if args.layout:
+        try:
+            with open(args.layout, encoding="utf-8") as f:
+                layout = json.load(f)
+            boxes = layout_boxes(layout, args.image, img.shape[1], img.shape[0])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            ap.error(f"Cannot use layout: {exc}")
+    else:
+        boxes = detect_lines(gray, args.min_h)
     if not boxes:
         sys.exit("no text lines found")
     print("%d lines detected; weights: %s" % (len(boxes), args.weights), flush=True)
@@ -196,6 +233,11 @@ def main():
     final_preds, llm_results = apply_optional_llm(
         raw_preds, enabled=args.llm, model=args.llm_model, edit_cap=args.llm_edit_cap,
     )
+    if layout is not None:
+        for line, crop, raw, text in zip(layout["lines"], crops, raw_preds, final_preds):
+            line.update(crop_path=crop, raw_ocr=raw, ocr_text=text)
+        with open(os.path.join(out, name + "_evidence.json"), "w", encoding="utf-8") as f:
+            json.dump(layout, f, indent=2, ensure_ascii=False)
 
     def _join_rows(line_texts):
         rows_txt, last = [], None

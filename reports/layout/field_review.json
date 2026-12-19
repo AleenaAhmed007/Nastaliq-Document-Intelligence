@@ -1,0 +1,430 @@
+[
+  {
+    "page_id": "AJK_0150_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0448_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0416_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0137_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0063_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0351_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0521_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0054_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0484_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0116_p02",
+    "region": "reg_3",
+    "other": "reg_2",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0095_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0621_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0211_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0613_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0223_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0201_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0044_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0430_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0287_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0048_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0553_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0009_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0566_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0620_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0388_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0127_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0585_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0100_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0424_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0343_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0488_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0536_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0532_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0398_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0559_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0021_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0001_p01",
+    "region": "reg_3",
+    "other": "reg_4",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0625_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0119_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0627_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0140_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0595_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0248_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0132_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0314_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0509_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0316_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0039_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0431_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0057_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0596_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0591_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0017_p01",
+    "region": "reg_7",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0043_p01",
+    "region": "reg_2",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0071_p01",
+    "region": "reg_2",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0093_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0096_p01",
+    "region": "reg_6",
+    "other": "reg_5",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0152_p02",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0152_p02",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0183_p02",
+    "region": "reg_2",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0183_p02",
+    "region": "reg_1",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0194_p01",
+    "region": "reg_8",
+    "other": "reg_7",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0276_p01",
+    "region": "reg_6",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0276_p01",
+    "region": "reg_7",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0364_p01",
+    "region": "reg_10",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0397_p01",
+    "region": "reg_5",
+    "other": "reg_6",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0413_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0413_p01",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0430_p02",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0480_p01",
+    "region": "reg_4",
+    "other": "reg_3",
+    "reason": "field IoU > 0.8"
+  },
+  {
+    "page_id": "AJK_0506_p01",
+    "region": "reg_5",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0542_p03",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0542_p03",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0563_p01",
+    "region": "reg_6",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0613_p02",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0613_p02",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0624_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0632_p01",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0636_p02",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0636_p02",
+    "region": "reg_4",
+    "reason": "little dark ink"
+  },
+  {
+    "page_id": "AJK_0651_p02",
+    "region": "reg_3",
+    "reason": "little dark ink"
+  }
+]

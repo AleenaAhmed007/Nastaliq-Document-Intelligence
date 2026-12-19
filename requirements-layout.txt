@@ -1,0 +1,3 @@
+# Optional isolated Python 3.11+ environment for the layout scripts.
+ultralytics==8.4.249
+pillow>=10.1
