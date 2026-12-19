@@ -5,7 +5,7 @@
 **Date:** 2026-12-13  
 **Evaluated Reference:** Human-verified ground truth (`data/annotations/verified_lines.tsv`, read-only, never exposed to the LLM)  
 **Frozen v2 Evaluation Configuration:** `gemini-3.5-flash-lite` · v2 conservative prompt · `temperature=0.0` · `window=±2` · `edit_cap=0.35` · 9 safety guardrails (`v2_guarded`)  
-**Subsequent Development Update:** `v2.1` validator guardrails (raw-relative `نوٹ:` check + conservative Latin-token preservation) — evaluated on the monitor set only (Section 9); frozen `v2` outputs remain untouched.
+**2026-12-19 update:** The `v2.1` validator (raw-relative `نوٹ:` check and Latin-token preservation) was evaluated on the full `test` split (Section 9.6). Frozen `v2` outputs remain untouched.
 
 ---
 
@@ -15,7 +15,7 @@ This report documents the end-to-end research, architecture, implementation, ver
 
 Across both the **257-line held-out validation monitor set** (used for development and prompt/guardrail analysis) and a **265-line stratified whole-page sample (5 of 49 pages) from the locked `test` split**, the frozen guarded Gemini pipeline (`v2_guarded`) consistently reduces character and word error rates relative to plain hybrid OCR (`c1s`: Fine-tuned UTRNet-Large + Tesseract 5 routing + serial-dash postprocessing), with **0 API failures** and **no Gemini-induced mutations** to protected digit sequences or numeric identifiers.
 
-> **Evaluation scope note:** The complete `test` split (**2,495 lines across 49 pages**) and `test_unseen` split (**818 lines**) have **not** yet been evaluated with the frozen Gemini configuration. The 5-page test sample (265 total lines, 204 OCR-eligible Urdu lines) provides preliminary evidence on held-out pages and is not equivalent to a full test-set evaluation.
+> **Full test result (`v2.1`):** Across all 2,495 lines on 49 pages, guarded Gemini reduced CER from 8.2% to 7.8% and WER from 28.7% to 25.8%. The `v2` sample below is a separate, earlier evaluation. `test_unseen` was not processed.
 
 ### Headline Summary: Monitor vs. 5-Page Test Sample (Frozen `v2_guarded` vs. Plain `c1s`)
 
@@ -393,7 +393,17 @@ To measure the updated validator without spending API quota or touching locked s
 ### 9.5 Remaining Limitations of `v2.1`
 1. **Conservative recall trade-off on benign Latin typos:** Because `latin_token_mismatch` enforces exact Latin token sequence preservation, it intentionally rejects legitimate 1–2 character English OCR fixes such as `Oniine → Online` (`AJK_0116_p02_L06`) and `FBCC → PBCC` (`AJK_0478_p01_L03`). On the monitor set, this traded `+0.4` pts WER (`26.4% → 26.8%`) and 1 exact match (`29.2% → 28.8%`) in exchange for blocking 7 unsafe Latin hallucinations and halving introduced character errors.
 2. **Upstream Latin-to-Urdu OCR corruption cannot be detected from text alone:** When upstream OCR already misreads a Latin acronym as Urdu letters (e.g., `JK نیوز` misread as `ال نیوز` on `AJK_0478_p01_L34`, which Gemini replaced with `اے آر وائی`), `raw_ocr` contains no Latin tokens for the guardrail to protect. Fixing such cases requires image-assisted (multimodal) verification.
-3. **Not yet validated on held-out test splits:** Because `v2.1` was developed after the frozen `v2` test-sample run, its performance on `test` and `test_unseen` has not been evaluated.
+3. **Sample overlap:** The full `test` result includes the five pages inspected during `v2` analysis. It is not an independent replication on 49 new pages.
+
+### 9.6 Full `test` evaluation (`v2.1`, 2026-12-19)
+
+All 49 pages and 2,495 unique crops from `final_ft_c1s_test.tsv` retained their original order. The model, prompt, decoding, context window and edit cap stayed fixed. For the five prior sample pages, 204 raw responses were reused after checking that OCR text and context matched. All 1,880 eligible responses passed through the same `v2.1` validator; no API failures remained after resuming.
+
+* **Coverage:** 503 edits accepted, 1,010 predictions unchanged, 367 proposals rejected and flagged for review with the original OCR retained. Another 615 lines (14 empty, 601 without Urdu letters) passed through unchanged. All 48 eligible pages had edits; `AJK_0401_p02` had no eligible lines.
+* **Safety:** Digit sequences, existing protected identifiers and Latin tokens were preserved. Five fee strings gained recognizable amount formatting through spacing or punctuation changes without changing their digits.
+* **Offline scoring:** CER excluding spaces fell from 7.2% to 6.9%, and exact match rose from 33.3% to 35.7%. The guarded output fixed 842 word errors and introduced 146 (696 fewer overall). Of 503 accepted edits, 499 differed after TSV trimming and 496 after evaluator normalization.
+
+[Guarded predictions](../results/ocr/final_ft_c1s_test_llm_gemini_v2_1_guarded.tsv) · [Page coverage](../results/ocr/final_ft_c1s_test_llm_gemini_v2_1_pages.tsv) · [Official metrics](../results/ocr/final_ft_c1s_test_llm_gemini_v2_1_eval.report.md) · [Paired audit](../results/ocr/final_ft_c1s_test_llm_gemini_v2_1_audit.report.md)
 
 ---
 
@@ -475,6 +485,13 @@ To measure the updated validator without spending API quota or touching locked s
 # 7. Single-page end-to-end OCR demo with optional Gemini correction
 .\.venv-utrnet\Scripts\python.exe scripts/ocr_image.py data/interim/images/AJK_0075_p01.png `
   --out-dir results/single/demo_with_llm --llm --llm-model gemini-3.5-flash-lite
+
+# 8. Authorized full test evaluation only. Missing cache entries incur API calls.
+$out = "results/ocr/final_ft_c1s_test_llm_gemini_v2_1"
+py -3 scripts/run_llm_correction.py --input results/ocr/final_ft_c1s_test.tsv `
+  --allow-test-splits --llm-model gemini-3.5-flash-lite --edit-cap 0.35 --min-delay-s 4.2 `
+  --cache build/llm_cache/final_ft_c1s_test_gemini-3.5-flash-lite.jsonl `
+  --out-raw "${out}_raw.tsv" --out-guarded "${out}_guarded.tsv" --config-out "${out}.config.json"
 ```
 
 ### 11.2 Generated Result Artifacts

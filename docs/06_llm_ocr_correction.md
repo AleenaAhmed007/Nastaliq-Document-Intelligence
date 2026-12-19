@@ -1,7 +1,7 @@
 # Gemini API-Based OCR Error Correction (`llm_correction/`)
 
 **Branch:** `llm-error-correction`  
-**Status:** Full 257-line held-out monitor experiments completed for v1 (`gemini-flash-lite-latest`) and v2 (`gemini-3.5-flash-lite` + tightened prompt + `foreign_script` guardrail). **Best guarded configuration (`v2_guarded`) reduced monitor CER `11.0% → 10.3%`, `CER_nosp` `10.2% → 9.6%`, WER `31.0% → 26.5%` (−4.5 pts), and exact match `24.5% → 29.2%` (+4.7 pts), fixing 121 word errors while introducing only 14 (8.64× fix-to-break ratio; 12.40× on `urdu_only`).** Locked splits (`test`, `test_unseen`) remain untouched.
+**Status (2026-12-19):** The guarded `v2.1` evaluation covered all 49 `test` pages (2,495 lines). CER fell from 8.2% to 7.8% and WER from 28.7% to 25.8%. See the [full evaluation report](12_gemini_ocr_correction_report.md) and [guarded predictions](../results/ocr/final_ft_c1s_test_llm_gemini_v2_1_guarded.tsv). The earlier monitor experiments are documented below. `test_unseen` was not processed; locked splits remain off-limits during development.
 
 ---
 
