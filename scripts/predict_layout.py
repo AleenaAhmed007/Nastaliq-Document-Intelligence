@@ -5,6 +5,7 @@ import os
 import re
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageOps
 
 from export_layout_annotations import CLASSES, ROOT, TASKS, digest, write_json
@@ -42,11 +43,56 @@ def open_page(path):
         raise ValueError(f"Cannot decode page {path}: {exc}") from exc
 
 
+def image_sizes(value):
+    sizes = [int(item) for item in value.split(",")]
+    if min(sizes) <= 0 or len(set(sizes)) != len(sizes):
+        raise argparse.ArgumentTypeError("Use distinct positive image sizes")
+    return sizes[0] if len(sizes) == 1 else sizes
+
+
+def fuse_scales(views, iou_threshold):
+    """Fuse overlapping same-class boxes in original pixels, one vote per resolution."""
+    groups = {}
+    for scale, detections in enumerate(views):
+        for detection in detections:
+            groups.setdefault(detection["class_id"], []).append((scale, detection))
+    fused = []
+    for candidates in groups.values():
+        candidates.sort(key=lambda item: -item[1]["confidence"])
+        boxes = np.array([d["bbox_xyxy"] for _, d in candidates], dtype=float)
+        scores = np.array([d["confidence"] for _, d in candidates])
+        areas = np.prod(boxes[:, 2:] - boxes[:, :2], axis=1)
+        available = np.ones(len(boxes), dtype=bool)
+        for i, (_, seed) in enumerate(candidates):
+            if not available[i]:
+                continue
+            extent = np.minimum(boxes[:, 2:], boxes[i, 2:]) - np.maximum(boxes[:, :2], boxes[i, :2])
+            common = np.prod(extent.clip(min=0), axis=1)
+            iou = common / (areas + areas[i] - common)
+            cluster = np.flatnonzero(available & (iou >= iou_threshold))
+            available[cluster] = False
+            votes = {}
+            for index in cluster:
+                votes.setdefault(candidates[index][0], index)
+            keep = list(votes.values())
+            # A missed view contributes zero: isolated false positives rank below consensus.
+            confidence = float(scores[keep].sum() / len(views))
+            if confidence >= AP_FLOOR:
+                box = np.average(boxes[keep], axis=0, weights=scores[keep]).round().astype(int)
+                if box[0] < box[2] and box[1] < box[3]:
+                    fused.append(dict(seed, bbox_xyxy=box.tolist(), confidence=confidence))
+    return sorted(fused, key=lambda d: -d["confidence"])[:MAX_DETECTIONS]
+
+
 def detector_args(parser):
     parser.add_argument("--regions", type=Path, default=Path("models/layout/regions/weights/best.pt"))
     parser.add_argument("--lines", type=Path, help="Optional pass-2 text_line checkpoint")
-    parser.add_argument("--region-size", type=int, default=1024)
-    parser.add_argument("--line-size", type=int, default=1024)
+    parser.add_argument("--region-size", type=image_sizes, default=1024,
+                        help="One resolution, or comma-separated resolutions for box fusion")
+    parser.add_argument("--line-size", type=image_sizes, default=1024,
+                        help="One resolution, or comma-separated resolutions for box fusion")
+    parser.add_argument("--line-height-scale", type=float, default=1.0,
+                        help="Scale line heights about their centers to remove excess padding (0,1]")
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--line-conf", type=float, default=0.25)
     parser.add_argument("--iou", type=float, default=0.4, help="Class-aware NMS IoU")
@@ -58,6 +104,7 @@ def detector_settings(args):
             "regions_sha256": digest(args.regions),
             "lines_sha256": digest(args.lines) if args.lines else None,
             "region_size": args.region_size, "line_size": args.line_size,
+            "line_height_scale": args.line_height_scale,
             "conf": args.conf, "line_conf": args.line_conf, "iou": args.iou,
             "class_aware_nms": True, "max_det": MAX_DETECTIONS, "device": args.device}
 
@@ -66,6 +113,8 @@ class Detectors:
     def __init__(self, args):
         if not all(AP_FLOOR <= v <= 1 for v in (args.conf, args.line_conf, args.iou)):
             raise ValueError(f"Confidence and NMS thresholds must be in [{AP_FLOOR}, 1]")
+        if not 0 < args.line_height_scale <= 1:
+            raise ValueError("Line height scale must be in (0, 1]")
         os.environ.setdefault("YOLO_CONFIG_DIR", str(Path(ROOT) / "build/yolo-config"))
         from ultralytics import YOLO
 
@@ -82,21 +131,39 @@ class Detectors:
                 raise ValueError(f"Unexpected class mapping for {task}: {model.names}")
             self.models[task] = (model, size)
 
+    def _view(self, model, image, size, conf):
+        result = model.predict(image, imgsz=size, conf=conf, iou=self.args.iou,
+                               device=self.args.device, verbose=False, agnostic_nms=False,
+                               max_det=MAX_DETECTIONS)[0]
+        if tuple(result.orig_shape) != image.size[::-1]:
+            raise ValueError("Detector returned coordinates for a different page size")
+        detections = []
+        for x, y, right, bottom, score, cls in result.boxes.data.cpu().tolist():
+            box = pixel_box((x, y, right, bottom), image.size)
+            if box and math.isfinite(score):
+                name = model.names[int(cls)]
+                detections.append({"class_name": name, "class_id": CLASSES.index(name),
+                                   "bbox_xyxy": box, "confidence": score})
+        return detections
+
     def predict(self, image, *, for_ap=False):
         detections = []
         for task, (model, size) in self.models.items():
             conf = self.args.line_conf if task == "lines" else self.args.conf
-            result = model.predict(image, imgsz=size, conf=AP_FLOOR if for_ap else conf,
-                                   iou=self.args.iou, device=self.args.device, verbose=False,
-                                   agnostic_nms=False, max_det=MAX_DETECTIONS)[0]
-            if tuple(result.orig_shape) != image.size[::-1]:
-                raise ValueError("Detector returned coordinates for a different page size")
-            for x, y, right, bottom, score, cls in result.boxes.data.cpu().tolist():
-                box = pixel_box((x, y, right, bottom), image.size)
-                if box and math.isfinite(score):
-                    name = model.names[int(cls)]
-                    detections.append({"class_name": name, "class_id": CLASSES.index(name),
-                                       "bbox_xyxy": box, "confidence": score})
+            if isinstance(size, list):
+                # Threshold after fusion, otherwise evaluation and inference see different votes.
+                views = [self._view(model, image, scale, AP_FLOOR) for scale in size]
+                boxes = [d for d in fuse_scales(views, self.args.iou)
+                         if for_ap or d["confidence"] >= conf]
+            else:
+                boxes = self._view(model, image, size, AP_FLOOR if for_ap else conf)
+            if task == "lines" and self.args.line_height_scale != 1:
+                for detection in boxes:
+                    x, y, right, bottom = detection["bbox_xyxy"]
+                    height = bottom - y
+                    pad = min((height - 1) // 2, round(height * (1 - self.args.line_height_scale) / 2))
+                    detection["bbox_xyxy"] = [x, y + pad, right, bottom - pad]
+            detections.extend(boxes)
         return detections
 
 
@@ -166,7 +233,7 @@ def page_record(path, image, detections, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, fromfile_prefix_chars="@")
     detector_args(parser)
     parser.add_argument("images", type=Path, nargs="+")
     parser.add_argument("--out", type=Path, default=Path("results/layout"))

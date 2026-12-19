@@ -68,7 +68,8 @@ def average_precision(hits, count):
 def rates(count, tp, total):
     return {"instances": count, "tp": tp, "fp": total-tp, "fn": count-tp,
             "precision": tp / total if total else 0.0,
-            "recall": tp / count if count else None}
+            "recall": tp / count if count else None,
+            "f1": 2 * tp / (count + total) if count + total else 0.0}
 
 
 def summarize(records, names):
@@ -106,8 +107,7 @@ def validation_thresholds(records, names):
     for threshold in (0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.15, 0.2, 0.25,
                       0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
         hits = [hit for conf, hit in ranked if conf >= threshold]
-        scores[str(threshold)] = {**rates(count, sum(hits), len(hits)),
-                                  "f1": 2*sum(hits) / max(1, count + len(hits))}
+        scores[str(threshold)] = rates(count, sum(hits), len(hits))
     return scores
 
 
@@ -215,7 +215,7 @@ def evaluate(args):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, fromfile_prefix_chars="@")
     detector_args(parser)
     parser.add_argument("--out", type=Path, default=Path("results/layout"))
     parser.add_argument("--split", choices=("val", "test", "test_unseen"), default="val")

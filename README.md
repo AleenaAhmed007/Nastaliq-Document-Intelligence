@@ -263,6 +263,20 @@ Get-Content data/processed/report.txt
 
 ## YOLO layout analysis
 
+The [multiscale preset](configs/layout_multiscale.args) reaches **60.9% mAP50** and
+**83.2% pooled F1** on the 32-page validation split. These are different metrics:
+text lines dominate F1, while mAP gives each class equal weight. Dates and references
+still need review. See the [experiment and checkpoint details](reports/layout_analysis_report.md).
+
+With the local `regions_ls448` and `lines_batch4` checkpoints and the layout environment:
+
+```powershell
+python scripts/predict_layout.py '@configs/layout_multiscale.args' data/interim/images/AJK_0150_p01.png
+python scripts/evaluate_layout.py '@configs/layout_multiscale.args' --split val --out results/layout/multiscale_check
+```
+
+### Setup and training from scratch
+
 Run from the repository root in an isolated Python 3.11+ environment. The eight semantic
 classes use every page. Only 10 training pages have `text_line` boxes, so a second detector
 uses just the line-annotated subset. Neither checkpoint detects words.

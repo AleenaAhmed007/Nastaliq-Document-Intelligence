@@ -50,7 +50,7 @@ result with its caveat, and who did it.
 | 9b | **Data audit and verification list** (`07_data_audit_and_verification_list.md`) | Done; team verification (V1 to V9) open |
 | 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
-| 11 | Layout detector (mAP@0.5) | [YOLO validation baseline](../reports/layout_analysis_report.md): 49.3% mAP50, text_line AP50 82.6%; review dates/references before freeze |
+| 11 | Layout detector (mAP@0.5) | [YOLO multiscale validation](../reports/layout_analysis_report.md): 60.9% mAP50, text_line AP50 91.6%; review dates/references before freeze |
 | 12 | Field extraction and field F1, values linked to image regions | Not started |
 | 13 | LLM correction, with errors fixed and introduced counted | Not started |
 | 14 | Clean vs low-resolution vs phone-photo comparison | Not started; tags exist |
@@ -417,6 +417,16 @@ result with its caveat, and who did it.
   49.3% mAP50, 26.3% mAP50:95 against mixed-source layout annotations, not verified OCR text.
 - Decision / next: 3/30 date matches. Review the [74 flagged pages](../reports/layout/field_review.json),
   improve small-field detection, then freeze before any held-out layout scoring. Word detection stays separate.
+- By: coding assistant on `feature/layout-analysis`.
+
+### 2026-12-19  Phase 11: source-matched training and multiscale inference
+- What: fine-tuned the region checkpoint for 20 epochs on 136 Label Studio-route training pages.
+  Fused predictions at multiple resolutions, then trimmed excess vertical padding from lines.
+- How: `scripts/evaluate_layout.py '@configs/layout_multiscale.args' --split val`. See
+  [metrics](../reports/layout/multiscale/metrics/val.json) and [recipe](../reports/layout_analysis_report.md).
+- Result: same 1,887 validation boxes; mAP50 49.3% → 60.9%, pooled F1 83.2%. The
+  80% mAP50 target remains open. No held-out model scoring.
+- Next: audit overlapping body/date/reference annotations, then reassess field recall.
 - By: coding assistant on `feature/layout-analysis`.
 
 ### Template for new entries

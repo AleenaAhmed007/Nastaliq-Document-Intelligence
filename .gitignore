@@ -486,7 +486,7 @@ models/**/*.pth
 # YOLO training, prediction images and document crops (keep only curated reports)
 models/layout/
 results/layout/
-reports/layout/errors/
+reports/layout/**/errors/
 runs/detect/
 
 # single-page OCR runs: keep text and tables, not the cut line crops

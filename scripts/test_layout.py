@@ -1,4 +1,6 @@
 """Layout regressions with tiny synthetic pages. No weights, network or dataset needed."""
+import argparse
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +13,8 @@ import export_layout_annotations as dataset
 import validate_layout_dataset as validation
 from evaluate_layout import (check_protocol, error_boxes, score_page, select_confidence, summarize,
                              validation_thresholds)
-from predict_layout import Detectors, open_page, page_record, pixel_box
+from predict_layout import Detectors, fuse_scales, image_sizes, open_page, page_record, pixel_box
+from train_layout_yolo import region_subset
 
 
 def detection(name, coords, score=0.9):
@@ -31,7 +34,7 @@ class LayoutTest(unittest.TestCase):
                          width=100, height=80, type="photo", source="AJK", split="train",
                          file="original.jpg", annotation_source="label_studio", has_lines=False,
                          regions=[dict(label="date", bbox=[0, 0, 20, 8])])
-        self.args = SimpleNamespace(conf=0.25, line_conf=0.25, lines="lines.pt")
+        self.args = SimpleNamespace(conf=0.25, line_conf=0.25, lines="lines.pt", line_height_scale=1.0)
 
     def test_mapping_normalization_and_missing_lines(self):
         self.assertEqual(dataset.yolo_labels(self.page, dataset.TASKS["regions"]),
@@ -55,6 +58,20 @@ class LayoutTest(unittest.TestCase):
                      page="1", annotate="1") for p in (other, self.page)]
         with self.assertRaisesRegex(ValueError, "crosses splits"):
             dataset.check_splits([other, self.page], rows)
+
+    def test_source_filter_only_affects_training(self):
+        pages = [self.page, dict(self.page, annotation_source="gemini", page_id="other")]
+        pages.extend(dict(self.page, page_id=s, split=s) for s in ("val", "test", "test_unseen"))
+        folder = self.root / "regions"
+        config = region_subset(pages, folder, self.root, "label_studio")
+        data = json.loads(config.read_text(encoding="utf-8"))
+        selected = Path(data["train"]).read_text(encoding="utf-8").splitlines()
+        self.assertEqual(selected, [(folder / "images/train" / self.path.name).resolve().as_posix()])
+        self.assertEqual(data["names"], list(dataset.TASKS["regions"]))
+        for split in ("val", "test", "test_unseen"):
+            self.assertEqual(data[split], f"images/{split}")
+        with self.assertRaisesRegex(ValueError, "No training pages"):
+            region_subset(pages[1:], folder, self.root, "label_studio")
 
     def test_export_pairing_and_tampering(self):
         pages = [self.page]
@@ -98,6 +115,31 @@ class LayoutTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different page size"):
             detectors.predict(self.image)
 
+    def test_fusion_keeps_nested_labels_and_counts_each_resolution_once(self):
+        a = detection("text_line", [0, 0, 20, 8], 0.9)
+        duplicate = detection("text_line", [1, 0, 21, 8], 0.7)
+        b = detection("text_line", [4, 0, 24, 8], 0.3)
+        body = detection("body", [0, 0, 20, 8], 0.8)
+        line, region = fuse_scales([[a, duplicate, body], [b]], 0.4)
+        self.assertEqual(line["bbox_xyxy"], [1, 0, 21, 8])
+        self.assertAlmostEqual(line["confidence"], 0.6)
+        self.assertEqual(region["class_name"], "body")
+        self.assertAlmostEqual(region["confidence"], 0.4)
+        self.assertEqual(fuse_scales([[], []], 0.4), [])
+
+    def test_multiscale_inference_threshold_matches_evaluation(self):
+        detectors = Detectors.__new__(Detectors)
+        detectors.models = {"lines": (None, image_sizes("640,768"))}
+        detectors.args = SimpleNamespace(**vars(self.args), iou=0.4)
+        boxes = [[detection("text_line", [0, 0, 20, 8], 0.4)], []]
+        with patch.object(detectors, "_view", side_effect=boxes * 2):
+            self.assertEqual(detectors.predict(self.image), [])
+            ranked = detectors.predict(self.image, for_ap=True)
+        self.assertEqual(ranked[0]["confidence"], 0.2)
+        self.assertEqual(image_sizes("640"), 640)
+        with self.assertRaises(argparse.ArgumentTypeError):
+            image_sizes("640,640")
+
     def test_blank_and_overlapping_field_review_excludes_held_out(self):
         self.page["regions"] = [
             dict(id="date", label="date", bbox=[0, 0, 40, 20]),
@@ -107,6 +149,20 @@ class LayoutTest(unittest.TestCase):
             flags = list(validation.review_candidates([self.page, dict(self.page, split="test")]))
         self.assertEqual([f["reason"] for f in flags],
                          ["little dark ink", "little dark ink", "field IoU > 0.8"])
+
+    def test_line_height_calibration_preserves_region_and_thin_lines(self):
+        detectors = Detectors.__new__(Detectors)
+        detectors.models = {"regions": (None, 448), "lines": (None, 768)}
+        detectors.args = self.args
+        detectors.args.line_height_scale = 0.86
+        original = [5, 10, 75, 60]
+        thin = [0, 0, 80, 1]
+        views = [[detection("body", original)],
+                 [detection("text_line", original), detection("text_line", thin)]]
+        with patch.object(detectors, "_view", side_effect=views):
+            predictions = detectors.predict(self.image)
+        self.assertEqual([d["bbox_xyxy"] for d in predictions],
+                         [original, [5, 14, 75, 56], thin])
 
     def test_columns_table_and_ocr_evidence(self):
         from ocr_image import layout_boxes

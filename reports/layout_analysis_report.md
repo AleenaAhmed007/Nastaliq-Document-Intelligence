@@ -1,8 +1,58 @@
-# YOLO layout baseline — 19 December 2026
+# YOLO layout validation — 19 December 2026
 
 **Development results only.** The boxes have mixed annotation provenance. They are not
 independently verified ground truth, and verified OCR text does not verify box geometry.
 No layout checkpoint has been frozen or scored on `test` or `test_unseen`.
+
+## Recommended multiscale run
+
+On the same 32 validation pages, **nine-class mAP50 improved from 49.3% to 60.9%**.
+The 80% mAP50 target is **not met**. mAP50:95 improved from 26.3% to 36.7%.
+Pooled precision is 82.2%, recall 84.2% and F1 83.2% at IoU 0.5 (1,589 TP,
+343 FP, 298 FN). These pooled metrics are dominated by text lines: 1,437 of the
+1,887 annotated boxes. See the [full validation report](layout/multiscale/metrics/val.json)
+and the [original baseline](layout/metrics/val.json).
+
+- Fine-tuned the original 416 px region checkpoint at 448 px for 20 epochs using the
+  136 training pages attributed to Label Studio. Body annotation density is 7.2 per
+  page in this subset, 7.7 in validation, but only 1.4 on the 539 Gemini training
+  pages. The latter were used in the original checkpoint, not in this extra pass.
+  The fine-tuning filter applies to training only; no validation samples changed.
+- Used weighted box fusion for 448/512 px region and 640/768/896 px line inference.
+  Each resolution contributes at most one prediction per class and cluster. Coordinates
+  are confidence-weighted in original pixels; missing resolutions contribute zero to
+  the mean confidence. This requires five forward passes instead of two.
+- At 768 px, the median ratio of annotated to predicted height for matched training
+  lines was 0.861. Reducing line heights about their centers to 86% improved fused
+  line AP50 from 89.6% to 91.1% at NMS IoU 0.4. Changing IoU to 0.55 brought line
+  AP50 to 91.6% and overall mAP50 from 60.3% to 60.9%, with slightly lower pooled
+  F1 (83.7% to 83.2%). We selected the higher mAP50. Confidence thresholds are
+  0.20 for regions and 0.40 for lines, selected on validation.
+- Dates remain weak (4/30 matched), as do references (6/23) and stamps/signatures
+  (21/53). Compare the original before using these fields: reference and subject
+  recall declined at this operating point. Ten validation date boxes and four
+  reference boxes have exactly the same coordinates as a body annotation.
+  Review these boxes and the existing queue with a human before more training.
+  This run changed neither the source annotations nor the scoring rules.
+
+From the repository root, with the layout environment active and the local checkpoints
+present, quote the `@` argument in PowerShell:
+
+```powershell
+python scripts/predict_layout.py '@configs/layout_multiscale.args' data/interim/images/AJK_0150_p01.png --out results/layout/multiscale_demo
+python scripts/evaluate_layout.py '@configs/layout_multiscale.args' --split val --out results/layout/multiscale_check
+```
+
+To reproduce the additional fine-tuning from the baseline below after dataset export:
+
+```powershell
+python scripts/train_layout_yolo.py regions --name regions_ls448 --region-source label_studio --weights models/layout_yolov8n/best.pt --imgsz 448 --batch 8 --nbs 8 --lr 0.0007 --rect --cache --device cpu --epochs 20 --patience 7
+```
+
+The [preset](../configs/layout_multiscale.args) uses local `regions_ls448` and
+`lines_batch4` best checkpoints. Their hashes are in the validation report.
+It is a development preset, not a test freeze. The baseline commands below remain
+available for comparison. These scores measure box detection, not OCR text accuracy.
 
 ## Annotation audit
 
@@ -76,7 +126,7 @@ but 0/30 dates. For the first line run, changing class-aware NMS IoU from 0.7 to
 at confidence 0.25 reduced duplicate line predictions from 743 to 33 and improved
 line precision from 16.4% to 33.1%, with recall falling from 50.0% to 43.7%.
 
-## Selected development run
+## Original single-scale baseline
 
 With NMS IoU 0.4 and otherwise matched training settings, reducing `--nbs` from 64 to
 4 raised line AP50 from 29.4% to **82.6%**. With just three batches per epoch, the
