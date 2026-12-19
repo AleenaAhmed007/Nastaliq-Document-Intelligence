@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Nastaliq Document Intelligence: diagrams</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:22px}h2{font-size:17px;margin-top:36px;border-bottom:1px solid #ddd;padding-bottom:4px}pre.mermaid{background:#fff}</style></head><body>
+<h1>Nastaliq Document Intelligence: diagrams from docs/10_architecture_and_history.md</h1>
+<h2>2. The whole system (target architecture, with status)</h2><pre class="mermaid">flowchart TD
+    A[&quot;Scanned or photographed notice&lt;br/&gt;(page image)&quot;] --&gt; B[&quot;Layout analysis&lt;br/&gt;find regions: header, subject, date,&lt;br/&gt;reference no., table, body, stamp&quot;]
+    B --&gt; C[&quot;Line detection&lt;br/&gt;one crop per text line&quot;]
+    C --&gt; D[&quot;Line OCR (Nastaliq)&lt;br/&gt;fine-tuned UTRNet-Large, CTC&quot;]
+    D --&gt; E[&quot;Post-processing&lt;br/&gt;digit-group order fix, script routing,&lt;br/&gt;word-list decoding (planned)&quot;]
+    E --&gt; F[&quot;LLM correction&lt;br/&gt;fix OCR errors in context&quot;]
+    F --&gt; G[&quot;Field extraction&lt;br/&gt;department, reference no., date, subject&quot;]
+    T -.-&gt; E
+
+    classDef done fill:#d9f2d9,stroke:#2a7a2a,color:#000
+    classDef part fill:#fff2cc,stroke:#b38600,color:#000
+    classDef todo fill:#f2d9d9,stroke:#a33,color:#000
+    class A,C,T done
+    class D,E part
+    class B,F,G,H todo
+</pre><h2>3. Data architecture</h2><pre class="mermaid">flowchart LR
+    subgraph SRC[&quot;Sources&quot;]
+        S1[&quot;AJK BISE: 672 files&lt;br/&gt;photos, scans, a few digital PDFs&lt;br/&gt;2010 to 2026&quot;]
+        S2[&quot;FBR: 12 SRO notifications&lt;br/&gt;clean digital PDFs, different issuer&quot;]
+        S3[&quot;126 further public documents&lt;br/&gt;(candidates csv, robots.txt respected)&quot;]
+    end
+    SRC --&gt; TR[&quot;Triage and rendering&lt;br/&gt;789 pages, split by document&quot;]
+    TR --&gt; ANN[&quot;Page annotation&lt;br/&gt;239 pages by people, rest by Gemini Vision&quot;]
+    ANN --&gt; LN[&quot;Line crops + text&lt;br/&gt;5,407 lines&quot;]
+    LN --&gt; VER[&quot;Human verification of line text&lt;br/&gt;val 1,081 / test 2,495 / test_unseen 818 usable&quot;]
+    VER --&gt; SPL{&quot;Split&quot;}
+    SPL --&gt; TRN[&quot;train / val pages&lt;br/&gt;(val: 80% trained on, 20% = monitor)&quot;]
+    SPL --&gt; TST[&quot;test (AJK) and test_unseen (FBR)&lt;br/&gt;never used for training or tuning&quot;]
+    SYN[&quot;Synthetic lines&lt;br/&gt;Chromium rendering of real Nastaliq&lt;br/&gt;30,000 lines, degraded&quot;] --&gt; TRN
+    PUB[&quot;Public Urdu datasets&lt;br/&gt;UTRSet-Real, UPTI&quot;] --&gt; TRN
+</pre><h2>5.2 Fine-tuning pipeline (`scripts/utrnet_ft.py`)</h2><pre class="mermaid">flowchart TD
+    W[&quot;Pretrained UTRNet-Large weights&quot;] --&gt; M[&quot;Model (HRNet patched: no in-place op)&quot;]
+    O[&quot;Own verified lines&lt;br/&gt;817 (25%)&quot;] --&gt; MIX{&quot;Mixture per step&quot;}
+    SY[&quot;Synthetic lines&lt;br/&gt;29,982 (30%)&quot;] --&gt; MIX
+    PU[&quot;Public lines&lt;br/&gt;21,045 (45%)&quot;] --&gt; MIX
+    MIX --&gt; AUG[&quot;Augmentation&lt;br/&gt;blur, noise, rotation, JPEG, low-res&quot;]
+    AUG --&gt; TRAIN[&quot;AdamW lr 1e-4, warm-up + cosine, CTC loss&lt;br/&gt;micro-batch 12 x 2 accumulation&quot;]
+    M --&gt; TRAIN
+    TRAIN --&gt; EP[&quot;After every epoch&quot;]
+    MON[&quot;Monitor: 257 held-out val lines&quot;] --&gt; EP
+    PRB[&quot;Probe: 250 own train lines, no augmentation&quot;] --&gt; EP
+    EP --&gt; CK[&quot;Keep best checkpoint by monitor WER&lt;br/&gt;stop after 3 epochs without gain&quot;]
+    CK --&gt; FROZEN[&quot;Frozen run on test + test_unseen (once)&quot;]
+</pre><h2>8. What happens next</h2><pre class="mermaid">flowchart LR
+    A[&quot;Frozen test run&lt;br/&gt;notebook 05 on Kaggle&quot;] --&gt; B[&quot;Score with eval_ocr.py&lt;br/&gt;--verified, raw and with N-to-N۔ rule&quot;]
+    B --&gt; C{&quot;Better than hybrid&lt;br/&gt;on test and test_unseen?&quot;}
+    C --&gt;|yes| D[&quot;Word-list decoding,&lt;br/&gt;fix labels (V6), run 2&quot;]
+    C --&gt;|no| E[&quot;More confirmed real lines,&lt;br/&gt;then TrOCR comparison&quot;]
+    D --&gt; F[&quot;Layout detector (mAP)&quot;]
+    E --&gt; F
+    F --&gt; G[&quot;Field extraction + F1&lt;br/&gt;region links&quot;]
+    G --&gt; H[&quot;LLM correction:&lt;br/&gt;fixed vs introduced&quot;]
+    H --&gt; I[&quot;Clean vs low-res vs photo&quot;]
+</pre>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"; mermaid.initialize({startOnLoad:true, flowchart:{useMaxWidth:true}});</script>
+</body></html>
