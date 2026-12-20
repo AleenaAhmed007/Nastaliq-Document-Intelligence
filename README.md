@@ -263,17 +263,23 @@ Get-Content data/processed/report.txt
 
 ## YOLO layout analysis
 
-The [multiscale preset](configs/layout_multiscale.args) reaches **60.9% mAP50** and
-**83.2% pooled F1** on the 32-page validation split. These are different metrics:
-text lines dominate F1, while mAP gives each class equal weight. Dates and references
-still need review. See the [experiment and checkpoint details](reports/layout_analysis_report.md).
+The [field preset](configs/layout_fields.args) reaches **62.2% mAP50** and
+**83.8% pooled F1** on 32 validation pages. Text lines dominate pooled F1.
+The target of 80% mAP50 across nine classes is still open. The faster
+[multiscale preset](configs/layout_multiscale.args) reaches 60.9% mAP50.
 
-With the local `regions_ls448` and `lines_batch4` checkpoints and the layout environment:
+With the layout environment and four local checkpoints
+([training and validation details](reports/layout_analysis_report.md)):
 
 ```powershell
-python scripts/predict_layout.py '@configs/layout_multiscale.args' data/interim/images/AJK_0150_p01.png
-python scripts/evaluate_layout.py '@configs/layout_multiscale.args' --split val --out results/layout/multiscale_check
+python scripts/predict_layout.py '@configs/layout_fields.args' data/interim/images/AJK_0150_p01.png
+python scripts/evaluate_layout.py '@configs/layout_fields.args' --split val --out results/layout/fields_check
 ```
+
+Dates, reference numbers and signatures still require human review. Run
+`python scripts/layout_field_review.py` to prepare local Label Studio tasks.
+Follow the [field correction workflow](reports/layout_analysis_report.md#correcting-field-boxes)
+to train on reviewed copies without changing validation labels.
 
 ### Setup and training from scratch
 

@@ -50,8 +50,22 @@ def image_sizes(value):
     return sizes[0] if len(sizes) == 1 else sizes
 
 
+def field_confidence(value):
+    """Optional class-specific operating points; AP always uses the same low floor."""
+    thresholds = {}
+    for pair in value.split(","):
+        name, _, raw = pair.partition("=")
+        if name not in TASKS["regions"] or name in thresholds:
+            raise argparse.ArgumentTypeError(f"Unknown or repeated region: {name}")
+        score = float(raw)
+        if not AP_FLOOR <= score <= 1:
+            raise argparse.ArgumentTypeError(f"Confidence must be in [{AP_FLOOR}, 1]")
+        thresholds[name] = score
+    return thresholds
+
+
 def fuse_scales(views, iou_threshold):
-    """Fuse overlapping same-class boxes in original pixels, one vote per resolution."""
+    """Fuse same-class boxes in original pixels, one vote per checkpoint/scale view."""
     groups = {}
     for scale, detections in enumerate(views):
         for detection in detections:
@@ -89,22 +103,37 @@ def detector_args(parser):
     parser.add_argument("--lines", type=Path, help="Optional pass-2 text_line checkpoint")
     parser.add_argument("--region-size", type=image_sizes, default=1024,
                         help="One resolution, or comma-separated resolutions for box fusion")
+    parser.add_argument("--region-view", action="append", nargs=2, default=[],
+                        metavar=("WEIGHTS", "SIZE"), help="Additional region checkpoint and size")
+    parser.add_argument("--region-fusion-iou", type=float,
+                        help="Region box fusion IoU; defaults to the NMS IoU")
     parser.add_argument("--line-size", type=image_sizes, default=1024,
                         help="One resolution, or comma-separated resolutions for box fusion")
     parser.add_argument("--line-height-scale", type=float, default=1.0,
                         help="Scale line heights about their centers to remove excess padding (0,1]")
     parser.add_argument("--conf", type=float, default=0.25)
+    parser.add_argument("--field-conf", type=field_confidence, default={},
+                        help="Override region thresholds, e.g. date=0.1,reference_no=0.3")
     parser.add_argument("--line-conf", type=float, default=0.25)
     parser.add_argument("--iou", type=float, default=0.4, help="Class-aware NMS IoU")
     parser.add_argument("--device", default=None)
 
 
 def detector_settings(args):
+    extra = {}
+    if args.region_view:
+        extra["region_views"] = [{"sha256": digest(Path(path)), "size": int(size)}
+                                 for path, size in args.region_view]
+    if args.region_fusion_iou is not None:
+        extra["region_fusion_iou"] = args.region_fusion_iou
+    if args.field_conf:
+        extra["field_conf"] = args.field_conf.copy()
     return {"classes": list(CLASSES if args.lines else CLASSES[:-1]),
             "regions_sha256": digest(args.regions),
             "lines_sha256": digest(args.lines) if args.lines else None,
             "region_size": args.region_size, "line_size": args.line_size,
             "line_height_scale": args.line_height_scale,
+            **extra,
             "conf": args.conf, "line_conf": args.line_conf, "iou": args.iou,
             "class_aware_nms": True, "max_det": MAX_DETECTIONS, "device": args.device}
 
@@ -115,21 +144,31 @@ class Detectors:
             raise ValueError(f"Confidence and NMS thresholds must be in [{AP_FLOOR}, 1]")
         if not 0 < args.line_height_scale <= 1:
             raise ValueError("Line height scale must be in (0, 1]")
+        if args.region_fusion_iou is not None and not 0 < args.region_fusion_iou <= 1:
+            raise ValueError("Region fusion IoU must be in (0, 1]")
         os.environ.setdefault("YOLO_CONFIG_DIR", str(Path(ROOT) / "build/yolo-config"))
         from ultralytics import YOLO
 
-        self.models = {}
-        self.args = args
-        for task, size in (("regions", args.region_size), ("lines", args.line_size)):
-            weights = getattr(args, task)
-            if weights is None:
-                continue
+        def load(task, weights):
             if not weights.is_file():
                 raise ValueError(f"Missing {task} checkpoint: {weights}")
             model = YOLO(str(weights))
             if model.task != "detect" or model.names != dict(enumerate(TASKS[task])):
                 raise ValueError(f"Unexpected class mapping for {task}: {model.names}")
-            self.models[task] = (model, size)
+            return model
+
+        self.args = args
+        self.models = {"regions": (load("regions", args.regions), args.region_size)}
+        if args.lines:
+            self.models["lines"] = (load("lines", args.lines), args.line_size)
+        self.region_views = []
+        seen = {args.regions.resolve()}
+        for path, size in args.region_view:
+            weights = Path(path).resolve()
+            if weights in seen or int(size) <= 0:
+                raise ValueError("Region views require distinct checkpoints and positive sizes")
+            seen.add(weights)
+            self.region_views.append((load("regions", weights), int(size)))
 
     def _view(self, model, image, size, conf):
         result = model.predict(image, imgsz=size, conf=conf, iou=self.args.iou,
@@ -150,13 +189,19 @@ class Detectors:
         detections = []
         for task, (model, size) in self.models.items():
             conf = self.args.line_conf if task == "lines" else self.args.conf
-            if isinstance(size, list):
+            overrides = getattr(self.args, "field_conf", {}) if task == "regions" else {}
+            extra = getattr(self, "region_views", []) if task == "regions" else []
+            if isinstance(size, list) or extra:
                 # Threshold after fusion, otherwise evaluation and inference see different votes.
-                views = [self._view(model, image, scale, AP_FLOOR) for scale in size]
-                boxes = [d for d in fuse_scales(views, self.args.iou)
-                         if for_ap or d["confidence"] >= conf]
+                scales = size if isinstance(size, list) else [size]
+                views = [self._view(model, image, scale, AP_FLOOR) for scale in scales]
+                views.extend(self._view(m, image, scale, AP_FLOOR) for m, scale in extra)
+                fusion = getattr(self.args, "region_fusion_iou", None) if task == "regions" else None
+                boxes = fuse_scales(views, fusion or self.args.iou)
             else:
-                boxes = self._view(model, image, size, AP_FLOOR if for_ap else conf)
+                boxes = self._view(model, image, size, AP_FLOOR if for_ap or overrides else conf)
+            if not for_ap:
+                boxes = [d for d in boxes if d["confidence"] >= overrides.get(d["class_name"], conf)]
             if task == "lines" and self.args.line_height_scale != 1:
                 for detection in boxes:
                     x, y, right, bottom = detection["bbox_xyxy"]

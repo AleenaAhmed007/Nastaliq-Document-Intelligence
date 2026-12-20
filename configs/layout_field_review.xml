@@ -1,0 +1,19 @@
+<View>
+  <Header value="$page_id | $split | $review_reason"/>
+  <Header value="Personal data or unreadable page? Flag it below and stop. Do not confirm it."/>
+  <Text name="instruction" value="Box the issue date and reference number separately, without prefixes. Mark actual signatures/stamps, not printed titles or list entries. Check all three classes before submitting."/>
+  <Image name="image" value="$image" zoom="true" zoomControl="true" rotateControl="false"/>
+  <RectangleLabels name="layout" toName="image" canRotate="false">
+    <Label value="date" background="#059669" hotkey="1"/>
+    <Label value="reference_no" background="#dc2626" hotkey="2"/>
+    <Label value="stamp_signature" background="#2563eb" hotkey="3"/>
+  </RectangleLabels>
+  <Choices name="review" toName="image" choice="multiple" required="true">
+    <Choice value="no_date"/>
+    <Choice value="no_reference_no"/>
+    <Choice value="no_stamp_signature"/>
+    <Choice value="checked_all_three"/>
+    <Choice value="contains_personal_data"/>
+    <Choice value="skip_bad_image"/>
+  </Choices>
+</View>

@@ -50,7 +50,7 @@ result with its caveat, and who did it.
 | 9b | **Data audit and verification list** (`07_data_audit_and_verification_list.md`) | Done; team verification (V1 to V9) open |
 | 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
-| 11 | Layout detector (mAP@0.5) | [YOLO multiscale validation](../reports/layout_analysis_report.md): 60.9% mAP50, text_line AP50 91.6%; review dates/references before freeze |
+| 11 | Layout detector (mAP@0.5) | [YOLO field ensemble](../reports/layout_analysis_report.md): 62.2% validation mAP50, text_line AP50 91.6%; field review needed before freeze |
 | 12 | Field extraction and field F1, values linked to image regions | Not started |
 | 13 | LLM correction, with errors fixed and introduced counted | Not started |
 | 14 | Clean vs low-resolution vs phone-photo comparison | Not started; tags exist |
@@ -427,6 +427,19 @@ result with its caveat, and who did it.
 - Result: same 1,887 validation boxes; mAP50 49.3% → 60.9%, pooled F1 83.2%. The
   80% mAP50 target remains open. No held-out model scoring.
 - Next: audit overlapping body/date/reference annotations, then reassess field recall.
+- By: coding assistant on `feature/layout-analysis`.
+
+### 2026-12-20  Phase 11: small fields and human review
+- What: trained a 640 px model on 136 source-matched training pages, combined three region
+  checkpoints, and calibrated operating thresholds for date, reference, signature and subject.
+- How: `scripts/evaluate_layout.py '@configs/layout_fields.args' --split val`. The
+  [saved metrics](../reports/layout/fields/metrics/val.json) reproduce the selection run exactly.
+- Result: mAP50 60.9% → 62.2%, pooled F1 83.2% → 83.8% against the same 1,887 boxes.
+  Dates matched 5/30, references 8/23 and stamps/signatures 25/53. Date and signature
+  false positives increased. No held-out scoring or annotation changes.
+- Next: [review field boxes](../reports/layout_analysis_report.md#correcting-field-boxes).
+  The local queues flag 91 training and 21 validation pages. Only confirmed training
+  reviews can enter the isolated retraining copy. The 80% mAP50 target remains open.
 - By: coding assistant on `feature/layout-analysis`.
 
 ### Template for new entries

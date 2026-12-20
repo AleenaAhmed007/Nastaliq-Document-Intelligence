@@ -62,7 +62,7 @@ def review_candidates(pages):
         if page["split"] not in ("train", "val"):
             continue
         fields = [(r["id"], t["bbox_xyxy"]) for r, t in zip(page["regions"], truth(page))
-                  if r["label"] in ("date", "reference_no")]
+                  if r["label"] in ("date", "reference_no", "stamp_signature")]
         if not fields:
             continue
         with Image.open(Path(ROOT) / page["image"].replace("\\", "/")) as image:

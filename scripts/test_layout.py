@@ -10,10 +10,14 @@ from unittest.mock import patch
 from PIL import Image
 
 import export_layout_annotations as dataset
+import layout_field_review as review
 import validate_layout_dataset as validation
 from evaluate_layout import (check_protocol, error_boxes, score_page, select_confidence, summarize,
                              validation_thresholds)
-from predict_layout import Detectors, fuse_scales, image_sizes, open_page, page_record, pixel_box
+from predict_layout import (
+    Detectors, detector_args, detector_settings, field_confidence, fuse_scales, image_sizes,
+    open_page, page_record, pixel_box,
+)
 from train_layout_yolo import region_subset
 
 
@@ -140,6 +144,36 @@ class LayoutTest(unittest.TestCase):
         with self.assertRaises(argparse.ArgumentTypeError):
             image_sizes("640,640")
 
+    def test_region_ensemble_does_not_change_line_votes(self):
+        detectors = Detectors.__new__(Detectors)
+        detectors.models = {"regions": ("primary", 448), "lines": ("lines", [640, 768])}
+        detectors.region_views = [("extra", 640)]
+        detectors.args = SimpleNamespace(**vars(self.args), iou=0.55, region_fusion_iou=0.5)
+        # IoU = 0.5: the regions fuse but the lines remain two independent votes.
+        boxes = [[detection(name, [x, 0, x+30, 10], 0.8)]
+                 for name in ("date", "text_line") for x in (0, 10)]
+        with patch.object(detectors, "_view", side_effect=boxes):
+            results = detectors.predict(self.image)
+        self.assertEqual(results[0], detection("date", [5, 0, 35, 10], 0.8))
+        self.assertEqual([d["confidence"] for d in results], [0.8, 0.4, 0.4])
+
+    def test_ensemble_settings_lock_weights_and_operating_points(self):
+        parser = argparse.ArgumentParser()
+        detector_args(parser)
+        base = ["--regions", str(self.path)]
+        original = detector_settings(parser.parse_args(base))
+        self.assertNotIn("region_views", original)
+        extra = self.root / "extra.pt"
+        extra.write_bytes(b"first")
+        args = parser.parse_args(base + ["--region-view", str(extra), "640",
+                                        "--region-fusion-iou", "0.5", "--field-conf", "date=0.1"])
+        settings = detector_settings(args)
+        self.assertEqual(settings["region_fusion_iou"], 0.5)
+        self.assertEqual(settings["field_conf"], {"date": 0.1})
+        self.assertEqual(settings["region_views"], [{"sha256": dataset.digest(extra), "size": 640}])
+        extra.write_bytes(b"second")
+        self.assertNotEqual(settings, detector_settings(args))
+
     def test_blank_and_overlapping_field_review_excludes_held_out(self):
         self.page["regions"] = [
             dict(id="date", label="date", bbox=[0, 0, 40, 20]),
@@ -149,6 +183,71 @@ class LayoutTest(unittest.TestCase):
             flags = list(validation.review_candidates([self.page, dict(self.page, split="test")]))
         self.assertEqual([f["reason"] for f in flags],
                          ["little dark ink", "little dark ink", "field IoU > 0.8"])
+
+    def review_task(self):
+        self.page["regions"][0]["id"] = "date1"
+        with patch.object(review, "ROOT", self.root):
+            task = review.make_task(self.page, set(), dataset.digest(self.path))
+        task["annotations"] = [{"result": [
+            *task["predictions"][0]["result"],
+            {"from_name": "review", "to_name": "image", "type": "choices",
+             "value": {"choices": ["checked_all_three", "no_reference_no", "no_stamp_signature"]}}
+        ]}]
+        return task
+
+    def test_correction_copy_preserves_other_classes_and_original_labels(self):
+        self.page["regions"].append(dict(id="b", label="body", bbox=[0, 0, 20, 8]))
+        self.page["regions"].append(dict(id="l", label="text_line", bbox=[0, 0, 20, 8]))
+        self.assertEqual(list(review.conflicts(self.page)), ["same box: body / date"])
+        task = self.review_task()
+        with self.assertRaisesRegex(ValueError, "identical"):
+            review.reviewed_regions(self.page, task["annotations"][0])
+        task["annotations"][0]["result"][0]["value"]["width"] = 15
+        export = self.root / "human.json"
+        dataset.write_json(export, [task])
+        with (patch.object(review, "ROOT", self.root), patch.object(review, "PAGES", self.path),
+              patch.object(dataset, "ROOT", self.root), patch.object(dataset, "PAGES", self.path)):
+            corrections = review.training_corrections([self.page], export)
+            dataset.export([self.page], self.root / "dataset")
+        self.assertEqual(corrections[self.path.stem][:2], self.page["regions"][1:])
+        original = self.root / "dataset/regions"
+        run = self.root / "run"
+        region_subset([self.page], original, run, "label_studio", corrections)
+        listing = Path((run / "train.txt").read_text().strip())
+        self.assertEqual(listing.read_bytes(), self.path.read_bytes())
+        label = Path("labels/train") / (self.path.stem + ".txt")
+        self.assertIn("0.15000000", (run / "reviewed" / label).read_text())
+        self.assertIn("0.20000000", (original / label).read_text())
+
+    def test_reviews_reject_unconfirmed_or_invalid_edits(self):
+        for flag in ("no_date", "contains_personal_data", "skip_bad_image", "unknown"):
+            ann = self.review_task()["annotations"][0]
+            ann["result"][1]["value"]["choices"].append(flag)
+            with self.assertRaises(ValueError):
+                review.reviewed_regions(self.page, ann)
+        ann = self.review_task()["annotations"][0]
+        ann["result"].pop()
+        with self.assertRaisesRegex(ValueError, "confirmation"):
+            review.reviewed_regions(self.page, ann)
+        for key, value in (("width", 0), ("x", 90), ("rotation", 10)):
+            ann = self.review_task()["annotations"][0]
+            ann["result"][0]["value"][key] = value
+            with self.assertRaises(ValueError):
+                review.reviewed_regions(self.page, ann)
+
+    def test_reviews_reject_leakage_stale_or_ambiguous_tasks(self):
+        task = self.review_task()
+        export = self.root / "human.json"
+        with patch.object(review, "ROOT", self.root), patch.object(review, "PAGES", self.path):
+            for split in ("val", "test", "test_unseen"):
+                dataset.write_json(export, [task])
+                with self.assertRaisesRegex(ValueError, "only eligible"):
+                    review.training_corrections([dict(self.page, split=split)], export)
+            for tasks in ([dict(task, annotations=[])], [task, task],
+                          [dict(task, data=dict(task["data"], image_sha256="stale"))]):
+                dataset.write_json(export, tasks)
+                with self.assertRaises(ValueError):
+                    review.training_corrections([self.page], export)
 
     def test_line_height_calibration_preserves_region_and_thin_lines(self):
         detectors = Detectors.__new__(Detectors)
@@ -232,6 +331,29 @@ class LayoutTest(unittest.TestCase):
         select_confidence("val", [rec], settings, curves)
         self.assertEqual(settings["conf"], 0.15)
         self.assertEqual(error_boxes(rec)[0]["status"], "TP")
+
+    def test_field_thresholds_preserve_ranked_ap_and_other_classes(self):
+        for value in ("text_line=0.4", "date=0.1,date=0.2", "date=nan", "date=0"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                field_confidence(value)
+        self.args.field_conf = field_confidence("date=0.1,reference_no=0.5")
+        detectors = Detectors.__new__(Detectors)
+        detectors.args = self.args
+        boxes = [detection(n, [0, 0, 20, 8], score) for n, score in
+                 (("date", 0.15), ("body", 0.15), ("reference_no", 0.3))]
+        for size in (448, [448, 512]):
+            detectors.models = {"regions": (None, size)}
+            self.args.iou = 0.55
+            with patch.object(detectors, "_view", return_value=boxes):
+                self.assertEqual(detectors.predict(self.image), boxes[:1])
+                record = score_page(self.page, detectors.predict(self.image, for_ap=True), self.args)
+            self.assertEqual(len(record["ranked"]), 3)
+            self.assertEqual([d["class_name"] for d in error_boxes(record)], ["date"])
+            config = {"conf": 0.25, "line_conf": 0.25, "field_conf": {"date": 0.5}}
+            select_confidence("val", [record], config, {"date": validation_thresholds([record], ["date"])})
+            self.assertEqual(config["field_conf"]["date"], 0.15)
+            self.assertEqual(config["conf"], 0.25)
+            self.assertEqual(summarize([record], ["date"])["overall"]["map50"], 1)
 
     def test_held_out_freeze_required(self):
         config = {"conf": 0.2}

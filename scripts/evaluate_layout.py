@@ -117,25 +117,28 @@ def score_page(page, predictions, args):
     targets = [t for t in truth(page) if include_lines or t["class_name"] != "text_line"]
     pred = [p for p in predictions if include_lines or p["class_name"] != "text_line"]
     ranked = match_page(targets, pred)
-    apply_thresholds(ranked, args.conf, args.line_conf)
+    apply_thresholds(ranked, args.conf, args.line_conf, getattr(args, "field_conf", {}))
     return {"page": page, "targets": targets, "ranked": ranked}
 
 
-def apply_thresholds(ranked, conf, line_conf):
+def apply_thresholds(ranked, conf, line_conf, overrides):
     for p, _ in ranked:
-        threshold = line_conf if p["class_name"] == "text_line" else conf
+        name = p["class_name"]
+        threshold = line_conf if name == "text_line" else overrides.get(name, conf)
         p["kept"] = p["confidence"] >= threshold
 
 
 def select_confidence(split, records, config, sweeps):
     if split != "val":
         raise ValueError("Confidence selection is validation-only")
+    overrides = config.get("field_conf", {})
     for key, curve in sweeps.items():
         if not any(point["instances"] for point in curve.values()):
             raise ValueError(f"No validation instances for {key}")
-        config[key] = float(max(curve, key=lambda t: (curve[t]["f1"], float(t))))
+        target = overrides if key in overrides else config
+        target[key] = float(max(curve, key=lambda t: (curve[t]["f1"], float(t))))
     for record in records:
-        apply_thresholds(record["ranked"], config["conf"], config["line_conf"])
+        apply_thresholds(record["ranked"], config["conf"], config["line_conf"], overrides)
 
 
 def error_boxes(record):
@@ -179,12 +182,17 @@ def evaluate(args):
 
     sweeps = {}
     if args.split == "val":
-        sweeps["conf"] = validation_thresholds(records, CLASSES[:-1])
+        shared = [name for name in CLASSES[:-1] if name not in args.field_conf]
+        if shared:
+            sweeps["conf"] = validation_thresholds(records, shared)
+        for name in args.field_conf:
+            sweeps[name] = validation_thresholds(records, [name])
         if args.lines:
             sweeps["line_conf"] = validation_thresholds(records, ["text_line"])
         if args.select_confidence:
             select_confidence(args.split, records, config, sweeps)
-            print("Selected validation thresholds:", {key: config[key] for key in sweeps})
+            print("Selected validation thresholds:", config["conf"], config["line_conf"],
+                  config.get("field_conf", {}))
     examples = {}
     for record in records:
         page = record["page"]
@@ -220,7 +228,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("results/layout"))
     parser.add_argument("--split", choices=("val", "test", "test_unseen"), default="val")
     parser.add_argument("--select-confidence", action="store_true",
-                        help="Select separate region/line thresholds by validation F1")
+                        help="Select region, line and named --field-conf thresholds by validation F1")
     parser.add_argument("--freeze", action="store_true", help="Lock settings after validation")
     try:
         evaluate(parser.parse_args())

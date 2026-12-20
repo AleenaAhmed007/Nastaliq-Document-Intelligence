@@ -1,10 +1,45 @@
-# YOLO layout validation — 19 December 2026
+# YOLO layout validation — 20 December 2026
 
 **Development results only.** The boxes have mixed annotation provenance. They are not
 independently verified ground truth, and verified OCR text does not verify box geometry.
 No layout checkpoint has been frozen or scored on `test` or `test_unseen`.
 
-## Recommended multiscale run
+## Recommended field preset
+
+On the same 32 validation pages, [the field preset](../configs/layout_fields.args)
+raises nine-class **mAP50 from 60.9% to 62.2%** and mAP50:95 from 36.7% to 37.0%.
+The target is 80% mAP50. Pooled F1 rises from 83.2% to 83.8% and is dominated by
+lines. There are 10 more matches and 12 fewer false positives overall. These are
+development gains on a small set used for model selection, not independent estimates.
+See [full metrics](layout/fields/metrics/val.json), including per-class sweeps.
+
+- Dates: 4 → 5 of 30 matched, false positives 8 → 12; AP50 9.8% → 10.3%.
+- References: 6 → 8 of 23, false positives 17 → 11; AP50 28.0% → 28.8%.
+- Stamps/signatures: 21 → 25 of 53, false positives 34 → 41; AP50 26.7% → 30.7%.
+- Subjects: 9 → 15 of 28, false positives 8 → 16; AP50 42.8% → 47.1%.
+- Body false positives fell from 99 to 74, at a cost of two matches. Headers
+  lost one match. Line results were unchanged. Review field candidates visually;
+  do not use them to fill official records automatically.
+
+The 640 px fine-tune alone scored 53.4% **region-only** mAP50 versus 57.1% for
+the previous 448/512 pair. Combining that pair with the new 640 and original
+416 checkpoints reached 58.5% across the eight region classes. Each view has
+one vote per cluster; region fusion uses IoU 0.50 and NMS stays at 0.55.
+Line inference remains unchanged. This costs seven forward passes instead of five.
+Using the validation F1 grid (`--select-confidence`), thresholds are 0.10 for
+date and subject, 0.25 for reference, 0.15 for stamp/signature, 0.20 for other
+regions and 0.40 for lines. These thresholds do not change ranked AP.
+
+After the 448 px run below, train once with a fresh run name. Skip training
+if the checkpoint already exists. The saved preset includes the selected thresholds.
+
+```powershell
+python scripts/train_layout_yolo.py regions --name regions_ls640 --region-source label_studio --weights models/layout/regions_ls448/weights/best.pt --imgsz 640 --batch 4 --nbs 8 --lr 0.00025 --rect --cache --device cpu --epochs 12 --patience 5
+python scripts/evaluate_layout.py '@configs/layout_fields.args' --split val --out results/layout/fields_check
+python scripts/predict_layout.py '@configs/layout_fields.args' data/interim/images/AJK_0150_p01.png --out results/layout/fields_demo
+```
+
+## Earlier multiscale run
 
 On the same 32 validation pages, **nine-class mAP50 improved from 49.3% to 60.9%**.
 The 80% mAP50 target is **not met**. mAP50:95 improved from 26.3% to 36.7%.
@@ -80,6 +115,47 @@ On validation photo `AJK_0063_p01`, the `date` rectangle appears blank and
 pixels darker than 160/255 and 23 pairs of date/reference fields with IoU above 0.8.
 These are **review candidates**, not confirmed errors. No labels were changed or
 excluded. Review against originals, especially the handwritten fields, before freezing.
+
+## Correcting field boxes
+
+On validation, 15 of 30 dates and 10 of 23 references exactly coincide with another
+semantic box, including body, table and other field boxes. Text lines are excluded
+from this comparison because they legitimately nest. Scoring remains against the
+original labels. Corrected validation annotations would constitute a **new benchmark**.
+
+Run `python scripts/layout_field_review.py` from the repository root. It prepares
+two local queues, ordered by number of distinct warnings, for the Label Studio
+subset only. In addition to low ink and overlap, it flags duplicate semantic boxes,
+multiple dates/references and more than three stamps/signatures. These checks
+prioritize inspection; they do not decide which labels are wrong.
+
+- `build/layout_review/train.json`: 136 tasks, 91 flagged, including 64 pages with
+  coincident boxes.
+- `build/layout_review/val.json`: 32 tasks, 21 flagged, including 17 with coincident
+  boxes. Keep these in a separate review project. Never use them for training.
+
+Use a new local Label Studio project with the repository root configured for local
+file serving and [the field interface](../configs/layout_field_review.xml). Import
+`train.json` and enable pre-labeling from `original-boxes`. The suggestions are
+not submitted annotations. Check **all three** types against the original page,
+following the [annotation guide](../docs/annotation_guide.md). Draw tight boxes for
+the issue date and reference number only, remove printed titles mistaken for stamps,
+and mark each missing type explicitly. Confirm `checked_all_three` only after review.
+Personal data or unreadable pages require source adjudication before retraining.
+
+Export standard **JSON** (not JSON-MIN) to `build/layout_review/human.json`.
+Check it, then start a fresh run after the usual dataset export:
+
+```powershell
+python scripts/layout_field_review.py --check build/layout_review/human.json
+python scripts/train_layout_yolo.py regions --region-source label_studio --train-reviews build/layout_review/human.json --name regions_reviewed --weights models/layout/regions_ls448/weights/best.pt --imgsz 640 --batch 4 --nbs 8 --lr 0.00025 --rect --device cpu --epochs 12 --patience 5
+```
+
+Only confirmed training pages replace the three field labels. Unreviewed pages
+retain their labels. The trainer validates the original dataset first, writes
+an isolated training copy under the new run, and records the review file hash and
+accepted page IDs. No validation or held-out labels are replaced. Keep review
+files and training copies local. No human corrections were used in the reported runs.
 
 ## Reproducing the CPU experiments
 
