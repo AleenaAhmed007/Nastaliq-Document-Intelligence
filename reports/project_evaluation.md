@@ -39,41 +39,56 @@ The layout checkpoint is not frozen, and held-out layout scoring has not been ru
 | `date` AP@0.5 | 10.3% |
 | `stamp_signature` AP@0.5 | 30.7% |
 
-Dates and reference numbers remain the weak layout classes. The web app on this
-machine falls back to projection line detection because the YOLO checkpoints are
-not present.
+The app uses the four trained checkpoints from `feature/layout-analysis` at
+`8e39f7b`. All four file hashes and the inference settings match the validation
+report. Dates and reference numbers remain the weakest layout classes.
 
 ## Field-level F1
 
 Development score on 32 validation pages against `data/processed/pages/*.json`.
-Those field strings mix human and Gemini annotations. Command:
+The manifest assigns all 32 to the Label Studio route (`annotate=1`), which
+does not establish that the field strings have been independently verified.
+Use a separate output directory to avoid reusing fallback predictions:
 
 ```bash
-python scripts/eval_fields.py --split val --run --out results/fields/val
-python scripts/eval_fields.py --split val --out results/fields/val
+python scripts/eval_fields.py --split val --run --out results/fields/yolo_val
+python scripts/eval_fields.py --split val --pred-dir results/fields/yolo_val/pages --out results/fields/val
 ```
 
-This run used fallback layout, pretrained UTRNet and Tesseract, with Gemini off.
-Exact match uses the OCR normalisation. Relaxed match also accepts a date or
-reference with the same digits, or CER ≤ 25%. Linked recall is the share of gold
-fields whose predicted box has IoU ≥ 0.5 and a relaxed text match.
+Both runs used pretrained UTRNet and Tesseract with Gemini off, and the same
+field extraction rules. Only the layout stage changed. The primary metric is
+exact micro F1 after OCR normalisation. A wrong value counts as one extra
+prediction and one missed target. The previous scorer missed the latter.
+Recounting the original 102 fallback predictions against 113 target values
+gives **7.4% exact F1** (8 matches) and **33.5% relaxed F1** (36 matches).
+
+Relaxed matching allows CER ≤ 25%, or the same digits **in any order** for a
+date or reference. This can accept incorrect identifiers and is a diagnostic,
+not a measure of records ready for use. Relaxed linked recall also requires
+IoU ≥ 0.5 between the predicted and annotated boxes.
+
+**YOLO results:** 1,520 detected lines and 115 predicted field values. Of
+these, 10 matched exactly and 40 under relaxed scoring. Every value had a
+source box, but only 6 exact and 26 relaxed matches also met the IoU threshold.
 
 | field | gold | exact F1 | relaxed F1 | relaxed linked recall |
 |---|---:|---:|---:|---:|
-| department | 32 | 0.000 | 0.720 | 0.500 |
-| reference_no | 23 | 0.000 | 0.062 | 0.043 |
-| date | 30 | 0.125 | 0.182 | 0.033 |
-| subject | 28 | 0.353 | 0.667 | 0.321 |
-| micro |  | 0.124 | 0.459 |  |
+| department | 32 | 0.000 | 0.500 | 0.469 |
+| reference_no | 23 | 0.000 | 0.038 | 0.000 |
+| date | 30 | 0.138 | 0.241 | 0.067 |
+| subject | 28 | 0.226 | 0.604 | 0.321 |
+| micro | 113 | 0.088 | 0.351 |  |
 
 Full tables: [`results/fields/val/report.md`](../results/fields/val/report.md).
 
-Department and subject are usable under the relaxed match. Exact department
-match is zero because OCR spacing and spelling differ from the gold string.
-Date and reference extraction is weak: the fallback detector has no field boxes,
-Tesseract digit reads are often wrong, and several gold date/reference strings
-are themselves inconsistent (`YY-MM-DD` versus `DD-MM-YYYY`, and some reference
-labels that repeat the date).
+**Complete records:** no page matched all four fields exactly with either
+layout method. Under relaxed scoring, complete matches fell from 2/32 with
+fallback to 0/32 with YOLO, despite the increase in aggregate field F1.
+
+For example, on `AJK_0150_p01` the detector assigned slightly higher confidence
+to a reference box over the body than to the footer (0.291 vs 0.277). The
+extractor returned `03-2025` from a date in the body instead of the annotated
+`1255/2025`. Source boxes support review but do not guarantee correct values.
 
 ## LLM correction: errors fixed and introduced
 
@@ -116,7 +131,6 @@ a lower CER than scans therefore mixes capture type with document content.
 
 ## What is still open
 
-- Restore the fine-tuned UTRNet checkpoint and YOLO layout weights, then rescore
-  field F1 with those engines.
+- Restore the fine-tuned UTRNet checkpoint and rescore fields with YOLO.
 - Review date and reference labels, freeze layout, then score held-out splits once.
 - Field F1 on `test` / `test_unseen` has not been run.

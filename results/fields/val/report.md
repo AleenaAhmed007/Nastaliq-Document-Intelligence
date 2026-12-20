@@ -1,13 +1,13 @@
 # Field extraction — val
 
 Development score against `data/processed/pages/*.json`.
-Those field strings mix human and Gemini annotations.
-This run used fallback layout, pretrained UTRNet and Tesseract, with Gemini off.
+Page annotations are not independently verified field transcriptions.
+Layout: yolo; OCR: utrnet+tesseract; UTRNet: pretrained; LLM: off.
 Exact match uses the same Urdu normalisation as `eval_ocr.py`.
-Relaxed match also accepts date/reference values with the same digits, or CER ≤ 25%.
-Linked recall is the share of gold fields whose predicted box has IoU ≥ 0.5 and a relaxed text match.
+Relaxed match also accepts CER ≤ 25% or the same digits in any order for dates/references.
+Linked recall requires both the table's text match and box IoU ≥ 0.5.
 
-Pages: 32
+All four fields matched on 0/32 pages (exact) and 0/32 (relaxed), including matching absences.
 
 ## Exact match
 
@@ -15,16 +15,16 @@ Pages: 32
 |---|---:|---:|---:|---:|---:|
 | department | 32 | 0.000 | 0.000 | 0.000 | 0.000 |
 | reference_no | 23 | 0.000 | 0.000 | 0.000 | 0.000 |
-| date | 30 | 0.087 | 0.222 | 0.125 | 0.000 |
-| subject | 28 | 0.316 | 0.400 | 0.353 | 0.179 |
-| micro |  | 0.078 | 0.296 | 0.124 |  |
+| date | 30 | 0.143 | 0.133 | 0.138 | 0.033 |
+| subject | 28 | 0.240 | 0.214 | 0.226 | 0.179 |
+| micro |  | 0.087 | 0.088 | 0.088 |  |
 
 ## Relaxed match
 
 | field | gold | P | R | F1 | linked recall |
 |---|---:|---:|---:|---:|---:|
-| department | 32 | 0.562 | 1.000 | 0.720 | 0.500 |
-| reference_no | 23 | 0.036 | 0.250 | 0.062 | 0.043 |
-| date | 30 | 0.130 | 0.300 | 0.182 | 0.033 |
-| subject | 28 | 0.737 | 0.609 | 0.667 | 0.321 |
-| micro |  | 0.353 | 0.655 | 0.459 |  |
+| department | 32 | 0.500 | 0.500 | 0.500 | 0.469 |
+| reference_no | 23 | 0.033 | 0.043 | 0.038 | 0.000 |
+| date | 30 | 0.250 | 0.233 | 0.241 | 0.067 |
+| subject | 28 | 0.640 | 0.571 | 0.604 | 0.321 |
+| micro |  | 0.348 | 0.354 | 0.351 |  |

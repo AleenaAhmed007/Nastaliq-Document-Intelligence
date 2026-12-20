@@ -486,8 +486,11 @@ result with its caveat, and who did it.
   inflated. Recounting the same 102 predictions against 113 target values
   gives 8 exact and 36 relaxed matches. Cached fallback pages are now rejected
   when running with YOLO.
-- Done when all 32 validation pages are scored with the same field rules and
-  OCR engines, and the API serves those results. No held-out runs.
+- Result: `scripts/eval_fields.py --split val --pred-dir results/fields/yolo_val/pages --out results/fields/val`
+  scored 32 pages (1,520 lines) with YOLO, pretrained UTRNet + Tesseract and
+  Gemini off. Exact micro F1 rose to 8.8%, relaxed to 35.1%. All 115 values
+  had boxes, but only 6 exact matches had IoU ≥ 0.5. Complete relaxed records
+  fell from 2/32 to 0/32. `/api/evaluation` serves this run. No held-out runs.
 - By: Aleena Ahmed on `cursor/finetuned-layout-7787`.
 
 ### Template for new entries
