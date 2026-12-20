@@ -2,92 +2,103 @@
 from __future__ import annotations
 
 import json
+import logging
 import shutil
 import threading
 import uuid
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 
-from contextlib import asynccontextmanager
-
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import Image
 
 from pipeline.engine import get_engine, render_upload
-from pipeline.runtime import APP_RESULTS, FRONTEND, PROCESSED_PAGES, ROOT, SAMPLE_DIR, SAMPLE_PAGES, availability
+from pipeline.runtime import FRONTEND, PROCESSED_PAGES, ROOT, SAMPLE_DIR, SAMPLE_PAGES, availability
 
-MAX_UPLOAD_BYTES = 20 * 1024 * 1024
-ALLOWED_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".pdf"}
+from . import auth, store
 
-_jobs: dict[str, dict] = {}
-_lock = threading.Lock()
+IMAGE_FORMATS = {
+    ".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP",
+    ".tif": "TIFF", ".tiff": "TIFF", ".bmp": "BMP",
+}
+
+_render = threading.Lock()
 _worker = threading.Lock()
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    APP_RESULTS.mkdir(parents=True, exist_ok=True)
+    # The local app has one process; its in-process workers cannot survive restart.
+    with store.database() as db:
+        db.execute("""UPDATE jobs SET status='error', stage='error', message='Pipeline interrupted',
+                      error='Analysis was interrupted. Please submit the page again.'
+                      WHERE status IN ('queued', 'running')""")
     threading.Thread(target=get_engine, daemon=True).start()
     yield
 
 
 app = FastAPI(title="Nastaliq Document Intelligence", version="1.0", lifespan=lifespan)
+app.middleware("http")(auth.protect_api)
+app.add_exception_handler(RequestValidationError, auth.invalid_request)
+app.include_router(auth.router)
 
 
 def _job_dir(job_id: str) -> Path:
-    return APP_RESULTS / job_id
+    return store.APP_RESULTS / job_id
 
 
-def _public_job(job: dict) -> dict:
-    payload = {
-        "job_id": job["job_id"],
-        "status": job["status"],
-        "stage": job.get("stage"),
-        "message": job.get("message"),
-        "current": job.get("current"),
-        "total": job.get("total"),
-        "error": job.get("error"),
-        "sample_id": job.get("sample_id"),
-        "use_llm": job.get("use_llm"),
-    }
-    if job["status"] == "done":
-        payload["result"] = job.get("result")
-        payload["page_url"] = f"/api/jobs/{job['job_id']}/page"
-        payload["overlay_url"] = f"/api/jobs/{job['job_id']}/overlay"
-    return payload
+def _owned_job(request: Request, job_id: str) -> dict:
+    with store.database() as db:
+        row = db.execute(
+            """SELECT job_id, filename, created_at, sample_id, use_llm, status,
+                      stage, message, current, total, error FROM jobs
+               WHERE user_id = ? AND job_id = ?""",
+            (request.state.user_id, job_id),
+        ).fetchone()
+    if not row:
+        raise HTTPException(404, "Unknown job")
+    return {**row, "use_llm": bool(row["use_llm"])}
 
 
-def _set_job(job_id: str, **fields) -> None:
-    with _lock:
-        if job_id in _jobs:
-            _jobs[job_id].update(fields)
+def _set_job(job_id, status, stage, message, current=None, total=None, error=None):
+    with store.database() as db:
+        db.execute(
+            """UPDATE jobs SET status=?, stage=?, message=?, current=?, total=?, error=?
+               WHERE job_id=?""",
+            (status, stage, message, current, total, error, job_id),
+        )
 
 
-def _run_job(job_id: str) -> None:
-    job = _jobs[job_id]
+def _run_job(job_id: str, filename: str, use_llm: bool) -> None:
     output = _job_dir(job_id)
+
+    def progress(info):
+        _set_job(job_id, "running", **info)
+
     try:
-        _set_job(job_id, status="running", stage="layout", message="Starting pipeline")
-
-        def progress(info):
-            _set_job(
-                job_id,
-                stage=info.get("stage"),
-                message=info.get("message"),
-                current=info.get("current"),
-                total=info.get("total"),
-            )
-
         with _worker:
-            result = get_engine().analyze(
-                Path(job["source_path"]),
-                output,
-                use_llm=job["use_llm"],
-                progress=progress,
-            )
-        _set_job(job_id, status="done", stage="done", message="Pipeline finished", result=result)
+            _set_job(job_id, "running", "layout", "Starting pipeline")
+            # Use the already validated, rendered page; never decode the original twice.
+            result = get_engine().analyze(output / "page.png", output, use_llm=use_llm, progress=progress)
+        stem = Path(filename).stem
+        result["page_id"] = "".join(c if c.isalnum() or c in "-_" else "_" for c in stem)[:80]
+        # The optional corrector can include raw provider exceptions in its output.
+        for record in [result, *result.get("lines", [])]:
+            if (record.get("llm") or {}).get("error"):
+                record["llm"]["error"] = "Gemini correction was unavailable."
+        (output / "result.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        _set_job(job_id, "done", "done", "Pipeline finished")
     except Exception as exc:
-        _set_job(job_id, status="error", stage="error", message="Pipeline failed", error=str(exc))
+        logger.exception("Pipeline failed for job %s", job_id)
+        error = "Could not analyze this page. Try a clearer image or another document."
+        if str(exc) == "No text lines found on this page":
+            error = str(exc)
+        _set_job(job_id, "error", "error", "Pipeline failed", error=error)
 
 
 @app.get("/favicon.ico")
@@ -201,110 +212,128 @@ def sample_image(page_id: str):
     return FileResponse(image, media_type="image/png")
 
 
+def _render_page(source: Path, output: Path):
+    # PDFium isn't thread-safe. Bound the first page before allocating its bitmap.
+    try:
+        with _render:
+            if source.suffix == ".pdf":
+                import pypdfium2 as pdfium
+                with pdfium.PdfDocument(source) as pdf:
+                    width, height = (value * 2 for value in pdf.get_page_size(0))
+            else:
+                with Image.open(source, formats=[IMAGE_FORMATS[source.suffix]]) as image:
+                    width, height = image.size
+            if not (0 < width <= 16000 and 0 < height <= 16000 and width * height <= 25_000_000):
+                raise HTTPException(400, "Page dimensions are too large or invalid.")
+            render_upload(source, output / "page.png")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(400, "Cannot read this image or PDF. Check that it is valid and unlocked.") from exc
+
+
 @app.post("/api/analyze")
-async def analyze(
+def analyze(
+    request: Request,
     file: UploadFile | None = File(None),
     sample_id: str | None = Form(None),
     use_llm: bool = Form(False),
 ):
-    if not file and not sample_id:
+    if bool(file) == bool(sample_id):
         raise HTTPException(400, "Upload a page or choose a sample")
     if sample_id and sample_id not in SAMPLE_PAGES:
         raise HTTPException(400, "Unknown sample page")
     if use_llm and not availability().get("llm"):
         raise HTTPException(400, "Gemini correction needs GEMINI_API_KEY")
 
+    if file:
+        filename = Path((file.filename or "").replace("\\", "/")).name
+        suffix = Path(filename).suffix.lower()
+        if suffix not in IMAGE_FORMATS and suffix != ".pdf":
+            raise HTTPException(400, "Upload a PNG, JPEG, WEBP, TIFF, BMP or PDF page")
+        if len(filename) > 255 or not filename.isprintable():
+            raise HTTPException(400, "Use a shorter, printable filename.")
+        if not file.size:
+            raise HTTPException(400, "The uploaded file is empty")
+        if file.size > auth.MAX_UPLOAD_BYTES:
+            raise HTTPException(400, "File is larger than 20 MB")
+    else:
+        filename = f"{sample_id}.png"
+        source = SAMPLE_DIR / filename
+        if not source.is_file():
+            raise HTTPException(404, "Sample image is missing")
+
     job_id = uuid.uuid4().hex
     output = _job_dir(job_id)
-    output.mkdir(parents=True, exist_ok=True)
-
-    if sample_id:
-        source = SAMPLE_DIR / f"{sample_id}.png"
-        if not source.is_file():
-            shutil.rmtree(output, ignore_errors=True)
-            raise HTTPException(404, "Sample image is missing")
-        named = output / f"{sample_id}.png"
-        shutil.copyfile(source, named)
-    else:
-        suffix = Path(file.filename or "page.png").suffix.lower() or ".png"
-        if suffix not in ALLOWED_SUFFIXES:
-            shutil.rmtree(output, ignore_errors=True)
-            raise HTTPException(400, "Upload a PNG, JPEG, WEBP, TIFF, BMP or PDF page")
-        data = await file.read()
-        if not data:
-            shutil.rmtree(output, ignore_errors=True)
-            raise HTTPException(400, "The uploaded file is empty")
-        if len(data) > MAX_UPLOAD_BYTES:
-            shutil.rmtree(output, ignore_errors=True)
-            raise HTTPException(400, "File is larger than 20 MB")
-        stem = Path(file.filename or "upload").stem
-        safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in stem)[:80] or "upload"
-        named = output / f"{safe}{suffix}"
-        named.write_bytes(data)
-
+    output.mkdir(mode=0o700)
     try:
-        render_upload(named, output / "page.png")
-    except ValueError as exc:
+        if file:
+            source = output / f"original{suffix}"
+            with source.open("wb") as target:
+                shutil.copyfileobj(file.file, target)
+        _render_page(source, output)
+        with store.database() as db:
+            db.execute(
+                """INSERT INTO jobs(job_id, user_id, filename, created_at, sample_id, use_llm,
+                                    status, stage, message)
+                   VALUES (?, ?, ?, ?, ?, ?, 'queued', 'queued', 'Queued')""",
+                (job_id, request.state.user_id, filename, datetime.now(timezone.utc).isoformat(),
+                 sample_id, use_llm),
+            )
+    except Exception:
         shutil.rmtree(output, ignore_errors=True)
-        raise HTTPException(400, str(exc)) from exc
+        raise
+    job = _owned_job(request, job_id)
+    threading.Thread(target=_run_job, args=(job_id, filename, use_llm), daemon=True).start()
+    return job
 
-    job = {
-        "job_id": job_id,
-        "status": "queued",
-        "stage": "queued",
-        "message": "Queued",
-        "use_llm": bool(use_llm),
-        "sample_id": sample_id,
-        "source_path": str(named),
-    }
-    with _lock:
-        _jobs[job_id] = job
-    threading.Thread(target=_run_job, args=(job_id,), daemon=True).start()
-    return _public_job(job)
+
+@app.get("/api/jobs")
+def jobs(request: Request):
+    with store.database() as db:
+        rows = db.execute(
+            """SELECT job_id, filename, created_at, status FROM jobs
+               WHERE user_id=? ORDER BY created_at DESC LIMIT 50""", (request.state.user_id,),
+        ).fetchall()
+    return {"jobs": [dict(row) for row in rows]}
 
 
 @app.get("/api/jobs/{job_id}")
-def job_status(job_id: str):
-    job = _jobs.get(job_id)
-    if not job:
-        result_path = _job_dir(job_id) / "result.json"
-        if result_path.is_file():
-            result = json.loads(result_path.read_text(encoding="utf-8"))
-            return {
-                "job_id": job_id,
-                "status": "done",
-                "stage": "done",
-                "result": result,
-                "page_url": f"/api/jobs/{job_id}/page",
-                "overlay_url": f"/api/jobs/{job_id}/overlay",
-            }
-        raise HTTPException(404, "Unknown job")
-    return _public_job(job)
+def job_status(job: dict = Depends(_owned_job)):
+    if job["status"] == "done":
+        job["result"] = _result(job)
+        job["page_url"] = f"/api/jobs/{job['job_id']}/page"
+        job["overlay_url"] = f"/api/jobs/{job['job_id']}/overlay"
+    return job
 
 
-def _artifact(job_id: str, name: str, media: str):
-    path = _job_dir(job_id) / name
-    if not path.is_file():
+def _artifact(job: dict, name: str, media: str):
+    path = _job_dir(job["job_id"]) / name
+    if job["status"] != "done" or not path.is_file():
         raise HTTPException(404, "Artifact is not ready")
     return FileResponse(path, media_type=media)
 
 
 @app.get("/api/jobs/{job_id}/page")
-def job_page(job_id: str):
-    return _artifact(job_id, "page.png", "image/png")
+def job_page(job: dict = Depends(_owned_job)):
+    return _artifact(job, "page.png", "image/png")
 
 
 @app.get("/api/jobs/{job_id}/overlay")
-def job_overlay(job_id: str):
-    return _artifact(job_id, "overlay.jpg", "image/jpeg")
+def job_overlay(job: dict = Depends(_owned_job)):
+    return _artifact(job, "overlay.jpg", "image/jpeg")
+
+
+def _result(job: dict):
+    path = _job_dir(job["job_id"]) / "result.json"
+    if job["status"] != "done" or not path.is_file():
+        raise HTTPException(404, "Result is not ready")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.get("/api/jobs/{job_id}/result")
-def job_result(job_id: str):
-    path = _job_dir(job_id) / "result.json"
-    if not path.is_file():
-        raise HTTPException(404, "Result is not ready")
-    return json.loads(path.read_text(encoding="utf-8"))
+def job_result(job: dict = Depends(_owned_job)):
+    return _result(job)
 
 
 if FRONTEND.is_dir():
