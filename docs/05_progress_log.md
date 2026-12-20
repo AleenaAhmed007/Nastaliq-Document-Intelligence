@@ -51,8 +51,8 @@ result with its caveat, and who did it.
 | 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
 | 11 | Layout detector (mAP@0.5) | [YOLO field ensemble](../reports/layout_analysis_report.md): 62.2% validation mAP50, text_line AP50 91.6%; field review needed before freeze |
-| 12 | Field extraction and field F1, values linked to image regions | Not started |
-| 13 | LLM correction, with errors fixed and introduced counted | Not started |
+| 12 | Field extraction and field F1, values linked to image regions | Pipeline extracts the four fields from layout + OCR; field F1 not scored |
+| 13 | LLM correction, with errors fixed and introduced counted | Guarded Gemini correction is an optional stage in the web pipeline; counted evaluation already reported on `llm-error-correction` |
 | 14 | Clean vs low-resolution vs phone-photo comparison | Not started; tags exist |
 
 ## 3. Log
@@ -442,7 +442,22 @@ result with its caveat, and who did it.
   reviews can enter the isolated retraining copy. The 80% mAP50 target remains open.
 - By: coding assistant on `feature/layout-analysis`.
 
+### 2026-12-20  Attach layout, OCR, fields and the web app
+- What: joined layout detection, line OCR, optional Gemini correction and field
+  extraction into one pipeline, then exposed it through a FastAPI backend and a
+  browser frontend.
+- How: `python scripts/run_app.py`; `python scripts/run_pipeline.py <page>`;
+  `python scripts/test_pipeline_app.py`.
+- Result: a page upload returns overlay boxes, line text, and the four fields
+  (`department`, `reference_no`, `date`, `subject`) with source boxes. YOLO is
+  used when local checkpoints exist; otherwise the app falls back to line
+  projection and OCR heuristics. Field F1 is not scored.
+- Next: restore the local YOLO checkpoints on the machine that trained them,
+  then score field F1 on validation.
+- By: coding assistant on `cursor/pipeline-api-frontend-7787`.
+
 ### Template for new entries
+
 ```
 ### YYYY-MM-DD  <short title>
 - What: ...

@@ -20,7 +20,8 @@ flowchart TD
     F --> H["6. YOLO layout baseline<br/>Regions and text lines"]
     F -->|Annotated line crops| G["7. Line OCR<br/>UTRNet fine-tune (Kaggle) + Tesseract routing"]
     H -->|Predicted line crops| I["Evidence-linked UTRNet OCR"]
-    I --> J["Field extraction (planned)"]
+    I --> J["Field extraction + optional Gemini correction"]
+    J --> K["FastAPI backend + frontend"]
 ```
 
 ---
@@ -179,6 +180,9 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── 09_utrnet_finetuning_plan.md   # Fine-tune settings, data mix, how to run
 │   └── annotation_guide.md           # Team annotation guidelines (Urdu / Roman Urdu)
 ├── notebooks/                        # 01 aligner, 02 TrOCR, 03–05 UTRNet Colab/Kaggle/final test
+├── pipeline/                         # Attached layout → OCR → LLM → field extraction
+├── backend/                          # FastAPI app that serves /api and the frontend
+├── frontend/                         # Browser UI for upload, overlay and extracted fields
 ├── scripts/                          # Pipeline code, run from the repo root
 │   ├── paths.py                      # Single source of truth for all data paths
 │   ├── download_ajkbise.py           # 0. Scrape AJK BISE notices
@@ -195,6 +199,8 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── serial_dash_rule.py           # 5b. Map leading N- → N۔ (val label convention)
 │   ├── route_ft_tesseract.py         # 5b. Optional English-only routing for FT predictions
 │   ├── ocr_image.py                  # 5b. One-page OCR demo (FT weights by default)
+│   ├── run_pipeline.py               # Attached layout → OCR → LLM → fields CLI
+│   ├── run_app.py                    # FastAPI backend + frontend
 │   ├── eval_ocr.py                   # 6. CER / WER / NED with breakdowns, suspect-reference filter
 │   ├── test_eval_ocr.py              # 6. 15 checks of the metrics and rules
 │   ├── make_review_sheet.py          # 7. Excel sheets for human verification of line text
@@ -261,7 +267,47 @@ Get-Content data/processed/report.txt
 
 ---
 
+## Web app: full pipeline, API and frontend
+
+The attached pipeline runs layout, line OCR, optional Gemini correction and field
+extraction on one page, then serves the result through a FastAPI backend and a
+browser UI.
+
+```powershell
+python -m venv .venv-app
+.\.venv-app\Scripts\Activate.ps1
+pip install -r requirements-app.txt
+# UTRNet code/weights and Tesseract: see the OCR sections below
+python scripts/run_app.py
+```
+
+Open `http://127.0.0.1:8000`. Upload a page or pick a validation sample. The UI
+calls `POST /api/analyze`, polls `GET /api/jobs/{id}`, and shows the overlay,
+the four fields, and the line OCR.
+
+The same run is available from the command line:
+
+```powershell
+python scripts/run_pipeline.py data/interim/images/AJK_0150_p01.png --out results/app/demo
+python scripts/test_pipeline_app.py
+```
+
+YOLO layout checkpoints stay local (`models/layout/`). If they are missing, the
+app falls back to line projection plus OCR heuristics for the four fields.
+UTRNet is used when `models/utrnet_ft_run1/best.pt` or the pretrained
+`third_party/UTRNet` weights are present; otherwise Tesseract `urd+eng` reads
+the lines. Gemini correction stays optional and needs `GEMINI_API_KEY`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/health` | Which layout, OCR and LLM engines are loaded |
+| GET | `/api/samples` | Validation demo pages |
+| POST | `/api/analyze` | Upload a page or `sample_id`; optional `use_llm` |
+| GET | `/api/jobs/{id}` | Job progress and, when finished, the structured record |
+| GET | `/api/jobs/{id}/overlay` | Page image with detected boxes |
+
 ## YOLO layout analysis
+
 
 The [field preset](configs/layout_fields.args) reaches **62.2% mAP50** and
 **83.8% pooled F1** on 32 validation pages. Text lines dominate pooled F1.
@@ -685,8 +731,9 @@ python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir resul
 - [ ] Confirm recommended routing on annotated `test_unseen_web` pages
 - [x] YOLO layout baseline, validation metrics, overlays and OCR evidence interface
 - [ ] Review layout labels and errors, freeze configuration, then score held-out splits once
-- [ ] Field extraction and normalization rules
-- [ ] LLM correction; final evaluation (Layout mAP@0.5, Field F1)
+- [x] Field extraction linked to image regions, served by the web pipeline
+- [x] LLM correction wired as an optional stage in the web pipeline
+- [ ] Field F1 and final evaluation (Layout mAP@0.5, Field F1)
 
 ---
 

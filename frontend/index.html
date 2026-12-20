@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nastaliq Document Intelligence</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Course project pipeline</p>
+      <h1>Nastaliq Document Intelligence</h1>
+      <p class="lede">Upload a scanned Urdu notice. The backend runs layout, OCR, optional Gemini correction, and field extraction, then returns evidence-linked values.</p>
+    </div>
+    <div id="engineStatus" class="status-card">Checking engines…</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>1. Choose a page</h2>
+      <label class="drop" id="dropZone">
+        <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.pdf,image/*,application/pdf" />
+        <strong>Drop a page here or click to upload</strong>
+        <span>PNG, JPEG, WEBP, TIFF or PDF. First PDF page is used.</span>
+      </label>
+      <p id="fileName" class="muted">No file selected</p>
+
+      <h3>Or use a validation sample</h3>
+      <div id="sampleList" class="samples"></div>
+
+      <label class="toggle">
+        <input id="llmToggle" type="checkbox" />
+        <span>Run guarded Gemini OCR correction</span>
+      </label>
+      <p id="llmHint" class="muted">Needs <code>GEMINI_API_KEY</code> on the backend.</p>
+
+      <button id="runBtn" class="primary" disabled>Run full pipeline</button>
+      <div id="progress" class="progress hidden">
+        <div class="bar"><span id="progressBar"></span></div>
+        <p id="progressText">Queued</p>
+      </div>
+      <p id="errorBox" class="error hidden"></p>
+    </section>
+
+    <section class="panel viewer">
+      <div class="viewer-head">
+        <h2>2. Page evidence</h2>
+        <div class="view-toggle">
+          <button data-view="overlay" class="chip active">Overlay</button>
+          <button data-view="page" class="chip">Original</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <img id="pageImage" alt="Processed page" />
+        <p id="emptyViewer" class="muted">The page overlay will appear here after the pipeline finishes.</p>
+      </div>
+    </section>
+
+    <section class="panel results">
+      <h2>3. Structured record</h2>
+      <div id="fieldGrid" class="fields"></div>
+      <div class="result-actions">
+        <button id="downloadBtn" class="chip" disabled>Download JSON</button>
+        <span id="timing" class="muted"></span>
+      </div>
+      <h3>Full page text</h3>
+      <pre id="fullText" class="urdu-block" dir="rtl"></pre>
+      <h3>Line OCR</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Line</th><th>Region</th><th>Engine</th><th>Text</th></tr>
+          </thead>
+          <tbody id="lineBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

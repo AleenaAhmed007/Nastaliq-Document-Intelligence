@@ -467,6 +467,7 @@ build/
 # UTRNet baseline: third-party clone + weights and its separate venv (see scripts/ocr_utrnet.py)
 third_party/
 .venv-utrnet/
+.venv-app/
 
 # contact sheets from make_gt_check_sheets.py (regenerable)
 data/review/gt_check/
@@ -492,3 +493,6 @@ runs/detect/
 # single-page OCR runs: keep text and tables, not the cut line crops
 results/single/*/lines/
 results/single/*/*/lines/
+
+# web app job artifacts
+results/app/
