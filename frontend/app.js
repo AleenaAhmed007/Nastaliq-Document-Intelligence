@@ -26,7 +26,7 @@ all("[data-service]").forEach(button => {
     body.className = button.className;
     const link = element("a", "View sample", "button compact");
     link.append(icon("arrow-right"));
-    link.href = "#sample";
+    link.href = "/sample";
     body.append(element("p", services[button.dataset.service]), link);
   };
 });
@@ -75,7 +75,7 @@ function showAuth(register) {
   $("#auth-submit span").textContent = register ? "Create account" : "Log in";
   $(".switch span").textContent = register ? "Already have an account?" : "New to Nastaliq?";
   $("#auth-switch").textContent = register ? "Log in" : "Create an account";
-  $("#auth-switch").href = register ? "#login" : "#signup";
+  $("#auth-switch").href = register ? "/login" : "/signup";
   message($("#auth .error"));
   form.onsubmit = async event => {
     event.preventDefault();
@@ -87,7 +87,7 @@ function showAuth(register) {
         body:JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       form.reset();
-      location.replace("#workspace");
+      location.replace("/workspace");
     } catch (err) { message($("#auth .error"), err.message); }
     finally { $("#auth-submit").disabled = false; }
   };
@@ -125,7 +125,8 @@ function updateNav() {
     current = last ? "about" : sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .34).at(-1)?.id || "home";
   }
   all("nav a").forEach(link => {
-    if (link.hash === "#" + current) link.setAttribute("aria-current", "page");
+    const home = current === "home" && link.pathname === "/";
+    if (home || link.pathname === "/" + current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
 }
@@ -140,15 +141,18 @@ async function route() {
   resetWorkspace();
   form.reset();
   message($("#failure"));
+  // Older links used #login. Keep those working, and read /login as well.
   const hash = location.hash.slice(1);
-  const job = /^job\/([a-f0-9]{32})$/.exec(hash)?.[1];
-  const page = job || hash === "sample" ? "reading"
-    : hash === "workspace" ? "workspace"
-    : ["login","signup"].includes(hash) ? "account" : "landing";
+  const path = (hash || location.pathname.replace(/^\/|\/$/g, "") || "home");
+  if (hash && location.pathname === "/") history.replaceState(null, "", hash === "home" ? "/" : "/" + hash);
+  const job = /^job\/([a-f0-9]{32})$/.exec(path)?.[1];
+  const page = job || path === "sample" ? "reading"
+    : path === "workspace" ? "workspace"
+    : ["login","signup"].includes(path) ? "account" : "landing";
   for (const node of all("main > :not(#failure)")) node.hidden = true;
   const reveal = () => {
     document.getElementById(page).hidden = false;
-    const anchor = sections.find(s => s.id === hash);
+    const anchor = sections.find(s => s.id === path);
     if (page === "landing" && anchor) anchor.scrollIntoView();
     else scrollTo(0, 0);
     updateNav();
@@ -160,10 +164,10 @@ async function route() {
     $("#guest-actions").hidden = !!user;
     $("#user-actions").hidden = !user;
     if (page === "landing") return;
-    if (!user && (page === "workspace" || job)) return location.replace("#login");
-    if (user && page === "account") return location.replace("#workspace");
+    if (!user && (page === "workspace" || job)) return location.replace("/login");
+    if (user && page === "account") return location.replace("/workspace");
     reveal();
-    if (page === "account") showAuth(hash === "signup");
+    if (page === "account") showAuth(path === "signup");
     if (page === "workspace") await workspace(user, signal);
     if (page === "reading") await reading(job, signal);
   } catch (err) {
@@ -171,5 +175,6 @@ async function route() {
   }
 }
 window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
 window.addEventListener("pageshow", event => { if (event.persisted) route(); });
 route();

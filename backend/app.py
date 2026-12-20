@@ -336,5 +336,20 @@ def job_result(job: dict = Depends(_owned_job)):
     return _result(job)
 
 
+def _page():
+    return FileResponse(FRONTEND / "index.html", media_type="text/html")
+
+
+# The site uses real paths such as /login. StaticFiles would otherwise answer
+# those URLs with {"detail":"Not Found"} because there is no login.html file.
+for _path in ("/login", "/signup", "/workspace", "/sample", "/services", "/how-it-works", "/about"):
+    app.add_api_route(_path, _page, methods=["GET"], include_in_schema=False)
+
+
+@app.get("/job/{job_id}", include_in_schema=False)
+def job_page_view(job_id: str):
+    return _page()
+
+
 if FRONTEND.is_dir():
     app.mount("/", StaticFiles(directory=str(FRONTEND), html=True), name="frontend")

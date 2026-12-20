@@ -43,7 +43,7 @@ function recentJobs(jobs) {
   }
   for (const job of jobs) {
     const link = element("a");
-    link.href = `#job/${job.job_id}`;
+    link.href = `/job/${job.job_id}`;
     const date = new Date(job.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"});
     const info = element("span");
     info.append(element("strong", job.filename), element("small", date));
@@ -131,7 +131,7 @@ export async function workspace(user, signal) {
     body.set("use_llm", String(form.elements.llm.checked));
     try {
       const job = await api("/api/analyze", {method:"POST", body, signal});
-      if (!signal.aborted) location.hash = `job/${job.job_id}`;
+      if (!signal.aborted) location.assign(`/job/${job.job_id}`);
     } catch (err) {
       if (!signal.aborted) message($("#analysis .error"), err.message);
     } finally {
@@ -143,7 +143,7 @@ export async function workspace(user, signal) {
 }
 
 export async function reading(jobId, signal) {
-  $("#reading .back-link").href = jobId ? "#workspace" : "#home";
+  $("#reading .back-link").href = jobId ? "/workspace" : "/";
   $("#reading .back-link span").textContent = jobId ? "Workspace" : "Back to home";
   const loading = $("#processing");
   loading.hidden = false;

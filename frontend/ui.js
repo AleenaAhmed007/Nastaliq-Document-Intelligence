@@ -23,7 +23,7 @@ export async function api(url, options) {
   const data = await response.json().catch(() => null);
   if (!response.ok || data === null) {
     if (response.status === 401 && !url.startsWith("/api/auth/")) {
-      location.replace("#login");
+      location.replace("/login");
     }
     throw new Error(data?.detail || "Could not reach the service. Please try again.");
   }

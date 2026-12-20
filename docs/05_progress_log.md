@@ -507,6 +507,14 @@ result with its caveat, and who did it.
   and other OCR errors remain; the website does not change model accuracy.
 - By: Aleena Ahmed on `cursor/nastaliq-website-7787`.
 
+### 2026-12-20  Serve login and workspace pages by path
+- What: `/login`, `/signup`, `/workspace`, `/sample` and `/job/...` now open the site.
+  Visiting `/login` previously returned JSON `Not Found` because the server only
+  served files, and the page links used hashes.
+- How: browser request to `/login`; `python -m pytest -q scripts/test_accounts.py`.
+- Result: those paths return the site and show the login or signup form.
+- By: Aleena Ahmed on `cursor/nastaliq-website-7787`.
+
 ### Template for new entries
 
 ```

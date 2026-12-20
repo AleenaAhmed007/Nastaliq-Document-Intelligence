@@ -118,6 +118,10 @@ def test_public_routes_and_anonymous_access():
     with TestClient(api.app) as client:
         for path in ("health", "evaluation", "samples", f"samples/{api.SAMPLE_PAGES[0]}/image"):
             assert client.get(f"/api/{path}").status_code == 200
+        for path in ("/login", "/signup", "/workspace", "/sample"):
+            page = client.get(path)
+            assert page.status_code == 200
+            assert "Nastaliq Document Intelligence" in page.text
         assert client.post("/api/analyze", data={"sample_id": api.SAMPLE_PAGES[0]}).status_code == 401
         for path in ("", "/any", "/any/page", "/any/overlay", "/any/result"):
             response = client.get("/api/jobs" + path)

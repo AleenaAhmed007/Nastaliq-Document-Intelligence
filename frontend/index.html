@@ -15,20 +15,20 @@
 <body>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="#home"><img src="/favicon.svg" width="43" height="43" alt="">Nastaliq</a>
+      <a class="brand" href="/"><img src="/favicon.svg" width="43" height="43" alt="">Nastaliq</a>
       <nav id="navigation" aria-label="Main">
-        <a href="#home" aria-current="page">Home</a>
-        <a href="#services">Services</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#about">About</a>
+        <a href="/" aria-current="page">Home</a>
+        <a href="/services">Services</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/about">About</a>
       </nav>
       <div class="header-actions">
         <div id="guest-actions">
-          <a class="login-link" href="#login">Log in</a>
-          <a class="button compact" href="#signup">Get started <i data-icon="arrow-up-right"></i></a>
+          <a class="login-link" href="/login">Log in</a>
+          <a class="button compact" href="/signup">Get started <i data-icon="arrow-up-right"></i></a>
         </div>
         <div id="user-actions" hidden>
-          <a class="button compact" href="#workspace">Workspace <i data-icon="arrow-up-right"></i></a>
+          <a class="button compact" href="/workspace">Workspace <i data-icon="arrow-up-right"></i></a>
           <button type="button" class="icon-button" id="logout" title="Log out" aria-label="Log out"><i data-icon="log-out"></i></button>
         </div>
         <button class="icon-button" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i></button>
@@ -44,8 +44,8 @@
             <h1>Turn Urdu scans<br>into <em>editable text.</em></h1>
             <p class="lead">Extract Urdu text and key details from Nastaliq documents. Check every field against the original scan and export your results.</p>
             <div class="actions">
-              <a class="button" href="#workspace"><i data-icon="upload"></i> Upload document</a>
-              <a class="button secondary" href="#sample"><i data-icon="eye"></i> View sample</a>
+              <a class="button" href="/workspace"><i data-icon="upload"></i> Upload document</a>
+              <a class="button secondary" href="/sample"><i data-icon="eye"></i> View sample</a>
             </div>
           </div>
           <div class="art" role="img" aria-label="Illustration of a printed Urdu notice with highlighted department, date, subject and reference number">
@@ -103,7 +103,7 @@
             <li><h3>Review the results</h3><p>Select any extracted field or text line to see where it appears on the page. Compare the reading with the original.</p></li>
             <li><h3>Save your work</h3><p>Edit a copy of the Urdu text, download the structured JSON record or return to your analysis from your workspace.</p></li>
           </ol>
-          <a class="button" href="#workspace">Start analyzing <i data-icon="arrow-right"></i></a>
+          <a class="button" href="/workspace">Start analyzing <i data-icon="arrow-right"></i></a>
         </div>
       </section>
       <section id="about" class="wrap about section">
@@ -117,7 +117,7 @@
     </div>
     <section id="account" class="account" hidden>
       <form id="auth" class="panel">
-        <a href="#home" class="back-link"><i data-icon="arrow-left"></i>Back to home</a>
+        <a href="/" class="back-link"><i data-icon="arrow-left"></i>Back to home</a>
         <h1 id="auth-title"></h1>
         <p id="auth-intro"></p>
         <label id="name-label">Full name<input name="name" autocomplete="name" maxlength="80" placeholder="Your name"></label>
@@ -152,7 +152,7 @@
       <p id="engines" class="small"></p>
     </section>
     <section id="reading" class="wrap work" hidden>
-      <a class="back-link" href="#workspace"><i data-icon="arrow-left"></i><span>Workspace</span></a>
+      <a class="back-link" href="/workspace"><i data-icon="arrow-left"></i><span>Workspace</span></a>
       <div id="processing" class="panel">
         <span class="tile green"><i data-icon="file-scan"></i></span>
         <h1>Reading your page</h1>
@@ -162,7 +162,7 @@
       <div id="result" hidden>
         <div class="result-head">
           <div><h1 id="doc-title"></h1><p id="doc-meta"></p></div>
-          <div class="actions"><button id="download" class="button secondary compact"><i data-icon="download"></i>Download JSON</button><a class="button compact" href="#workspace"><i data-icon="plus"></i>New document</a></div>
+          <div class="actions"><button id="download" class="button secondary compact"><i data-icon="download"></i>Download JSON</button><a class="button compact" href="/workspace"><i data-icon="plus"></i>New document</a></div>
         </div>
         <div class="review">
           <section class="panel source">
@@ -193,7 +193,7 @@
     </section>
     <p class="wrap error" id="failure" role="alert" hidden></p>
   </main>
-  <footer><div class="wrap"><a class="brand" href="#home"><img src="/favicon.svg" width="32" height="32" alt="">Nastaliq</a><span>Document Intelligence · Group 2</span><a href="#about">About</a><a href="#services">Services</a><a href="#workspace">Workspace</a></div></footer>
+  <footer><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="">Nastaliq</a><span>Document Intelligence · Group 2</span><a href="/about">About</a><a href="/services">Services</a><a href="/workspace">Workspace</a></div></footer>
   <dialog id="dialog" aria-labelledby="dialog-title"><button id="close" class="icon-button" aria-label="Close"><i data-icon="x"></i></button><div id="dialog-body"></div></dialog>
 </body>
 </html>
