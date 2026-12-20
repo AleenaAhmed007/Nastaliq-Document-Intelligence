@@ -41,8 +41,8 @@ flowchart TD
 | 9 | **Line-text verification** | review sheets with crop + gold + prediction | `data/annotations/verified_lines.tsv` (val 1,081 usable; test + test_unseen ~3,313 usable) | `make_review_sheet.py`, `merge_review.py` (done; 343 val b4 lines still open) |
 | 10 | **UTRNet fine-tuning** | verified val lines + synthetic + public Urdu sets | `models/utrnet_ft_run1/`, frozen FT test scores | `utrnet_ft.py`, notebooks 03–05 (Kaggle run 1 done) |
 | 11 | **Layout detection** | original pages + region and line annotations | YOLO pixel boxes, overlays, crops and OCR evidence | [Validation baseline](reports/layout_analysis_report.md) |
-| 12 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) | *planned* |
-| 13 | **Evaluation** | records + ground truth | CER/WER, layout precision/recall and mAP, field F1 | OCR done; layout validation only; fields *planned* |
+| 12 | **Field Extraction** | pages + line text | extracted fields (`date`, `department`, `subject`, `reference_no`) linked to image boxes | web pipeline done; validation field F1 scored |
+| 13 | **Evaluation** | records + ground truth | CER/WER, layout precision/recall and mAP, field F1 | [project evaluation](reports/project_evaluation.md): OCR frozen; layout validation only; field F1 on `val` |
 
 ---
 
@@ -201,6 +201,9 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── ocr_image.py                  # 5b. One-page OCR demo (FT weights by default)
 │   ├── run_pipeline.py               # Attached layout → OCR → LLM → fields CLI
 │   ├── run_app.py                    # FastAPI backend + frontend
+│   ├── test_pipeline_app.py          # Field extraction, API and evaluation checks
+│   ├── eval_fields.py                # Validation field F1 against processed page records
+│   ├── eval_capture.py               # Frozen OCR CER/WER by capture type and resolution
 │   ├── eval_ocr.py                   # 6. CER / WER / NED with breakdowns, suspect-reference filter
 │   ├── test_eval_ocr.py              # 6. 15 checks of the metrics and rules
 │   ├── make_review_sheet.py          # 7. Excel sheets for human verification of line text
@@ -305,6 +308,18 @@ the lines. Gemini correction stays optional and needs `GEMINI_API_KEY`.
 | POST | `/api/analyze` | Upload a page or `sample_id`; optional `use_llm` |
 | GET | `/api/jobs/{id}` | Job progress and, when finished, the structured record |
 | GET | `/api/jobs/{id}/overlay` | Page image with detected boxes |
+| GET | `/api/evaluation` | CER/WER, layout mAP, field F1, LLM fix/introduce counts, capture comparison |
+
+Click a field in the UI to highlight its source box on the original page.
+
+Reproduce the brief metrics:
+
+```powershell
+python scripts/eval_fields.py --split val --run --out results/fields/val
+python scripts/eval_capture.py
+```
+
+The combined report is [`reports/project_evaluation.md`](reports/project_evaluation.md).
 
 ## YOLO layout analysis
 
@@ -733,7 +748,8 @@ python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir resul
 - [ ] Review layout labels and errors, freeze configuration, then score held-out splits once
 - [x] Field extraction linked to image regions, served by the web pipeline
 - [x] LLM correction wired as an optional stage in the web pipeline
-- [ ] Field F1 and final evaluation (Layout mAP@0.5, Field F1)
+- [x] Field F1 on validation and combined brief evaluation (`reports/project_evaluation.md`)
+- [ ] Freeze layout, restore local checkpoints, then score held-out field F1 once
 
 ---
 

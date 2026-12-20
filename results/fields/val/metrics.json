@@ -1,0 +1,2064 @@
+{
+  "split": "val",
+  "pages": 32,
+  "exact": {
+    "department": {
+      "tp": 0,
+      "fp": 32,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "gold_present": 32,
+      "linked_tp": 0,
+      "linked_recall": 0.0
+    },
+    "reference_no": {
+      "tp": 0,
+      "fp": 28,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "gold_present": 23,
+      "linked_tp": 0,
+      "linked_recall": 0.0
+    },
+    "date": {
+      "tp": 2,
+      "fp": 21,
+      "fn": 7,
+      "precision": 0.08695652173913043,
+      "recall": 0.2222222222222222,
+      "f1": 0.125,
+      "gold_present": 30,
+      "linked_tp": 0,
+      "linked_recall": 0.0
+    },
+    "subject": {
+      "tp": 6,
+      "fp": 13,
+      "fn": 9,
+      "precision": 0.3157894736842105,
+      "recall": 0.4,
+      "f1": 0.35294117647058826,
+      "gold_present": 28,
+      "linked_tp": 5,
+      "linked_recall": 0.17857142857142858
+    },
+    "micro": {
+      "tp": 8,
+      "fp": 94,
+      "fn": 19,
+      "precision": 0.0784313725490196,
+      "recall": 0.2962962962962963,
+      "f1": 0.124031007751938
+    }
+  },
+  "relaxed": {
+    "department": {
+      "tp": 18,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.5625,
+      "recall": 1.0,
+      "f1": 0.72,
+      "gold_present": 32,
+      "linked_tp": 16,
+      "linked_recall": 0.5
+    },
+    "reference_no": {
+      "tp": 1,
+      "fp": 27,
+      "fn": 3,
+      "precision": 0.03571428571428571,
+      "recall": 0.25,
+      "f1": 0.0625,
+      "gold_present": 23,
+      "linked_tp": 1,
+      "linked_recall": 0.043478260869565216
+    },
+    "date": {
+      "tp": 3,
+      "fp": 20,
+      "fn": 7,
+      "precision": 0.13043478260869565,
+      "recall": 0.3,
+      "f1": 0.18181818181818182,
+      "gold_present": 30,
+      "linked_tp": 1,
+      "linked_recall": 0.03333333333333333
+    },
+    "subject": {
+      "tp": 14,
+      "fp": 5,
+      "fn": 9,
+      "precision": 0.7368421052631579,
+      "recall": 0.6086956521739131,
+      "f1": 0.6666666666666666,
+      "gold_present": 28,
+      "linked_tp": 9,
+      "linked_recall": 0.32142857142857145
+    },
+    "micro": {
+      "tp": 36,
+      "fp": 66,
+      "fn": 19,
+      "precision": 0.35294117647058826,
+      "recall": 0.6545454545454545,
+      "f1": 0.45859872611464964
+    }
+  },
+  "pages_scored": [
+    {
+      "page_id": "AJK_0023_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیرانٹرمیڈیٹ وانوی تعلیی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8103652485674958,
+          "bbox": [
+            199,
+            71,
+            820,
+            116
+          ]
+        },
+        "reference_no": {
+          "gold": "01-10-26",
+          "pred": "2026/ 757732",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.6858141305022597,
+          "bbox": [
+            306,
+            972,
+            976,
+            1020
+          ]
+        },
+        "date": {
+          "gold": "01-10-26",
+          "pred": "16-10-2026",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            617,
+            557,
+            961,
+            586
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "ترمیمی نوٹیفکیشن!",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.16424636364708792,
+          "bbox": [
+            851,
+            136,
+            981,
+            178
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0054_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹر میڈیٹ وانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8023759027857388,
+          "bbox": [
+            209,
+            62,
+            880,
+            114
+          ]
+        },
+        "reference_no": {
+          "gold": "27-02-27",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "date": {
+          "gold": "27-02-27",
+          "pred": "96-03-2026",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.05808583031171887,
+          "bbox": [
+            379,
+            607,
+            973,
+            647
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز )",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": [
+            464,
+            128,
+            623,
+            175
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0056_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجوں وکشمیر انٹر میڈیٹ رڈانری تعلیی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8772928000885973,
+          "bbox": [
+            217,
+            35,
+            861,
+            90
+          ]
+        },
+        "reference_no": {
+          "gold": "317-291",
+          "pred": "30/291-317",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.6317046062526522,
+          "bbox": [
+            547,
+            920,
+            944,
+            975
+          ]
+        },
+        "date": {
+          "gold": "26-02-20",
+          "pred": "23-02-2026",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            547,
+            920,
+            944,
+            975
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز 4",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": [
+            463,
+            106,
+            617,
+            153
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0063_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیر انٹرمیڈیٹ وگانوی تعلیی بورڈمیرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7511560964580932,
+          "bbox": [
+            221,
+            83,
+            882,
+            130
+          ]
+        },
+        "reference_no": {
+          "gold": "60-102010",
+          "pred": "2026/ 190-210",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            469,
+            943,
+            986,
+            973
+          ]
+        },
+        "date": {
+          "gold": "27-01-2026",
+          "pred": "15-12-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            132,
+            653,
+            990,
+            697
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز!",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.24250155408205545,
+          "bbox": [
+            879,
+            167,
+            986,
+            202
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0069_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں و کشمیر انٹرمیڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹر میڈیٹ وگانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.5678270993121307,
+          "bbox": [
+            422,
+            123,
+            1643,
+            207
+          ]
+        },
+        "reference_no": {
+          "gold": "نمبر بورڈ/ثانوی امتحانات/60-47",
+          "pred": "46470 / 2206",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.3470713682432437,
+          "bbox": [
+            951,
+            1883,
+            1839,
+            1931
+          ]
+        },
+        "date": {
+          "gold": "12 جنوری 2026",
+          "pred": "2026/47-60",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.22092905405405353,
+          "bbox": [
+            951,
+            1883,
+            1839,
+            1931
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز",
+          "pred": "پریس ریلیز )",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8763686213676292,
+          "bbox": [
+            1491,
+            250,
+            1839,
+            349
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0079_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیرانٹرمیڈیٹ وگانوی تعلیمی بورد میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7334202878295735,
+          "bbox": [
+            417,
+            154,
+            1792,
+            244
+          ]
+        },
+        "reference_no": {
+          "gold": "90-73-98",
+          "pred": "2727/ 215",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.9410257860669581,
+          "bbox": [
+            744,
+            1959,
+            1970,
+            2054
+          ]
+        },
+        "date": {
+          "gold": "24-11-2025",
+          "pred": "24-11-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.1467816443616379,
+          "bbox": [
+            188,
+            1003,
+            1990,
+            1089
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز )",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.1262630238001534,
+          "bbox": [
+            1612,
+            398,
+            2004,
+            506
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0102_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزا دجموں وکشمیربورڈ آف انٹرمیڈیٹ اینڈسکیدری ایجوکیشن میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.9101804649635226,
+          "bbox": [
+            145,
+            21,
+            779,
+            71
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "823-38",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            417,
+            544,
+            872,
+            594
+          ]
+        },
+        "date": {
+          "gold": "19/9/2025",
+          "pred": "17-10-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            356,
+            373,
+            540,
+            398
+          ]
+        },
+        "subject": {
+          "gold": "نوٹیفکیشن!",
+          "pred": "9 ترمیمی نوٹیفکیشن:",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            693,
+            75,
+            899,
+            106
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0106_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیرانٹر میڈیٹ وثانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.2996078318774881,
+          "bbox": [
+            350,
+            175,
+            1894,
+            353
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "05827-960006",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            461,
+            1969,
+            737,
+            2014
+          ]
+        },
+        "date": {
+          "gold": "25-10-05",
+          "pred": "05-10-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.21326920214390133,
+          "bbox": [
+            769,
+            1462,
+            1648,
+            1522
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0109_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹرمیڈیٹ وگانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8234797297297297,
+          "bbox": [
+            170,
+            64,
+            762,
+            106
+          ]
+        },
+        "reference_no": {
+          "gold": "509-504/10459",
+          "pred": "2025 -13",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            589,
+            1519,
+            830,
+            1545
+          ]
+        },
+        "date": {
+          "gold": "25-08-13",
+          "pred": "13-08-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.4785527323923945,
+          "bbox": [
+            90,
+            841,
+            851,
+            880
+          ]
+        },
+        "subject": {
+          "gold": "﴿پریس ریلیز﴾",
+          "pred": "پریس ریلیز )",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.6622511485451763,
+          "bbox": [
+            402,
+            121,
+            530,
+            156
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0116_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیر انٹرمیڈیٹ وثانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8094369310407179,
+          "bbox": [
+            356,
+            123,
+            1535,
+            204
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "2205- 81838",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            1005,
+            644,
+            1898,
+            694
+          ]
+        },
+        "date": {
+          "gold": "13-08-2025",
+          "pred": "20-09-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            1005,
+            749,
+            1902,
+            799
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0116_p02",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "80 داخلہ فارم کا پرنٹ ہارڈ کا پیزاُسی وقت نکالی جائے جب کسی اُمیدوار کےکوائف ]مضمون یا تبدیلی گروپ کےتمام کالم ململ فیڈ ہوچکےہوں۔اگرداخلہ فارم کا پرنٹ بورڈ کوبھیج دیا گیا ہواوربعدمیں گروپ",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.3492608631355724,
+          "bbox": [
+            73,
+            107,
+            1865,
+            177
+          ]
+        },
+        "reference_no": {
+          "gold": "25/10459-509",
+          "pred": "8۴۴/1۷",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            159,
+            2912,
+            1841,
+            2970
+          ]
+        },
+        "date": {
+          "gold": "08-13-08",
+          "pred": "13-08-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.8988094939387383,
+          "bbox": [
+            1076,
+            1931,
+            1856,
+            1987
+          ]
+        },
+        "subject": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0121_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹرمیڈیٹ وگانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7863210278905574,
+          "bbox": [
+            181,
+            15,
+            789,
+            53
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "2025 -12",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            624,
+            1528,
+            876,
+            1552
+          ]
+        },
+        "date": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز )",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.5694659442724453,
+          "bbox": [
+            714,
+            150,
+            889,
+            204
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0137_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیرانٹرمیڈیٹ وثانوی تعلیمی بورڈ میر پور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7617647264190233,
+          "bbox": [
+            524,
+            178,
+            1547,
+            278
+          ]
+        },
+        "reference_no": {
+          "gold": "2025-07-07",
+          "pred": "3225-77",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.6312185716725821,
+          "bbox": [
+            1177,
+            2243,
+            2007,
+            2301
+          ]
+        },
+        "date": {
+          "gold": "25-07-07",
+          "pred": "07-05-2025",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.6312185716725821,
+          "bbox": [
+            1177,
+            2243,
+            2007,
+            2301
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0139_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیر بورڈ آف انٹر میڈیٹ اینڈسکینڈری ایجوکیشن میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.3827855588136901,
+          "bbox": [
+            570,
+            94,
+            1543,
+            184
+          ]
+        },
+        "reference_no": {
+          "gold": "27-2025",
+          "pred": "05827-960070",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            135,
+            2377,
+            1856,
+            2437
+          ]
+        },
+        "date": {
+          "gold": "25-08-01",
+          "pred": "01-08-2013",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.46851412262932385,
+          "bbox": [
+            139,
+            2083,
+            1982,
+            2142
+          ]
+        },
+        "subject": {
+          "gold": "نوٹیفکیشن!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0139_p02",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "ي  اگرایک پرائیویٹ امیددار جماعت نہم کےامتحان میں فیلرغیرحاضررایک مضمون رمضامین میں 3936 سےکم نمبرات حاصل کیئے ہوں، وہ نتیجہ کی اشاعت کےبعدری ایڈمشن شیڈول کےتحت اپنےگردپ یا",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.3299811439346323,
+          "bbox": [
+            133,
+            118,
+            2011,
+            183
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "۸۴۴/۵۲۷",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            576,
+            3043,
+            1821,
+            3094
+          ]
+        },
+        "date": {
+          "gold": "23/04/25",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0144_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیرانٹر میڈیٹ وثانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.28433010357500843,
+          "bbox": [
+            321,
+            179,
+            1851,
+            351
+          ]
+        },
+        "reference_no": {
+          "gold": "21-04-25",
+          "pred": "05827-960006",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            391,
+            1784,
+            685,
+            1826
+          ]
+        },
+        "date": {
+          "gold": "22-04-2025",
+          "pred": "21-24-29",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            948,
+            1871,
+            1823,
+            1938
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "اجملہ متعلقین کی اطلاع کےلئےمشتہرکیا جاتاہےکہ امتحان انٹر میڈیٹ فرسٹ اینول2205 ء کا آغازان شاءاللہ 29اپریل",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            270,
+            833,
+            1595,
+            900
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0148_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاذ:جموں و کشبمیر ابٹرمیڈیٹ و ثانوی:تعلتیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.6598782619957262,
+          "bbox": [
+            21,
+            83,
+            889,
+            134
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "date": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز!",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.7008306914402671,
+          "bbox": [
+            703,
+            201,
+            828,
+            237
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0150_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹر میڈیٹ وکانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.834796469052471,
+          "bbox": [
+            207,
+            76,
+            742,
+            121
+          ]
+        },
+        "reference_no": {
+          "gold": "1255/2025",
+          "pred": "2025/1255",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7644338288170816,
+          "bbox": [
+            393,
+            799,
+            806,
+            832
+          ]
+        },
+        "date": {
+          "gold": "25-03-11",
+          "pred": "11-03-25",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7644338288170816,
+          "bbox": [
+            393,
+            799,
+            806,
+            832
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز )",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.020440256109137706,
+          "bbox": [
+            666,
+            162,
+            827,
+            208
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0351_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر بورڈ آف انٹر میڈیٹ اینڈ سکینڈری ایجوکیشن میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.7614639727032547,
+          "bbox": [
+            221,
+            143,
+            2008,
+            262
+          ]
+        },
+        "reference_no": {
+          "gold": "4648-53",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "date": {
+          "gold": "26-10-2022",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "نوٹیفکیشن!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0352_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکصمیربورڈآن انگر میڈیٹ اینڈسکینڈری ایہوکیشن میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.8482583741572162,
+          "bbox": [
+            296,
+            124,
+            1932,
+            209
+          ]
+        },
+        "reference_no": {
+          "gold": "24-2022",
+          "pred": "3۴۴/۲۲",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            174,
+            1996,
+            1949,
+            2074
+          ]
+        },
+        "date": {
+          "gold": "26-10-2022",
+          "pred": "17-11-2022",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            126,
+            663,
+            2106,
+            727
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز:",
+          "pred": "پریس ریلیز:",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.6371758058778951,
+          "bbox": [
+            1894,
+            248,
+            2100,
+            303
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0383_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزا دجموں وکشمیر بورڈ آف انٹر میڈیٹ ۱ینڈ سکینڈ ری ۱یجوکیشن میر پور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.8168338077343085,
+          "bbox": [
+            436,
+            126,
+            2021,
+            233
+          ]
+        },
+        "reference_no": {
+          "gold": "22-08-2022",
+          "pred": "29/1450",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            182,
+            3026,
+            2132,
+            3093
+          ]
+        },
+        "date": {
+          "gold": "22-08-01",
+          "pred": "01-08-2022",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.8053813524188316,
+          "bbox": [
+            222,
+            2153,
+            2135,
+            2217
+          ]
+        },
+        "subject": {
+          "gold": "نوٹیفکیشن!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0383_p02",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "اگرایک پرائیویٹ امیدوارجماعت نہم کےامتحان میں فیل رغیر حاضررایک مضمون رمضامین میں 3336 سےکم نمبرات حاصل کیئے ہوں، وہ نتیجہ کی اشاعت کے 30 روزتک اپنےگروپ یا گروپ تبدیل",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.33351050545284555,
+          "bbox": [
+            186,
+            133,
+            2405,
+            203
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "۵۳/۷۷",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            623,
+            3118,
+            2134,
+            3175
+          ]
+        },
+        "date": {
+          "gold": "03-06-2022",
+          "pred": "03-06-2022",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.14319727231931853,
+          "bbox": [
+            1140,
+            2371,
+            1479,
+            2422
+          ]
+        },
+        "subject": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0416_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزا دجموں وکشمیر بورڈ آف انٹرمیڈیٹ ۱ینڈ سکینڈ ری ۱یجوکیشن میر پور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.5837111886068896,
+          "bbox": [
+            301,
+            158,
+            2024,
+            269
+          ]
+        },
+        "reference_no": {
+          "gold": "4968-5018/2021",
+          "pred": "4۴۴/۲۲۲",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            123,
+            2598,
+            2085,
+            2660
+          ]
+        },
+        "date": {
+          "gold": "21-23-24",
+          "pred": "23-12-2021",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.7627587989134927,
+          "bbox": [
+            600,
+            1290,
+            2237,
+            1358
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0429_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزا دجموں وکشمیر بورڈ آف انٹر میڈیٹ اینڈ سکینڈ ری ۱یجوکیشن میر پور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.7814314497664618,
+          "bbox": [
+            77,
+            36,
+            488,
+            67
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "22- 11",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            49,
+            213,
+            484,
+            236
+          ]
+        },
+        "date": {
+          "gold": "21-12-2021",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0448_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیربورڈ آف انٹر میڈیٹ اینڈسکینڈری ایجوکیشن میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.8071390305363202,
+          "bbox": [
+            222,
+            42,
+            660,
+            82
+          ]
+        },
+        "reference_no": {
+          "gold": "179-7/7",
+          "pred": "09-09",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            128,
+            366,
+            326,
+            397
+          ]
+        },
+        "date": {
+          "gold": "09-09-2021",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "پریس ریلیز",
+          "pred": "پریس ریلیز",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.6378316032295269,
+          "bbox": [
+            656,
+            151,
+            727,
+            175
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0460_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں وکشمیرانٹر میڈیٹ وثانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.9501119570085086,
+          "bbox": [
+            185,
+            22,
+            504,
+            64
+          ]
+        },
+        "reference_no": {
+          "gold": "144-5-1812",
+          "pred": "54- 614/ 2201",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.7225532571420573,
+          "bbox": [
+            331,
+            550,
+            624,
+            575
+          ]
+        },
+        "date": {
+          "gold": "10 جولائی 2021",
+          "pred": "01-07-2021",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            130,
+            380,
+            623,
+            407
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز:",
+          "pred": "پریس ریلیز:",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.5870730425643715,
+          "bbox": [
+            537,
+            84,
+            622,
+            107
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0475_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزادجموں و کشمیر انٹرمیڈیٹ وثانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7030557098011309,
+          "bbox": [
+            422,
+            40,
+            2258,
+            142
+          ]
+        },
+        "reference_no": {
+          "gold": "2020-22",
+          "pred": "020-99",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.9670147957174223,
+          "bbox": [
+            1622,
+            3953,
+            2199,
+            4001
+          ]
+        },
+        "date": {
+          "gold": "31 مارچ 2021",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "نوٹیفکیشن",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0475_p02",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "م کینے ودیکرا۔کول وستانی بامرچیسریاتاطیمری لیت ےنیراسواںلےیںکی ہانےگی۔الاہزہسالر ےاپاکےہآات۷۔",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.46077039184655144,
+          "bbox": [
+            125,
+            126,
+            2284,
+            398
+          ]
+        },
+        "reference_no": {
+          "gold": "2020-22",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "date": {
+          "gold": "2/00/21",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "",
+          "pred": "",
+          "gold_present": false,
+          "pred_present": false,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.0,
+          "bbox": null
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0478_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹرمیڈیٹ وٹانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.7639626195343245,
+          "bbox": [
+            157,
+            33,
+            614,
+            71
+          ]
+        },
+        "reference_no": {
+          "gold": "1493-1538",
+          "pred": "2021/ 1493-1538",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.7356333585307179,
+          "bbox": [
+            327,
+            555,
+            720,
+            580
+          ]
+        },
+        "date": {
+          "gold": "12 جون 2021",
+          "pred": "14-02-2021",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            327,
+            555,
+            720,
+            580
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "پریس ریلیز!",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": true,
+          "relaxed": true,
+          "iou": 0.6222178424112738,
+          "bbox": [
+            622,
+            116,
+            717,
+            139
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0479_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیر انٹرمیڈیٹ وثانوی تعلیمی بورڈ میرپور",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.8234318274228714,
+          "bbox": [
+            287,
+            84,
+            1014,
+            132
+          ]
+        },
+        "reference_no": {
+          "gold": "19-7-14",
+          "pred": "۹1- 4777",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.5013375098473009,
+          "bbox": [
+            534,
+            574,
+            1192,
+            635
+          ]
+        },
+        "date": {
+          "gold": "20-11-16",
+          "pred": "16-11-2020",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.3306301769878424,
+          "bbox": [
+            55,
+            283,
+            1176,
+            337
+          ]
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "جناب چیرمین نے انٹر بورڈکمیٹی آف چیرمین (1660) اورپنجاب بورڈ زکمیٹی آف چنیرمین (66o)کےنوٹیفکیشن نمبرا ۹/aaco/",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            63,
+            216,
+            1169,
+            284
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0484_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "آزاد جموں وکشمیربورڈ اف انٹر میڈیٹ اینڈسکینڈری ایجوکیشن میرپوں",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.7717505965239416,
+          "bbox": [
+            148,
+            115,
+            1164,
+            173
+          ]
+        },
+        "reference_no": {
+          "gold": "11544-10744",
+          "pred": "3۸۲/۲1۲",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            158,
+            1664,
+            1217,
+            1702
+          ]
+        },
+        "date": {
+          "gold": "20-08-20",
+          "pred": "19-01-2021",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            477,
+            920,
+            1213,
+            963
+          ]
+        },
+        "subject": {
+          "gold": "نوٹیفکیشنی:",
+          "pred": "نوٹیفکیشن:",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": true,
+          "iou": 0.6932610451460772,
+          "bbox": [
+            1062,
+            234,
+            1222,
+            277
+          ]
+        }
+      }
+    },
+    {
+      "page_id": "AJK_0521_p01",
+      "fields": {
+        "department": {
+          "gold": "آزاد جموں وکشمیر انٹر میڈیٹ و ثانوی تعلیمی بورڈ میرپور",
+          "pred": "بلال احدر بانی",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            548,
+            17,
+            608,
+            77
+          ]
+        },
+        "reference_no": {
+          "gold": "",
+          "pred": "05822-960811",
+          "gold_present": false,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            64,
+            715,
+            188,
+            738
+          ]
+        },
+        "date": {
+          "gold": "11-05-2020",
+          "pred": "",
+          "gold_present": true,
+          "pred_present": false,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": null
+        },
+        "subject": {
+          "gold": "پریس ریلیز!",
+          "pred": "نوٹیفکیشن:۔",
+          "gold_present": true,
+          "pred_present": true,
+          "exact": false,
+          "relaxed": false,
+          "iou": 0.0,
+          "bbox": [
+            538,
+            173,
+            605,
+            201
+          ]
+        }
+      }
+    }
+  ]
+}

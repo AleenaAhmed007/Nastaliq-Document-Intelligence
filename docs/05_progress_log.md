@@ -51,9 +51,9 @@ result with its caveat, and who did it.
 | 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
 | 11 | Layout detector (mAP@0.5) | [YOLO field ensemble](../reports/layout_analysis_report.md): 62.2% validation mAP50, text_line AP50 91.6%; field review needed before freeze |
-| 12 | Field extraction and field F1, values linked to image regions | Pipeline extracts the four fields from layout + OCR; field F1 not scored |
+| 12 | Field extraction and field F1, values linked to image regions | Pipeline extracts the four fields and links each value to a box. Validation field F1: exact micro 12.4%, relaxed micro 45.9% (fallback layout + pretrained UTRNet) |
 | 13 | LLM correction, with errors fixed and introduced counted | Guarded Gemini correction is an optional stage in the web pipeline; counted evaluation already reported on `llm-error-correction` |
-| 14 | Clean vs low-resolution vs phone-photo comparison | Not started; tags exist |
+| 14 | Clean vs low-resolution vs phone-photo comparison | Done on frozen `final_ft_c1s` verified lines; see `results/ocr/capture_compare.report.md` |
 
 ## 3. Log
 
@@ -455,6 +455,24 @@ result with its caveat, and who did it.
 - Next: restore the local YOLO checkpoints on the machine that trained them,
   then score field F1 on validation.
 - By: coding assistant on `cursor/pipeline-api-frontend-7787`.
+
+### 2026-12-20  Brief evaluation: field F1, capture comparison, evidence UI
+- What: scored validation field extraction, compared frozen OCR by capture type,
+  and showed the brief metrics plus click-to-highlight evidence in the web app.
+- How: `python scripts/eval_fields.py --split val --run --out results/fields/val`;
+  `python scripts/eval_capture.py`; `GET /api/evaluation`. Combined numbers are in
+  [`reports/project_evaluation.md`](../reports/project_evaluation.md).
+- Result: validation field F1 on 32 pages, fallback layout + pretrained UTRNet,
+  Gemini off, mixed human/Gemini gold: exact micro F1 12.4%, relaxed micro F1
+  45.9%. Relaxed department 72.0%, subject 66.7%, date 18.2%, reference 6.2%.
+  Frozen OCR capture comparison on 3,313 verified `test` + `test_unseen` lines:
+  clean digital CER 12.3%, clean scan 10.2%, phone photo 6.1%, low-res 6.5%.
+  Those capture groups mix issuer and content, so they are not a controlled
+  degradation of the same pages. Layout remains 62.2% validation mAP50. Guarded
+  Gemini on `test` still fixes 806 characters and introduces 266.
+- Next: restore fine-tuned UTRNet and YOLO weights, review date/reference labels,
+  then freeze before any held-out field or layout score.
+- By: Aleena Ahmed on `cursor/pipeline-api-frontend-7787`.
 
 ### Template for new entries
 

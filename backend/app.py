@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from pipeline.engine import get_engine, render_upload
-from pipeline.runtime import APP_RESULTS, FRONTEND, PROCESSED_PAGES, SAMPLE_DIR, SAMPLE_PAGES, availability
+from pipeline.runtime import APP_RESULTS, FRONTEND, PROCESSED_PAGES, ROOT, SAMPLE_DIR, SAMPLE_PAGES, availability
 
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 ALLOWED_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".pdf"}
@@ -96,6 +96,69 @@ def favicon():
     if icon.is_file():
         return FileResponse(icon, media_type="image/svg+xml")
     raise HTTPException(404, "No favicon")
+
+
+@app.get("/api/evaluation")
+def evaluation() -> dict:
+    fields = ROOT / "results" / "fields" / "val" / "metrics.json"
+    capture = ROOT / "results" / "ocr" / "capture_compare.json"
+    layout = ROOT / "reports" / "layout" / "fields" / "metrics" / "val.json"
+    llm = ROOT / "results" / "ocr" / "final_ft_c1s_test_llm_gemini_v2_1_audit.summary.json"
+    payload = {
+        "ocr": {
+            "system": "fine-tuned UTRNet + Tesseract routing + serial-dash",
+            "test_cer": 0.082,
+            "test_wer": 0.287,
+            "test_unseen_cer": 0.123,
+            "test_unseen_wer": 0.301,
+            "reference": "human-verified line text",
+        },
+        "layout": None,
+        "fields": None,
+        "llm": None,
+        "capture": None,
+    }
+    if layout.is_file():
+        metrics = json.loads(layout.read_text(encoding="utf-8"))
+        payload["layout"] = {
+            "split": metrics.get("split"),
+            "pages": metrics.get("pages"),
+            "map50": metrics.get("overall", {}).get("map50"),
+            "map50_95": metrics.get("overall", {}).get("map50_95"),
+            "f1": metrics.get("overall", {}).get("f1"),
+            "note": "Validation only; layout checkpoint is not frozen.",
+        }
+    if fields.is_file():
+        metrics = json.loads(fields.read_text(encoding="utf-8"))
+        payload["fields"] = {
+            "split": metrics.get("split"),
+            "pages": metrics.get("pages"),
+            "exact_micro_f1": metrics.get("exact", {}).get("micro", {}).get("f1"),
+            "relaxed_micro_f1": metrics.get("relaxed", {}).get("micro", {}).get("f1"),
+            "exact": metrics.get("exact"),
+            "relaxed": metrics.get("relaxed"),
+            "note": "Validation development score against mixed human/Gemini field text.",
+        }
+    if llm.is_file():
+        summary = json.loads(llm.read_text(encoding="utf-8"))
+        guarded = summary.get("candidates", {}).get("gemini_guarded", {})
+        delta = guarded.get("delta") or []
+        payload["llm"] = {
+            "split": "test",
+            "lines": summary.get("lines_scored"),
+            "baseline_cer": 0.082,
+            "guarded_cer": 0.078,
+            "baseline_wer": 0.287,
+            "guarded_wer": 0.258,
+            "char_fixed": int(delta[2]) if len(delta) > 2 else None,
+            "char_introduced": int(delta[3]) if len(delta) > 3 else None,
+            "word_fixed": int(delta[6]) if len(delta) > 6 else None,
+            "word_introduced": int(delta[7]) if len(delta) > 7 else None,
+            "worsened_lines": guarded.get("worsened_lines_count"),
+        }
+    if capture.is_file():
+        payload["capture"] = json.loads(capture.read_text(encoding="utf-8"))
+    return payload
 
 
 @app.get("/api/health")

@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from pipeline.fields import extract_fields, guess_field_lines, page_text  # noqa: E402
+from eval_fields import matches  # noqa: E402
 from pipeline.layout import LayoutEngine, add_heuristic_regions, open_page  # noqa: E402
 
 
@@ -69,6 +70,12 @@ def test_fallback_layout_on_sample_page(tmp_path):
     assert Path(record["lines"][0]["crop_path"]).is_file()
 
 
+def test_field_match_normalisation():
+    assert matches("12-11-2026", "12-11-2026", "date", relaxed=False)
+    assert matches("2025/1255", "1255/2025", "reference_no", relaxed=True)
+    assert not matches("پریس ریلیز", "بورڈ میرپور", "subject", relaxed=True)
+
+
 def test_api_health_and_samples():
     from fastapi.testclient import TestClient
     from backend.app import app
@@ -85,6 +92,11 @@ def test_api_health_and_samples():
     home = client.get("/")
     assert home.status_code == 200
     assert "Nastaliq Document Intelligence" in home.text
+    evaluation = client.get("/api/evaluation")
+    assert evaluation.status_code == 200
+    body = evaluation.json()
+    assert body["ocr"]["test_cer"] == 0.082
+    assert body["layout"]["map50"] > 0.6
 
 
 if __name__ == "__main__":

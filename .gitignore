@@ -496,3 +496,4 @@ results/single/*/*/lines/
 
 # web app job artifacts
 results/app/
+results/fields/**/pages/

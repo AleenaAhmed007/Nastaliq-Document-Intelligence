@@ -1,0 +1,100 @@
+{
+  "system": "final_ft_c1s (fine-tuned UTRNet + Tesseract routing + serial-dash)",
+  "reference": "human-verified line text",
+  "splits": [
+    "test",
+    "test_unseen"
+  ],
+  "overall": {
+    "lines": 3313,
+    "cer": 0.09002927186242225,
+    "wer": 0.2901502836479448,
+    "exact": 0.36039843042559616
+  },
+  "groups": {
+    "clean_digital": {
+      "lines": 818,
+      "cer": 0.1226898240926297,
+      "wer": 0.3012670107930549,
+      "exact": 0.44254278728606355
+    },
+    "clean_scan": {
+      "lines": 1216,
+      "cer": 0.10235789537694401,
+      "wer": 0.31271186440677967,
+      "exact": 0.3824013157894737
+    },
+    "digital": {
+      "lines": 818,
+      "cer": 0.1226898240926297,
+      "wer": 0.3012670107930549,
+      "exact": 0.44254278728606355
+    },
+    "digital/standard_res": {
+      "lines": 818,
+      "cer": 0.1226898240926297,
+      "wer": 0.3012670107930549,
+      "exact": 0.44254278728606355
+    },
+    "low_res": {
+      "lines": 574,
+      "cer": 0.06544594976009031,
+      "wer": 0.2858288234115053,
+      "exact": 0.27526132404181186
+    },
+    "phone_photo": {
+      "lines": 1088,
+      "cer": 0.061461707693107215,
+      "wer": 0.2539315002411963,
+      "exact": 0.2867647058823529
+    },
+    "photo": {
+      "lines": 1088,
+      "cer": 0.061461707693107215,
+      "wer": 0.2539315002411963,
+      "exact": 0.2867647058823529
+    },
+    "photo/low_res": {
+      "lines": 383,
+      "cer": 0.06370746361423318,
+      "wer": 0.27262044653349,
+      "exact": 0.2689295039164491
+    },
+    "photo/standard_res": {
+      "lines": 705,
+      "cer": 0.060333159812597605,
+      "wer": 0.2447924148829191,
+      "exact": 0.29645390070921984
+    },
+    "scan": {
+      "lines": 1407,
+      "cer": 0.09834794696321643,
+      "wer": 0.3128875607022787,
+      "exact": 0.3695806680881308
+    },
+    "scan/low_res": {
+      "lines": 191,
+      "cer": 0.06916011950868652,
+      "wer": 0.3141955835962145,
+      "exact": 0.2879581151832461
+    },
+    "scan/standard_res": {
+      "lines": 1216,
+      "cer": 0.10235789537694401,
+      "wer": 0.31271186440677967,
+      "exact": 0.3824013157894737
+    },
+    "standard_res": {
+      "lines": 2739,
+      "cer": 0.09516647497714471,
+      "wer": 0.29100739445018686,
+      "exact": 0.3782402336619204
+    }
+  },
+  "notes": [
+    "clean_digital = FBR test_unseen pages",
+    "clean_scan = AJK test scans that are not tagged low_res",
+    "phone_photo = AJK test pages tagged photo",
+    "low_res uses the triage flag already stored in the manifest"
+  ]
+}

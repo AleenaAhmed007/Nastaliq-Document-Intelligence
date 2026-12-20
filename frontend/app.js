@@ -5,6 +5,7 @@ const state = {
   result: null,
   view: "overlay",
   poll: null,
+  activeField: null,
 };
 
 const els = {
@@ -27,6 +28,8 @@ const els = {
   downloadBtn: document.getElementById("downloadBtn"),
   timing: document.getElementById("timing"),
   engineStatus: document.getElementById("engineStatus"),
+  highlightBox: document.getElementById("highlightBox"),
+  evalGrid: document.getElementById("evalGrid"),
 };
 
 function showError(message) {
@@ -94,10 +97,76 @@ function progressWidth(job) {
   return { queued: 8, layout: 18, ocr: 40, llm: 82, fields: 92, done: 100, error: 100 }[job.stage] || 10;
 }
 
+function hideHighlight() {
+  els.highlightBox.classList.add("hidden");
+}
+
+function drawActiveHighlight() {
+  const result = state.result;
+  const fieldKey = state.activeField;
+  const field = result && fieldKey && result.fields ? result.fields[fieldKey] : null;
+  const box = field && field.bbox_xyxy;
+  if (state.view !== "page" || !box || !result.image_width || !result.image_height) {
+    hideHighlight();
+    return;
+  }
+  const scaleX = els.pageImage.clientWidth / result.image_width;
+  const scaleY = els.pageImage.clientHeight / result.image_height;
+  els.highlightBox.style.left = `${box[0] * scaleX}px`;
+  els.highlightBox.style.top = `${box[1] * scaleY}px`;
+  els.highlightBox.style.width = `${(box[2] - box[0]) * scaleX}px`;
+  els.highlightBox.style.height = `${(box[3] - box[1]) * scaleY}px`;
+  els.highlightBox.classList.remove("hidden");
+}
+
+function showHighlight(fieldKey) {
+  state.activeField = fieldKey;
+  state.view = "page";
+  document.querySelectorAll("[data-view]").forEach((node) => node.classList.toggle("active", node.dataset.view === "page"));
+  document.querySelectorAll(".field").forEach((node) => node.classList.toggle("active", node.dataset.field === fieldKey));
+  const src = `/api/jobs/${state.jobId}/page`;
+  if (els.pageImage.src.includes("/page") && els.pageImage.complete) {
+    drawActiveHighlight();
+    return;
+  }
+  els.pageImage.src = `${src}?t=${Date.now()}`;
+}
+
+function pct(value) {
+  return value == null ? "—" : `${(100 * value).toFixed(1)}%`;
+}
+
+function renderEvaluation(data) {
+  const cards = [];
+  if (data.ocr) {
+    cards.push(`<article class="eval-card"><strong>OCR CER / WER</strong>Test ${pct(data.ocr.test_cer)} / ${pct(data.ocr.test_wer)}<br>FBR unseen ${pct(data.ocr.test_unseen_cer)} / ${pct(data.ocr.test_unseen_wer)}<br><small>${data.ocr.system}</small></article>`);
+  }
+  if (data.layout) {
+    cards.push(`<article class="eval-card"><strong>Layout mAP@0.5</strong>${pct(data.layout.map50)} on ${data.layout.pages} val pages<br><small>${data.layout.note}</small></article>`);
+  }
+  if (data.fields) {
+    cards.push(`<article class="eval-card"><strong>Field F1</strong>Exact ${pct(data.fields.exact_micro_f1)} · relaxed ${pct(data.fields.relaxed_micro_f1)}<br><small>${data.fields.note}</small></article>`);
+  } else {
+    cards.push(`<article class="eval-card"><strong>Field F1</strong>Validation run in progress or not written yet.</article>`);
+  }
+  if (data.llm) {
+    cards.push(`<article class="eval-card"><strong>LLM correction</strong>CER ${pct(data.llm.baseline_cer)} → ${pct(data.llm.guarded_cer)}<br>Chars fixed ${data.llm.char_fixed}, introduced ${data.llm.char_introduced}<br>Words fixed ${data.llm.word_fixed}, introduced ${data.llm.word_introduced}</article>`);
+  }
+  if (data.capture && data.capture.groups) {
+    const g = data.capture.groups;
+    cards.push(`<article class="eval-card"><strong>Capture comparison</strong>Clean digital CER ${pct(g.clean_digital && g.clean_digital.cer)}<br>Clean scan CER ${pct(g.clean_scan && g.clean_scan.cer)}<br>Phone photo CER ${pct(g.phone_photo && g.phone_photo.cer)}<br>Low-res CER ${pct(g.low_res && g.low_res.cer)}</article>`);
+  }
+  els.evalGrid.innerHTML = cards.join("");
+}
+
 function renderResult(job) {
   const result = job.result;
   state.result = result;
+  state.jobId = job.job_id;
+  state.activeField = null;
+  hideHighlight();
   const src = state.view === "overlay" ? job.overlay_url : job.page_url;
+  els.pageImage.onload = () => drawActiveHighlight();
   els.pageImage.src = `${src}?t=${Date.now()}`;
   els.pageImage.style.display = "block";
   els.emptyViewer.style.display = "none";
@@ -113,8 +182,15 @@ function renderResult(job) {
   };
   els.fieldGrid.innerHTML = Object.entries(labels).map(([key, label]) => {
     const field = (result.fields || {})[key] || {};
-    return `<article class="field" data-field="${key}"><strong>${label}</strong><div class="value" dir="rtl">${field.text || "—"}</div><small class="muted">${field.source || "missing"}</small></article>`;
+    const box = field.bbox_xyxy ? field.bbox_xyxy.join(", ") : "no box";
+    return `<article class="field" data-field="${key}"><strong>${label}</strong><div class="value" dir="rtl">${field.text || "—"}</div><small class="muted">${field.source || "missing"} · ${box}</small></article>`;
   }).join("");
+  els.fieldGrid.querySelectorAll(".field").forEach((node) => {
+    node.addEventListener("click", () => {
+      state.activeField = node.dataset.field;
+      showHighlight(node.dataset.field);
+    });
+  });
 
   els.lineBody.innerHTML = (result.lines || []).map((line) => (
     `<tr><td>${line.line_id || ""}</td><td>${line.region_type || "—"}</td><td>${line.ocr_source || ""}</td><td class="urdu">${line.ocr_text || ""}</td></tr>`
@@ -193,6 +269,7 @@ document.querySelectorAll("[data-view]").forEach((button) => {
     document.querySelectorAll("[data-view]").forEach((node) => node.classList.toggle("active", node === button));
     if (!state.jobId) return;
     const path = state.view === "overlay" ? "overlay" : "page";
+    if (state.view !== "page") hideHighlight();
     els.pageImage.src = `/api/jobs/${state.jobId}/${path}?t=${Date.now()}`;
   });
 });
@@ -201,3 +278,6 @@ loadHealth().catch((err) => {
   els.engineStatus.textContent = err.message;
 });
 loadSamples().catch((err) => showError(err.message));
+fetch("/api/evaluation").then((response) => response.json()).then(renderEvaluation).catch((err) => {
+  els.evalGrid.textContent = err.message;
+});

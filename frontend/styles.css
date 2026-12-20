@@ -19,7 +19,19 @@ body {
     linear-gradient(180deg, #f7f1e7, var(--bg));
   font-family: "Source Sans 3", sans-serif;
 }
-.topbar, .layout { width: min(1400px, calc(100% - 32px)); margin: 0 auto; }
+.topbar, .layout, .evaluation { width: min(1400px, calc(100% - 32px)); margin: 0 auto; }
+.evaluation { margin-bottom: 32px; }
+.eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.eval-card { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #faf6ef; }
+.eval-card strong { display: block; margin-bottom: 6px; }
+.page-stage { position: relative; display: inline-block; max-width: 100%; }
+.highlight {
+  position: absolute;
+  border: 3px solid #b45309;
+  background: rgba(180, 83, 9, 0.18);
+  pointer-events: none;
+}
+.field.active { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -104,6 +116,7 @@ h1 { font-size: 34px; }
   overflow: auto;
 }
 .canvas-wrap img { max-width: 100%; height: auto; display: none; }
+.page-stage img { display: none; }
 .fields { display: grid; gap: 10px; margin: 12px 0; }
 .field {
   padding: 10px 12px;
