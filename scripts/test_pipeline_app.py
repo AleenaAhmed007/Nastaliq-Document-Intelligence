@@ -2,15 +2,18 @@
 """Checks for field extraction, fallback layout, and the FastAPI surface."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from pipeline.fields import extract_fields, guess_field_lines, page_text  # noqa: E402
-from eval_fields import matches  # noqa: E402
+from eval_fields import matches, run_page, score_page, summarise  # noqa: E402
 from pipeline.layout import LayoutEngine, add_heuristic_regions, open_page  # noqa: E402
 
 
@@ -60,12 +63,23 @@ def test_heuristic_fields_and_page_text():
     assert any(d["class_name"] == "date" for d in record["detections"])
 
 
-def test_fallback_layout_on_sample_page(tmp_path):
+@pytest.mark.parametrize("mode", ["yolo", "fallback"])
+def test_layout_on_sample_page(tmp_path, monkeypatch, mode):
+    monkeypatch.chdir(tmp_path)
+    if mode == "fallback":
+        monkeypatch.setattr("pipeline.layout.yolo_ready", lambda: False)
     sample = ROOT / "data" / "interim" / "images" / "AJK_0150_p01.png"
     image = open_page(sample)
     engine = LayoutEngine()
     record = engine.detect(sample, image, tmp_path)
-    assert record["lines"], "fallback or YOLO layout should find text lines"
+    assert record["layout_mode"] == mode, record["settings"]
+    if mode == "yolo":
+        metrics = ROOT / "reports/layout/fields/metrics/val.json"
+        expected = json.loads(metrics.read_text(encoding="utf-8"))["settings"]
+        for key in ("regions_sha256", "lines_sha256", "region_views"):
+            assert record["settings"][key] == expected[key]
+        assert any(d["class_name"] == "header_department" for d in record["detections"])
+    assert record["lines"]
     assert record["image_width"] == image.width
     assert Path(record["lines"][0]["crop_path"]).is_file()
 
@@ -76,6 +90,23 @@ def test_field_match_normalisation():
     assert not matches("پریس ریلیز", "بورڈ میرپور", "subject", relaxed=True)
 
 
+def test_wrong_value_counts_as_missed_target_and_extra_prediction():
+    gold = {"fields": {"date": {"text": "01-05-2025"}, "subject": {"text": "نوٹس"}}}
+    pred = {"fields": {"date": {"text": "02-05-2025"}, "subject": {"text": "نوٹس"}}}
+    summary = summarise([score_page("p1", pred, gold), score_page("p2", gold, gold)], "exact")
+    assert summary["date"]["fp"] == summary["date"]["fn"] == 1
+    assert summary["micro"]["f1"] == 0.75
+    assert summary["pages_matched"] == 1
+
+
+def test_yolo_run_rejects_cached_fallback_page(tmp_path):
+    target = tmp_path / "pages" / "sample"
+    target.mkdir(parents=True)
+    (target / "result.json").write_text('{"layout_mode":"fallback"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="cached engines differ"):
+        run_page("sample", tmp_path)
+
+
 def test_api_health_and_samples():
     from fastapi.testclient import TestClient
     from backend.app import app
@@ -84,6 +115,7 @@ def test_api_health_and_samples():
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["ok"] is True
+    assert health.json()["engines"]["layout"] == "yolo"
     samples = client.get("/api/samples")
     assert samples.status_code == 200
     assert samples.json()["samples"]
@@ -100,5 +132,4 @@ def test_api_health_and_samples():
 
 
 if __name__ == "__main__":
-    import pytest
     raise SystemExit(pytest.main([__file__, "-q"]))

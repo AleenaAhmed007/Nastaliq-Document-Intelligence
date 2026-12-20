@@ -133,11 +133,12 @@ def evaluation() -> dict:
         payload["fields"] = {
             "split": metrics.get("split"),
             "pages": metrics.get("pages"),
+            "engines": metrics.get("engines"),
             "exact_micro_f1": metrics.get("exact", {}).get("micro", {}).get("f1"),
             "relaxed_micro_f1": metrics.get("relaxed", {}).get("micro", {}).get("f1"),
             "exact": metrics.get("exact"),
             "relaxed": metrics.get("relaxed"),
-            "note": "Validation development score against mixed human/Gemini field text.",
+            "note": "Validation against page annotations, not independently verified field text.",
         }
     if llm.is_file():
         summary = json.loads(llm.read_text(encoding="utf-8"))

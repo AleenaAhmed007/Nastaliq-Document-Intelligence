@@ -51,7 +51,7 @@ result with its caveat, and who did it.
 | 10a | **Fine-tune UTRNet-Large + public datasets** (`09_utrnet_finetuning_plan.md`), first OCR model to try | **Done.** Run 1 (Kaggle T4): monitor WER 61.2%→32.1%. Verified test: FT alone 9.5%/30.3%, FBR 12.9%/30.1%. **Recommended pipeline** FT+Tesseract A+B+serial-dash: test **8.2%/28.7%**, FBR **12.3%/30.1%**. Confirm routing on `test_unseen_web` when annotated |
 | 10b | Fine-tune TrOCR on Urdu Nastaliq (`08_trocr_finetuning_plan.md`), later comparison | Code and notebook ready and CPU-tested; not scheduled |
 | 11 | Layout detector (mAP@0.5) | [YOLO field ensemble](../reports/layout_analysis_report.md): 62.2% validation mAP50, text_line AP50 91.6%; field review needed before freeze |
-| 12 | Field extraction and field F1, values linked to image regions | Pipeline extracts the four fields and links each value to a box. Validation field F1: exact micro 12.4%, relaxed micro 45.9% (fallback layout + pretrained UTRNet) |
+| 12 | Field extraction and field F1, values linked to image regions | [Validation scores](../results/fields/val/report.md) for the four fields with source boxes; not a frozen test result. |
 | 13 | LLM correction, with errors fixed and introduced counted | Guarded Gemini correction is an optional stage in the web pipeline; counted evaluation already reported on `llm-error-correction` |
 | 14 | Clean vs low-resolution vs phone-photo comparison | Done on frozen `final_ft_c1s` verified lines; see `results/ocr/capture_compare.report.md` |
 
@@ -463,8 +463,8 @@ result with its caveat, and who did it.
   `python scripts/eval_capture.py`; `GET /api/evaluation`. Combined numbers are in
   [`reports/project_evaluation.md`](../reports/project_evaluation.md).
 - Result: validation field F1 on 32 pages, fallback layout + pretrained UTRNet,
-  Gemini off, mixed human/Gemini gold: exact micro F1 12.4%, relaxed micro F1
-  45.9%. Relaxed department 72.0%, subject 66.7%, date 18.2%, reference 6.2%.
+  Gemini off, against processed page annotations: corrected exact micro F1
+  7.4%, relaxed micro F1 33.5% (see scoring correction below).
   Frozen OCR capture comparison on 3,313 verified `test` + `test_unseen` lines:
   clean digital CER 12.3%, clean scan 10.2%, phone photo 6.1%, low-res 6.5%.
   Those capture groups mix issuer and content, so they are not a controlled
@@ -473,6 +473,22 @@ result with its caveat, and who did it.
 - Next: restore fine-tuned UTRNet and YOLO weights, review date/reference labels,
   then freeze before any held-out field or layout score.
 - By: Aleena Ahmed on `cursor/pipeline-api-frontend-7787`.
+
+### 2026-12-20  Integrate the trained layout preset and correct field scoring
+- What: imported four checkpoints from `feature/layout-analysis` (`8e39f7b`).
+  Their hashes and inference settings match the YOLO validation report. The
+  preset now resolves paths from the project root even when launched elsewhere.
+- How: `python -m pytest -q scripts/test_pipeline_app.py scripts/test_layout.py`;
+  `POST /api/analyze` with `AJK_0150_p01`. The CPU runtime needs matching
+  Torch and TorchVision builds. The API returned 13 lines and four field boxes.
+- Scoring correction: a wrong nonempty value counts as both a false positive
+  and a false negative. The original fallback scores of 12.4% and 45.9% were
+  inflated. Recounting the same 102 predictions against 113 target values
+  gives 8 exact and 36 relaxed matches. Cached fallback pages are now rejected
+  when running with YOLO.
+- Done when all 32 validation pages are scored with the same field rules and
+  OCR engines, and the API serves those results. No held-out runs.
+- By: Aleena Ahmed on `cursor/finetuned-layout-7787`.
 
 ### Template for new entries
 

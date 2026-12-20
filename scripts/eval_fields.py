@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from eval_ocr import edit, normalise  # noqa: E402
-from pipeline.engine import analyze_page  # noqa: E402
+from pipeline.engine import analyze_page, get_engine  # noqa: E402
 
 FIELDS = ("department", "reference_no", "date", "subject")
 PAGE_MANIFEST = ROOT / "data" / "interim" / "manifest.csv"
@@ -82,11 +82,24 @@ def load_gold(page_id: str) -> dict:
     return json.loads((PROCESSED / f"{page_id}.json").read_text(encoding="utf-8"))
 
 
+def engine_config(pred: dict) -> dict:
+    engines = pred.get("engines", {})
+    return {
+        "layout": pred.get("layout_mode", engines.get("layout")),
+        "ocr": engines.get("ocr"),
+        "utrnet_weights": engines.get("utrnet_weights"),
+        "llm": pred.get("llm", {}).get("enabled", False),
+    }
+
+
 def run_page(page_id: str, out_dir: Path) -> dict:
     target = out_dir / "pages" / page_id
     result_path = target / "result.json"
     if result_path.is_file():
-        return json.loads(result_path.read_text(encoding="utf-8"))
+        cached = json.loads(result_path.read_text(encoding="utf-8"))
+        if engine_config(cached) != engine_config({"engines": get_engine().status()}):
+            raise ValueError(f"{page_id}: cached engines differ; use a fresh --out directory")
+        return cached
     return analyze_page(IMAGES / f"{page_id}.png", target, use_llm=False)
 
 
@@ -126,12 +139,10 @@ def summarise(scored: list[dict], key: str) -> dict:
                 tp += 1
                 if row["iou"] >= 0.5:
                     linked_tp += 1
-            elif row["pred_present"] and not hit:
-                fp += 1
-            elif row["gold_present"] and not row["pred_present"]:
-                fn += 1
-            elif row["gold_present"] and row["pred_present"] and not hit:
-                fn += 1
+            else:
+                # A wrong value is both an extra prediction and a missed target.
+                fp += int(row["pred_present"])
+                fn += int(row["gold_present"])
         metrics = f1(tp, fp, fn)
         metrics["gold_present"] = present
         metrics["linked_tp"] = linked_tp
@@ -141,21 +152,26 @@ def summarise(scored: list[dict], key: str) -> dict:
         totals["fp"] += fp
         totals["fn"] += fn
     out["micro"] = f1(totals["tp"], totals["fp"], totals["fn"])
+    out["pages_matched"] = sum(
+        all(page["fields"][field][key] for field in FIELDS) for page in scored
+    )
     return out
 
 
-def write_report(path: Path, split: str, scored: list[dict], exact: dict, relaxed: dict) -> None:
+def write_report(path: Path, split: str, scored: list[dict], exact: dict, relaxed: dict, config: dict) -> None:
     lines = [
         f"# Field extraction — {split}",
         "",
         "Development score against `data/processed/pages/*.json`.",
-        "Those field strings mix human and Gemini annotations.",
-        "If the local YOLO or fine-tuned UTRNet weights are missing, the run uses fallback layout and pretrained UTRNet.",
+        "Page annotations are not independently verified field transcriptions.",
+        f"Layout: {config['layout']}; OCR: {config['ocr']}; UTRNet: {config['utrnet_weights']}; "
+        f"LLM: {'on' if config['llm'] else 'off'}.",
         "Exact match uses the same Urdu normalisation as `eval_ocr.py`.",
-        "Relaxed match also accepts date/reference values with the same digits, or CER ≤ 25%.",
-        "Linked recall is the share of gold fields whose predicted box has IoU ≥ 0.5 and a relaxed text match.",
+        "Relaxed match also accepts CER ≤ 25% or the same digits in any order for dates/references.",
+        "Linked recall requires both the table's text match and box IoU ≥ 0.5.",
         "",
-        f"Pages: {len(scored)}",
+        f"All four fields matched on {exact['pages_matched']}/{len(scored)} pages (exact) "
+        f"and {relaxed['pages_matched']}/{len(scored)} (relaxed), including matching absences.",
         "",
         "## Exact match",
         "",
@@ -199,21 +215,29 @@ def main():
     pages = split_pages(args.split)
     if args.limit:
         pages = pages[: args.limit]
+    if not pages:
+        parser.error("No pages selected")
     args.out.mkdir(parents=True, exist_ok=True)
     scored = []
+    config = None
     for i, page_id in enumerate(pages, 1):
         if args.run:
             pred = run_page(page_id, args.out)
         else:
             pred_dir = args.pred_dir or (args.out / "pages")
             pred = json.loads((pred_dir / page_id / "result.json").read_text(encoding="utf-8"))
+        current = engine_config(pred)
+        if config is not None and config != current:
+            parser.error(f"{page_id}: predictions from different engines cannot be pooled")
+        config = current
         scored.append(score_page(page_id, pred, load_gold(page_id)))
         print(f"{i}/{len(pages)} {page_id}", flush=True)
     exact = summarise(scored, "exact")
     relaxed = summarise(scored, "relaxed")
-    payload = {"split": args.split, "pages": len(scored), "exact": exact, "relaxed": relaxed, "pages_scored": scored}
+    payload = {"split": args.split, "pages": len(scored), "engines": config,
+               "exact": exact, "relaxed": relaxed, "pages_scored": scored}
     (args.out / "metrics.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_report(args.out / "report.md", args.split, scored, exact, relaxed)
+    write_report(args.out / "report.md", args.split, scored, exact, relaxed, config)
     print(json.dumps({"exact_micro_f1": exact["micro"]["f1"], "relaxed_micro_f1": relaxed["micro"]["f1"]}, indent=2))
 
 

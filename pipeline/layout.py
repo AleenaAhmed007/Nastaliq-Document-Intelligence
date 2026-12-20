@@ -35,9 +35,16 @@ def _parse_field_args() -> Namespace | None:
     parser = argparse.ArgumentParser(fromfile_prefix_chars="@")
     detector_args(parser)
     try:
-        return parser.parse_args(["@" + str(LAYOUT_FIELD_ARGS)])
+        args = parser.parse_args(["@" + str(LAYOUT_FIELD_ARGS)])
     except SystemExit:
         return None
+    # The checked-in preset uses repository-relative paths, even when the
+    # backend or CLI is launched from a different working directory.
+    args.regions = ROOT / args.regions
+    if args.lines:
+        args.lines = ROOT / args.lines
+    args.region_view = [(ROOT / path, size) for path, size in args.region_view]
+    return args
 
 
 def _simple_yolo_args() -> Namespace | None:

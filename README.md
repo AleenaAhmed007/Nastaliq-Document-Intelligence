@@ -279,6 +279,8 @@ browser UI.
 ```powershell
 python -m venv .venv-app
 .\.venv-app\Scripts\Activate.ps1
+# CPU only: install matching Torch and TorchVision builds before Ultralytics
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-app.txt
 # UTRNet code/weights and Tesseract: see the OCR sections below
 python scripts/run_app.py
@@ -295,8 +297,10 @@ python scripts/run_pipeline.py data/interim/images/AJK_0150_p01.png --out result
 python scripts/test_pipeline_app.py
 ```
 
-YOLO layout checkpoints stay local (`models/layout/`). If they are missing, the
-app falls back to line projection plus OCR heuristics for the four fields.
+The four YOLO checkpoints for the [field preset](configs/layout_fields.args)
+are included. Restart the app after updating weights and check that
+`/api/health` reports `engines.layout` as `yolo`. If the checkpoints are
+missing, the app falls back to line projection and OCR heuristics.
 UTRNet is used when `models/utrnet_ft_run1/best.pt` or the pretrained
 `third_party/UTRNet` weights are present; otherwise Tesseract `urd+eng` reads
 the lines. Gemini correction stays optional and needs `GEMINI_API_KEY`.
@@ -315,10 +319,13 @@ Click a field in the UI to highlight its source box on the original page.
 Reproduce the brief metrics:
 
 ```powershell
-python scripts/eval_fields.py --split val --run --out results/fields/val
+python scripts/eval_fields.py --split val --run --out results/fields/yolo_val
+python scripts/eval_fields.py --split val --pred-dir results/fields/yolo_val/pages --out results/fields/val
 python scripts/eval_capture.py
 ```
 
+Use a fresh run directory after changing weights. The second command scores
+saved predictions without rerunning OCR and updates the API's validation report.
 The combined report is [`reports/project_evaluation.md`](reports/project_evaluation.md).
 
 ## YOLO layout analysis
@@ -329,7 +336,7 @@ The [field preset](configs/layout_fields.args) reaches **62.2% mAP50** and
 The target of 80% mAP50 across nine classes is still open. The faster
 [multiscale preset](configs/layout_multiscale.args) reaches 60.9% mAP50.
 
-With the layout environment and four local checkpoints
+With the layout environment and four included checkpoints
 ([training and validation details](reports/layout_analysis_report.md)):
 
 ```powershell
@@ -749,7 +756,7 @@ python scripts/ocr_image.py data/interim/images/AJK_0075_p01.png --out-dir resul
 - [x] Field extraction linked to image regions, served by the web pipeline
 - [x] LLM correction wired as an optional stage in the web pipeline
 - [x] Field F1 on validation and combined brief evaluation (`reports/project_evaluation.md`)
-- [ ] Freeze layout, restore local checkpoints, then score held-out field F1 once
+- [ ] Freeze layout, restore fine-tuned UTRNet, then score held-out field F1 once
 
 ---
 
