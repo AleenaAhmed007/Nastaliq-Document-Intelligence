@@ -493,6 +493,20 @@ result with its caveat, and who did it.
   fell from 2/32 to 0/32. `/api/evaluation` serves this run. No held-out runs.
 - By: Aleena Ahmed on `cursor/finetuned-layout-7787`.
 
+### 2026-12-20  Public website and signed-in document workspace
+- What: added Home, Services, How it works and About with a saved public sample.
+  Local accounts use Argon2id and revocable sessions. Each user can upload
+  public scans, revisit their jobs, review source boxes, edit a transcript copy,
+  and export TXT or the original structured JSON.
+- How: `python scripts/run_app.py`; `python -m pytest -q scripts/test_accounts.py
+  scripts/test_pipeline_app.py scripts/test_layout.py`. Checked desktop and mobile
+  navigation, account creation, login, a file upload, source highlights and exports.
+- Result: 38 tests passed, including owner-only access and restart persistence.
+  The public `AJK_0150_p01` PNG produced 13 lines with YOLO and pretrained
+  UTRNet/Tesseract. Gemini was off. The existing reference error (`03-2025`)
+  and other OCR errors remain; the website does not change model accuracy.
+- By: Aleena Ahmed on `cursor/nastaliq-website-7787`.
+
 ### Template for new entries
 
 ```

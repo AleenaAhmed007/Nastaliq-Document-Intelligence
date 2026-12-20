@@ -286,15 +286,35 @@ pip install -r requirements-app.txt
 python scripts/run_app.py
 ```
 
-Open `http://127.0.0.1:8000`. Upload a page or pick a validation sample. The UI
-calls `POST /api/analyze`, polls `GET /api/jobs/{id}`, and shows the overlay,
-the four fields, and the line OCR.
+Open `http://127.0.0.1:8000`. Home, Services, How it works and About are public.
+**View sample** opens the saved YOLO/pretrained UTRNet result for the public
+`AJK_0150_p01` notice. The illustrated letter on the home page is not a prediction.
+About → View project evaluation shows the [research benchmarks](reports/project_evaluation.md).
+
+1. Choose **Get started** to create a local account (name, email, password of
+   at least eight characters), or **Log in**. No third-party sign-in is needed.
+2. Upload a **public** image or PDF (20 MiB maximum, first page only, up to
+   25 megapixels and 16,000 pixels per side after rendering), or select a
+   sample to run again. Never upload private identity documents. Enabling the
+   optional correction sends OCR text to Gemini.
+3. Choose **Analyze document**. Reopen a job from **Recent documents**.
+   Inspect the original or layout overlay, select fields or lines to highlight
+   their source, and check the readings before using them. **Full text** lets
+   you edit a local copy and export TXT. JSON preserves the model output,
+   including source boxes. Text edits are not saved on the server.
+
+Run one server process. Accounts, session digests and job ownership are stored
+in `results/app/app.sqlite3`; files and results persist under `results/app/`
+until removed by the operator. Keep this ignored directory private. Sessions
+expire after seven days or on logout. Completed jobs survive a restart;
+interrupted jobs must be submitted again. Legacy anonymous jobs are not
+assigned to any account. Use HTTPS for any non-local access.
 
 The same run is available from the command line:
 
 ```powershell
 python scripts/run_pipeline.py data/interim/images/AJK_0150_p01.png --out results/app/demo
-python scripts/test_pipeline_app.py
+python -m pytest -q scripts/test_pipeline_app.py scripts/test_accounts.py scripts/test_layout.py
 ```
 
 The four YOLO checkpoints for the [field preset](configs/layout_fields.args)
@@ -307,14 +327,21 @@ the lines. Gemini correction stays optional and needs `GEMINI_API_KEY`.
 
 | Method | Path | Purpose |
 |---|---|---|
+| POST | `/api/auth/register`, `/api/auth/login` | JSON credentials; sets an HTTP-only session cookie |
+| GET | `/api/auth/me` | Current user or `null` in the `user` property |
+| POST | `/api/auth/logout` | Revoke this session |
 | GET | `/api/health` | Which layout, OCR and LLM engines are loaded |
 | GET | `/api/samples` | Validation demo pages |
 | POST | `/api/analyze` | Upload a page or `sample_id`; optional `use_llm` |
+| GET | `/api/jobs` | Latest 50 jobs for the signed-in user |
 | GET | `/api/jobs/{id}` | Job progress and, when finished, the structured record |
+| GET | `/api/jobs/{id}/page`, `/api/jobs/{id}/result` | Rendered page and structured JSON |
 | GET | `/api/jobs/{id}/overlay` | Page image with detected boxes |
 | GET | `/api/evaluation` | CER/WER, layout mAP, field F1, LLM fix/introduce counts, capture comparison |
 
-Click a field in the UI to highlight its source box on the original page.
+All analysis and job routes require the session cookie. The UI only requests
+data from the same origin. Fonts and icons are served locally; licenses for
+DM Sans, Newsreader, Noto Nastaliq Urdu and Lucide are in `frontend/assets/`.
 
 Reproduce the brief metrics:
 

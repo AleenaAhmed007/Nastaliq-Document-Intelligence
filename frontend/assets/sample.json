@@ -1,0 +1,625 @@
+{
+  "page_id": "AJK_0150_p01",
+  "image_width": 925,
+  "image_height": 1263,
+  "image_sha256": "575e52182bd8d4e710c25e3f93428dede496418bc6e8def5dabd2539889d309e",
+  "layout_mode": "yolo",
+  "engines": {
+    "layout": "yolo",
+    "ocr": "utrnet+tesseract",
+    "utrnet_weights": "pretrained",
+    "tesseract": true,
+    "llm": false,
+    "yolo_checkpoints": true,
+    "ocr_loaded": true
+  },
+  "fields": {
+    "department": {
+      "text": "آزاد جموں وکشمیر انٹرمیڈیٹ وگانوی تعلیی بورڈ میریوں",
+      "bbox_xyxy": [
+        207,
+        69,
+        736,
+        117
+      ],
+      "region_id": "DET_004",
+      "confidence": 0.6990474462509155,
+      "source": "layout",
+      "line_ids": [
+        "LINE_001"
+      ]
+    },
+    "reference_no": {
+      "text": "03-2025",
+      "bbox_xyxy": [
+        120,
+        299,
+        777,
+        336
+      ],
+      "region_id": "DET_005",
+      "confidence": 0.29095830232836306,
+      "source": "layout",
+      "line_ids": [
+        "LINE_004"
+      ]
+    },
+    "date": {
+      "text": "11-03-25",
+      "bbox_xyxy": [
+        392,
+        798,
+        811,
+        828
+      ],
+      "region_id": "DET_006",
+      "confidence": 0.35,
+      "source": "ocr-heuristic",
+      "line_ids": [
+        "LINE_013"
+      ]
+    },
+    "subject": {
+      "text": "یریس ریلیز )",
+      "bbox_xyxy": [
+        664,
+        148,
+        829,
+        208
+      ],
+      "region_id": "DET_002",
+      "confidence": 0.8116314709186554,
+      "source": "layout",
+      "line_ids": [
+        "LINE_002"
+      ]
+    }
+  },
+  "full_text": "آزاد جموں وکشمیر انٹرمیڈیٹ وگانوی تعلیی بورڈ میریوں\nیریس ریلیز )\nآزادجموں وکشمیرانٹرمیڈیٹ وثانوی تعلیمی بورڈ میرپور کےزیرانتظام آزادکشمیربھر کے امتحانی مراکزمیں امتحان ثانوی فرسٹ ابا\nت2 ء جوآج مورخہ 2215-33- 11 سےشروع ہوا اورامتحان شروع ہونے کےبعدمضمون کمپیوٹر سائنس گروپ ادل کامعروضی پرچہ\n302 2 منٹ پربساڑی نیوزگروپ فاربوائزمیں شیئر ہوااورسوشل میڈیا پروائرل ہواجس کی ابتدائی تحقیق کےبعدمعلوم ہوا کہ یہ پرچہ امتحانی مر\nسکول بساڑی کےامتحانی عملہ کی ملی بھگت اورادارہ کےنائب قاصدنےگردپ میںشیئر کیا۔ راقم کنٹر ولرامتحانات نے اطلاع ملتے ہی جناب چیر\nنےعملہ فوراً تبدیل کرتے ہوئے پرچہ شیئر کرنے والے جملہ افراد کےخلاف ۴1۹ کا اندراج کروا دیاہے۔معاملہ کی مزیدانکوائری کے\nلیے ڈسٹرکٹ ایجوکیشن آفیسرسدھنوتی ،ریسرچ آفیسر بورڈ اوراسسٹنٹ سیکریٹری ایڈمن بورڈ پرمشتمل کمیٹی بھی تشکیل دے دی\nرپورٹ جناب چیئرمین کو پیش کرنے کی پابندہوگی۔\nرپورٹ پیش کی جس کاجناب چیئرمین نےیختی سےنوٹس لیتے ہوئے امتحانی مرکز کے جملہ امتحانی عملہ کوفوری طور پرفارغ کرتے ہوئے نیا امتحانی عملہ\nات کرنے اورپرچہ شیئر کرنے میں ملوث جملہ افراد کےخلاف 8 درج کرنے کی ہدایت فرمائی۔ حکم کی تعمیل کرتے ہوئے راقم کنٹر ولر\nکنٹرولر امتحانات\nنمبر بورڈ/ ثانوی امتحانات 5525 / 2205 مورخہ 22511",
+  "detections": [
+    {
+      "class_name": "body",
+      "class_id": 4,
+      "bbox_xyxy": [
+        114,
+        247,
+        821,
+        597
+      ],
+      "confidence": 0.8323976695537567,
+      "detection_id": "DET_001"
+    },
+    {
+      "class_name": "subject",
+      "class_id": 3,
+      "bbox_xyxy": [
+        664,
+        148,
+        829,
+        208
+      ],
+      "confidence": 0.8116314709186554,
+      "detection_id": "DET_002"
+    },
+    {
+      "class_name": "stamp_signature",
+      "class_id": 6,
+      "bbox_xyxy": [
+        176,
+        603,
+        330,
+        754
+      ],
+      "confidence": 0.7074154764413834,
+      "detection_id": "DET_003"
+    },
+    {
+      "class_name": "header_department",
+      "class_id": 0,
+      "bbox_xyxy": [
+        207,
+        69,
+        736,
+        117
+      ],
+      "confidence": 0.6990474462509155,
+      "detection_id": "DET_004"
+    },
+    {
+      "class_name": "reference_no",
+      "class_id": 1,
+      "bbox_xyxy": [
+        102,
+        244,
+        821,
+        600
+      ],
+      "confidence": 0.29095830232836306,
+      "detection_id": "DET_005"
+    },
+    {
+      "class_name": "reference_no",
+      "class_id": 1,
+      "bbox_xyxy": [
+        398,
+        793,
+        795,
+        833
+      ],
+      "confidence": 0.2765118572860956,
+      "detection_id": "DET_006"
+    },
+    {
+      "class_name": "stamp_signature",
+      "class_id": 6,
+      "bbox_xyxy": [
+        167,
+        720,
+        326,
+        752
+      ],
+      "confidence": 0.16696514608338475,
+      "detection_id": "DET_007"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        551,
+        566,
+        816,
+        597
+      ],
+      "confidence": 0.7487049102783203,
+      "detection_id": "DET_008",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        144,
+        332,
+        814,
+        375
+      ],
+      "confidence": 0.7365176479021708,
+      "detection_id": "DET_009",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        111,
+        406,
+        811,
+        449
+      ],
+      "confidence": 0.7128359278043112,
+      "detection_id": "DET_010",
+      "region_ids": [
+        "DET_005",
+        "DET_001"
+      ],
+      "region_id": "DET_005",
+      "region_type": "reference_no"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        219,
+        73,
+        748,
+        115
+      ],
+      "confidence": 0.7068891525268555,
+      "detection_id": "DET_011",
+      "region_ids": [
+        "DET_004"
+      ],
+      "region_id": "DET_004",
+      "region_type": "header_department"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        195,
+        522,
+        842,
+        564
+      ],
+      "confidence": 0.6932602326075236,
+      "detection_id": "DET_012",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        667,
+        161,
+        824,
+        198
+      ],
+      "confidence": 0.6658086876074473,
+      "detection_id": "DET_013",
+      "region_ids": [
+        "DET_002"
+      ],
+      "region_id": "DET_002",
+      "region_type": "subject"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        100,
+        443,
+        793,
+        486
+      ],
+      "confidence": 0.649407277504603,
+      "detection_id": "DET_014",
+      "region_ids": [
+        "DET_005",
+        "DET_001"
+      ],
+      "region_id": "DET_005",
+      "region_type": "reference_no"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        392,
+        798,
+        811,
+        828
+      ],
+      "confidence": 0.6485663255055746,
+      "detection_id": "DET_015",
+      "region_ids": [
+        "DET_006"
+      ],
+      "region_id": "DET_006",
+      "region_type": "reference_no"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        140,
+        252,
+        780,
+        300
+      ],
+      "confidence": 0.6452159682909647,
+      "detection_id": "DET_016",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        144,
+        369,
+        820,
+        410
+      ],
+      "confidence": 0.6320250829060873,
+      "detection_id": "DET_017",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        118,
+        485,
+        757,
+        521
+      ],
+      "confidence": 0.6282164255777994,
+      "detection_id": "DET_018",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        171,
+        724,
+        322,
+        751
+      ],
+      "confidence": 0.5778171916802725,
+      "detection_id": "DET_019",
+      "region_ids": [
+        "DET_007",
+        "DET_003"
+      ],
+      "region_id": "DET_007",
+      "region_type": "stamp_signature"
+    },
+    {
+      "class_name": "text_line",
+      "class_id": 8,
+      "bbox_xyxy": [
+        120,
+        299,
+        777,
+        336
+      ],
+      "confidence": 0.5069883465766907,
+      "detection_id": "DET_020",
+      "region_ids": [
+        "DET_001",
+        "DET_005"
+      ],
+      "region_id": "DET_001",
+      "region_type": "body"
+    }
+  ],
+  "lines": [
+    {
+      "line_id": "LINE_001",
+      "row": 0,
+      "bbox_xyxy": [
+        219,
+        73,
+        748,
+        115
+      ],
+      "region_type": "header_department",
+      "ocr_text": "آزاد جموں وکشمیر انٹرمیڈیٹ وگانوی تعلیی بورڈ میریوں",
+      "raw_ocr": "آزاد جموں وکشمیر انٹرمیڈیٹ وگانوی تعلیی بورڈ میریوں",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "pc pe Spt gem (5 pL y eid pl e'y 3 pa aT",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_002",
+      "row": 1,
+      "bbox_xyxy": [
+        667,
+        161,
+        824,
+        198
+      ],
+      "region_type": "subject",
+      "ocr_text": "یریس ریلیز )",
+      "raw_ocr": "یریس ریلیز )",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "Va VOLIA",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_003",
+      "row": 2,
+      "bbox_xyxy": [
+        140,
+        252,
+        780,
+        300
+      ],
+      "region_type": "body",
+      "ocr_text": "آزادجموں وکشمیرانٹرمیڈیٹ وثانوی تعلیمی بورڈ میرپور کےزیرانتظام آزادکشمیربھر کے امتحانی مراکزمیں امتحان ثانوی فرسٹ ابا",
+      "raw_ocr": "آزادجموں وکشمیرانٹرمیڈیٹ وثانوی تعلیمی بورڈ میرپور کےزیرانتظام آزادکشمیربھر کے امتحانی مراکزمیں امتحان ثانوی فرسٹ ابا",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "Riser t Abel Ae ute La A OSI ee ee Ps UeuT",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_004",
+      "row": 3,
+      "bbox_xyxy": [
+        120,
+        299,
+        777,
+        336
+      ],
+      "region_type": "body",
+      "ocr_text": "ت2 ء جوآج مورخہ 2215-33- 11 سےشروع ہوا اورامتحان شروع ہونے کےبعدمضمون کمپیوٹر سائنس گروپ ادل کامعروضی پرچہ",
+      "raw_ocr": "ت2 ء جوآج مورخہ 2215-33- 11 سےشروع ہوا اورامتحان شروع ہونے کےبعدمضمون کمپیوٹر سائنس گروپ ادل کامعروضی پرچہ",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "yk ter ty Ady il LnbZoeuinbs7a11-03-2025 5 7",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_005",
+      "row": 4,
+      "bbox_xyxy": [
+        144,
+        332,
+        814,
+        375
+      ],
+      "region_type": "body",
+      "ocr_text": "302 2 منٹ پربساڑی نیوزگروپ فاربوائزمیں شیئر ہوااورسوشل میڈیا پروائرل ہواجس کی ابتدائی تحقیق کےبعدمعلوم ہوا کہ یہ پرچہ امتحانی مر",
+      "raw_ocr": "302 2 منٹ پربساڑی نیوزگروپ فاربوائزمیں شیئر ہوااورسوشل میڈیا پروائرل ہواجس کی ابتدائی تحقیق کےبعدمعلوم ہوا کہ یہ پرچہ امتحانی مر",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "Pizzo Sep ben Feil Pundit Pratt FEAL b Sik St 9208",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_006",
+      "row": 5,
+      "bbox_xyxy": [
+        144,
+        369,
+        820,
+        410
+      ],
+      "region_type": "body",
+      "ocr_text": "سکول بساڑی کےامتحانی عملہ کی ملی بھگت اورادارہ کےنائب قاصدنےگردپ میںشیئر کیا۔ راقم کنٹر ولرامتحانات نے اطلاع ملتے ہی جناب چیر",
+      "raw_ocr": "سکول بساڑی کےامتحانی عملہ کی ملی بھگت اورادارہ کےنائب قاصدنےگردپ میںشیئر کیا۔ راقم کنٹر ولرامتحانات نے اطلاع ملتے ہی جناب چیر",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "Pgh Gui ated PA te tL wei AL Wb B SSUES",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_007",
+      "row": 6,
+      "bbox_xyxy": [
+        118,
+        485,
+        757,
+        521
+      ],
+      "region_type": "body",
+      "ocr_text": "نےعملہ فوراً تبدیل کرتے ہوئے پرچہ شیئر کرنے والے جملہ افراد کےخلاف ۴1۹ کا اندراج کروا دیاہے۔معاملہ کی مزیدانکوائری کے",
+      "raw_ocr": "نےعملہ فوراً تبدیل کرتے ہوئے پرچہ شیئر کرنے والے جملہ افراد کےخلاف ۴1۹ کا اندراج کروا دیاہے۔معاملہ کی مزیدانکوائری کے",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "Ute >See bb SGU FIR GEL Ld eect nh Slat",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_008",
+      "row": 7,
+      "bbox_xyxy": [
+        195,
+        522,
+        842,
+        564
+      ],
+      "region_type": "body",
+      "ocr_text": "لیے ڈسٹرکٹ ایجوکیشن آفیسرسدھنوتی ،ریسرچ آفیسر بورڈ اوراسسٹنٹ سیکریٹری ایڈمن بورڈ پرمشتمل کمیٹی بھی تشکیل دے دی",
+      "raw_ocr": "لیے ڈسٹرکٹ ایجوکیشن آفیسرسدھنوتی ،ریسرچ آفیسر بورڈ اوراسسٹنٹ سیکریٹری ایڈمن بورڈ پرمشتمل کمیٹی بھی تشکیل دے دی",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "es EAH erti gp Ae wih Ae 2d Ai eed",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_009",
+      "row": 8,
+      "bbox_xyxy": [
+        551,
+        566,
+        816,
+        597
+      ],
+      "region_type": "body",
+      "ocr_text": "رپورٹ جناب چیئرمین کو پیش کرنے کی پابندہوگی۔",
+      "raw_ocr": "رپورٹ جناب چیئرمین کو پیش کرنے کی پابندہوگی۔",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "nil ILABI tA",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_010",
+      "row": 9,
+      "bbox_xyxy": [
+        111,
+        406,
+        811,
+        449
+      ],
+      "region_type": "reference_no",
+      "ocr_text": "رپورٹ پیش کی جس کاجناب چیئرمین نےیختی سےنوٹس لیتے ہوئے امتحانی مرکز کے جملہ امتحانی عملہ کوفوری طور پرفارغ کرتے ہوئے نیا امتحانی عملہ",
+      "raw_ocr": "رپورٹ پیش کی جس کاجناب چیئرمین نےیختی سےنوٹس لیتے ہوئے امتحانی مرکز کے جملہ امتحانی عملہ کوفوری طور پرفارغ کرتے ہوئے نیا امتحانی عملہ",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "bie nd ig ASME Bee nh ie FL Rh ed",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_011",
+      "row": 10,
+      "bbox_xyxy": [
+        100,
+        443,
+        793,
+        486
+      ],
+      "region_type": "reference_no",
+      "ocr_text": "ات کرنے اورپرچہ شیئر کرنے میں ملوث جملہ افراد کےخلاف 8 درج کرنے کی ہدایت فرمائی۔ حکم کی تعمیل کرتے ہوئے راقم کنٹر ولر",
+      "raw_ocr": "ات کرنے اورپرچہ شیئر کرنے میں ملوث جملہ افراد کےخلاف 8 درج کرنے کی ہدایت فرمائی۔ حکم کی تعمیل کرتے ہوئے راقم کنٹر ولر",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "Ma and SEE. We SL/CoFIRGBL ied th Heald Se",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_012",
+      "row": 11,
+      "bbox_xyxy": [
+        171,
+        724,
+        322,
+        751
+      ],
+      "region_type": "stamp_signature",
+      "ocr_text": "کنٹرولر امتحانات",
+      "raw_ocr": "کنٹرولر امتحانات",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "tami bi bicint! py jhe",
+      "llm": null
+    },
+    {
+      "line_id": "LINE_013",
+      "row": 12,
+      "bbox_xyxy": [
+        392,
+        798,
+        811,
+        828
+      ],
+      "region_type": "reference_no",
+      "ocr_text": "نمبر بورڈ/ ثانوی امتحانات 5525 / 2205 مورخہ 22511",
+      "raw_ocr": "نمبر بورڈ/ ثانوی امتحانات 5525 / 2205 مورخہ 22511",
+      "ocr_source": "utrnet",
+      "ocr_why": "-",
+      "tesseract_text": "11-03-25 _+r2025/4255 (et isse/ty *",
+      "llm": null
+    }
+  ],
+  "llm": {
+    "enabled": false,
+    "changed": 0,
+    "review": 0
+  },
+  "elapsed_s": 29.89
+}

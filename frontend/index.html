@@ -1,96 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nastaliq Document Intelligence</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <meta name="description" content="Read printed Urdu documents, extract editable text and check dates, subjects, reference numbers and departments against the original scan.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/assets/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/newsreader-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <p class="eyebrow">Course project pipeline</p>
-      <h1>Nastaliq Document Intelligence</h1>
-      <p class="lede">Upload a scanned Urdu notice. The backend runs layout, OCR, optional Gemini correction, and field extraction, then returns evidence-linked values.</p>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#home"><img src="/favicon.svg" width="43" height="43" alt="">Nastaliq</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <div id="guest-actions">
+          <a class="login-link" href="#login">Log in</a>
+          <a class="button compact" href="#signup">Get started <i data-icon="arrow-up-right"></i></a>
+        </div>
+        <div id="user-actions" hidden>
+          <a class="button compact" href="#workspace">Workspace <i data-icon="arrow-up-right"></i></a>
+          <button type="button" class="icon-button" id="logout" title="Log out" aria-label="Log out"><i data-icon="log-out"></i></button>
+        </div>
+        <button class="icon-button" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i></button>
+      </div>
     </div>
-    <div id="engineStatus" class="status-card">Checking engines…</div>
   </header>
-
-  <main class="layout">
-    <section class="panel controls">
-      <h2>1. Choose a page</h2>
-      <label class="drop" id="dropZone">
-        <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.pdf,image/*,application/pdf" />
-        <strong>Drop a page here or click to upload</strong>
-        <span>PNG, JPEG, WEBP, TIFF or PDF. First PDF page is used.</span>
-      </label>
-      <p id="fileName" class="muted">No file selected</p>
-
-      <h3>Or use a validation sample</h3>
-      <div id="sampleList" class="samples"></div>
-
-      <label class="toggle">
-        <input id="llmToggle" type="checkbox" />
-        <span>Run guarded Gemini OCR correction</span>
-      </label>
-      <p id="llmHint" class="muted">Needs <code>GEMINI_API_KEY</code> on the backend.</p>
-
-      <button id="runBtn" class="primary" disabled>Run full pipeline</button>
-      <div id="progress" class="progress hidden">
-        <div class="bar"><span id="progressBar"></span></div>
-        <p id="progressText">Queued</p>
-      </div>
-      <p id="errorBox" class="error hidden"></p>
+  <main>
+    <div id="landing">
+      <section id="home" class="hero">
+        <div class="wrap hero-grid">
+          <div class="intro">
+            <p class="eyebrow"><span class="flourish"></span> Urdu document intelligence</p>
+            <h1>Turn Urdu scans<br>into <em>editable text.</em></h1>
+            <p class="lead">Extract Urdu text and key details from Nastaliq documents. Check every field against the original scan and export your results.</p>
+            <div class="actions">
+              <a class="button" href="#workspace"><i data-icon="upload"></i> Upload document</a>
+              <a class="button secondary" href="#sample"><i data-icon="eye"></i> View sample</a>
+            </div>
+          </div>
+          <div class="art" role="img" aria-label="Illustration of a printed Urdu notice with highlighted department, date, subject and reference number">
+            <div class="sheet back"></div>
+            <div class="sheet front">
+              <img src="/assets/notice.webp" alt="" width="1000" height="1200" fetchpriority="high">
+              <span class="box department blue"></span>
+              <span class="box date amber"></span>
+              <span class="box subject green"></span>
+              <span class="box reference purple"></span>
+            </div>
+            <svg class="leaders" viewBox="0 0 600 540" fill="none" aria-hidden="true">
+              <g class="blue"><path d="M407 155h31l28-43h38"/><circle cx="407" cy="155" r="5"/></g>
+              <g class="amber"><path d="M156 204h-26l-24-30H74"/><circle cx="156" cy="204" r="5"/></g>
+              <g class="green"><path d="M406 254h31l30 43h45"/><circle cx="406" cy="254" r="5"/></g>
+              <g class="purple"><path d="M143 422h-19l-34-40H65"/><circle cx="143" cy="422" r="5"/></g>
+            </svg>
+            <span class="callout blue"><i data-icon="building-2"></i>Department</span>
+            <span class="callout amber"><i data-icon="calendar-days"></i>Date</span>
+            <span class="callout green"><i data-icon="align-right"></i>Subject</span>
+            <span class="callout purple"><i data-icon="hash"></i>Reference no.</span>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="wrap section">
+        <h2 class="decorated"><span class="flourish"></span>Our services<span class="flourish"></span></h2>
+        <div class="services">
+          <button data-service="ocr" class="green">
+            <span class="tile"><i data-icon="scan-text"></i></span>
+            <strong>Urdu OCR</strong>
+            <span>Convert printed Nastaliq script into text you can copy and edit.</span>
+          </button>
+          <button data-service="layout" class="blue">
+            <span class="tile"><i data-icon="layout-dashboard"></i></span>
+            <strong>Layout analysis</strong>
+            <span>Locate headings, text lines, tables and stamps on the page.</span>
+          </button>
+          <button data-service="fields" class="amber">
+            <span class="tile"><i data-icon="clipboard-list"></i></span>
+            <strong>Field extraction</strong>
+            <span>Find the date, department, subject and reference number.</span>
+          </button>
+          <button data-service="ai" class="purple">
+            <span class="tile"><i data-icon="sparkles"></i></span>
+            <strong>AI correction</strong>
+            <span>Review suggested fixes alongside the original OCR readings.</span>
+          </button>
+        </div>
+      </section>
+      <section id="how-it-works" class="steps section">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <ol>
+            <li><h3>Upload a page</h3><p>Sign in and choose a clear photo, scan or PDF of a public Urdu notice. You can also try a sample from the collection.</p></li>
+            <li><h3>Review the results</h3><p>Select any extracted field or text line to see where it appears on the page. Compare the reading with the original.</p></li>
+            <li><h3>Save your work</h3><p>Edit a copy of the Urdu text, download the structured JSON record or return to your analysis from your workspace.</p></li>
+          </ol>
+          <a class="button" href="#workspace">Start analyzing <i data-icon="arrow-right"></i></a>
+        </div>
+      </section>
+      <section id="about" class="wrap about section">
+        <div><p class="eyebrow"><span class="flourish"></span>About Nastaliq</p><h2>Built for the way<br>Urdu is <em>written.</em></h2></div>
+        <div>
+          <p>Nastaliq’s sloping lines and joined letters make printed Urdu difficult for standard text recognition tools to read. Our student research project pairs layout detection with Urdu OCR to help people work with public notices and gazettes.</p>
+          <p>Readings can be wrong, especially dates and reference numbers. Each extracted value links back to the scan so you can check it yourself.</p>
+          <button class="text-link" id="metrics">View project evaluation <i data-icon="arrow-up-right"></i></button>
+        </div>
+      </section>
+    </div>
+    <section id="account" class="account" hidden>
+      <form id="auth" class="panel">
+        <a href="#home" class="back-link"><i data-icon="arrow-left"></i>Back to home</a>
+        <h1 id="auth-title"></h1>
+        <p id="auth-intro"></p>
+        <label id="name-label">Full name<input name="name" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+        <label>Email address<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<span class="password"><input type="password" name="password" minlength="8" maxlength="128" required placeholder="At least 8 characters"><button type="button" id="reveal" aria-label="Show password" class="icon-button"><i data-icon="eye"></i></button></span></label>
+        <p role="alert" class="error" hidden></p>
+        <button class="button" id="auth-submit"><span></span><i data-icon="arrow-right"></i></button>
+        <p class="switch"><span></span> <a class="text-link" id="auth-switch"></a></p>
+      </form>
     </section>
-
-    <section class="panel viewer">
-      <div class="viewer-head">
-        <h2>2. Page evidence</h2>
-        <div class="view-toggle">
-          <button data-view="overlay" class="chip active">Overlay</button>
-          <button data-view="page" class="chip">Original</button>
+    <section id="workspace" class="wrap work" hidden>
+      <p class="eyebrow"><span class="flourish"></span>My workspace</p>
+      <h1 id="welcome">Analyze a document</h1>
+      <div class="work-grid">
+        <form id="analysis" class="panel">
+          <h2>Upload a document</h2>
+          <label id="drop" class="drop">
+            <input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.pdf" aria-label="Upload a document">
+            <img id="preview" hidden alt="Selected page">
+            <span class="tile green"><i data-icon="upload"></i></span>
+            <strong id="filename">Drop your file here or <u>browse</u></strong>
+            <small id="formats">PNG, JPEG, WebP, BMP, TIFF or PDF (first page) · Up to 20 MB</small>
+          </label>
+          <p class="notice"><i data-icon="shield-check"></i>Public documents only. Do not upload identity documents or private personal information.</p>
+          <label class="option"><input type="checkbox" name="llm" disabled><span>AI text correction <small id="llm-note"></small></span></label>
+          <p role="alert" class="error" hidden></p>
+          <button class="button" id="analyze" disabled>Analyze document <i data-icon="arrow-right"></i></button>
+        </form>
+        <div class="panel examples"><h2>Try a sample</h2><p>Choose a public notice to analyze.</p><div id="samples"></div></div>
+      </div>
+      <section class="panel recent"><h2>Recent documents</h2><div id="jobs"></div></section>
+      <p id="engines" class="small"></p>
+    </section>
+    <section id="reading" class="wrap work" hidden>
+      <a class="back-link" href="#workspace"><i data-icon="arrow-left"></i><span>Workspace</span></a>
+      <div id="processing" class="panel">
+        <span class="tile green"><i data-icon="file-scan"></i></span>
+        <h1>Reading your page</h1>
+        <progress max="100"></progress>
+        <p role="status"></p>
+      </div>
+      <div id="result" hidden>
+        <div class="result-head">
+          <div><h1 id="doc-title"></h1><p id="doc-meta"></p></div>
+          <div class="actions"><button id="download" class="button secondary compact"><i data-icon="download"></i>Download JSON</button><a class="button compact" href="#workspace"><i data-icon="plus"></i>New document</a></div>
+        </div>
+        <div class="review">
+          <section class="panel source">
+            <div class="toolbar">
+              <div id="views" class="segments"><button data-view="page" aria-pressed="true">Original</button><button data-view="overlay" aria-pressed="false">Layout</button></div>
+              <div class="zoom"><button class="icon-button" id="less" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="fit" title="Reset zoom">100%</button><button class="icon-button" id="more" aria-label="Zoom in"><i data-icon="plus"></i></button></div>
+            </div>
+            <div id="viewer"><div id="stage"><img id="page" alt="Document page"><span id="highlight" hidden></span></div></div>
+          </section>
+          <section class="panel output">
+            <div id="tabs" class="segments">
+              <button data-pane="fields" aria-pressed="true">Fields</button>
+              <button data-pane="transcript" aria-pressed="false">Full text</button>
+              <button data-pane="lines" aria-pressed="false">Lines</button>
+              <button data-pane="details" aria-pressed="false">Details</button>
+            </div>
+            <div id="fields"><p>Choose a field to locate it on the page. Check the reading before using it.</p><div id="field-list"></div></div>
+            <div id="transcript" hidden>
+              <p>Edit a copy here. Changes apply to text exports only and are not saved on the server.</p>
+              <textarea id="text" lang="ur" dir="rtl" aria-label="Editable Urdu text" spellcheck="false"></textarea>
+              <div class="actions"><button class="text-link" id="copy"><i data-icon="copy"></i><span>Copy text</span></button><button class="text-link" id="save-text"><i data-icon="file-down"></i>Download TXT</button></div>
+            </div>
+            <div id="lines" hidden><p>Select a line to inspect its source region and OCR reading.</p><div id="line-list"></div></div>
+            <div id="details" hidden></div>
+          </section>
         </div>
       </div>
-      <div class="canvas-wrap" id="canvasWrap">
-        <div class="page-stage" id="pageStage">
-          <img id="pageImage" alt="Processed page" />
-          <div id="highlightBox" class="highlight hidden"></div>
-        </div>
-        <p id="emptyViewer" class="muted">The page overlay will appear here after the pipeline finishes.</p>
-      </div>
-      <p id="evidenceHint" class="muted">Click a field to highlight its source region on the page.</p>
     </section>
-
-    <section class="panel results">
-      <h2>3. Structured record</h2>
-      <div id="fieldGrid" class="fields"></div>
-      <div class="result-actions">
-        <button id="downloadBtn" class="chip" disabled>Download JSON</button>
-        <span id="timing" class="muted"></span>
-      </div>
-      <h3>Full page text</h3>
-      <pre id="fullText" class="urdu-block" dir="rtl"></pre>
-      <h3>Line OCR</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Line</th><th>Region</th><th>Engine</th><th>Text</th></tr>
-          </thead>
-          <tbody id="lineBody"></tbody>
-        </table>
-      </div>
-    </section>
+    <p class="wrap error" id="failure" role="alert" hidden></p>
   </main>
-
-  <section class="panel evaluation" id="evaluationPanel">
-    <h2>4. Project evaluation</h2>
-    <p class="muted">CER, WER, layout mAP, field F1, LLM fixes versus new errors, and capture-type comparison.</p>
-    <div id="evalGrid" class="eval-grid">Loading evaluation…</div>
-  </section>
-  <script src="/app.js"></script>
+  <footer><div class="wrap"><a class="brand" href="#home"><img src="/favicon.svg" width="32" height="32" alt="">Nastaliq</a><span>Document Intelligence · Group 2</span><a href="#about">About</a><a href="#services">Services</a><a href="#workspace">Workspace</a></div></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><button id="close" class="icon-button" aria-label="Close"><i data-icon="x"></i></button><div id="dialog-body"></div></dialog>
 </body>
 </html>
