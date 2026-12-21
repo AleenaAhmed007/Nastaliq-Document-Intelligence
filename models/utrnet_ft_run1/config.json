@@ -1,0 +1,15 @@
+{
+ "imgH": 32,
+ "imgW": 800,
+ "max_len": 200,
+ "lr": 0.0001,
+ "batch": 16,
+ "ratios": {
+  "own": 0.25,
+  "synthetic": 0.3,
+  "public": 0.45
+ },
+ "steps_per_epoch": 1500,
+ "epochs": 12,
+ "weights": "/kaggle/input/datasets/muhammadadil2024ds27/utr-net/best_norm_ED.pth"
+}

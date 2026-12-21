@@ -484,3 +484,6 @@ models/**/*.pth
 results/single/*/lines/
 results/single/*/*/lines/
 archive/**/lines/
+
+# ...except the best fine-tuned UTRNet checkpoint (181 MB, stored with Git LFS)
+!models/utrnet_ft_run1/best.pt

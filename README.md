@@ -196,7 +196,7 @@ All 789 preview images in `data/previews/` follow standardized color coding:
 │   ├── test_eval_ocr.py              # 6. 15 checks of the metrics and rules
 │   ├── make_review_sheet.py          # 7. Excel sheets for human verification of line text
 │   └── merge_review.py               # 7. Merge reviews -> verified_lines.tsv + reviewer agreement
-├── models/utrnet_ft_run1/            # Fine-tune history/plot (best.pt git-ignored)
+├── models/utrnet_ft_run1/            # Fine-tune history/plot (best.pt via Git LFS; last.pt git-ignored)
 ├── results/ocr/                      # Predictions (*.tsv), run summaries (*.json), reports (*.report.md)
 ├── third_party/                      # Git-ignored: UTRNet code + weights, Tesseract tessdata
 ├── data/
