@@ -286,7 +286,7 @@ pip install -r requirements-app.txt
 python scripts/run_app.py
 ```
 
-Open `http://127.0.0.1:8000`. Home, Services, How it works and About are public.
+Open `http://127.0.0.1:8002`. Home, Services, How it works and About are public.
 Log in at `/login` and create an account at `/signup`.
 **View sample** opens the saved YOLO/pretrained UTRNet result for the public
 `AJK_0150_p01` notice. The illustrated letter on the home page is not a prediction.
