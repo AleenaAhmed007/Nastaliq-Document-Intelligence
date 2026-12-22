@@ -276,15 +276,115 @@ The attached pipeline runs layout, line OCR, optional Gemini correction and fiel
 extraction on one page, then serves the result through a FastAPI backend and a
 browser UI.
 
+### Windows setup
+
+The web app is on `cursor/nastaliq-website-7787`. The fine-tuned UTRNet-Large
+checkpoint is stored with Git LFS on `cleanup-archive-old-utrnet`; it is not
+part of the app branch.
+
+From a new clone, install Git LFS and the two branches, then copy the downloaded
+checkpoint into the app branch:
+
 ```powershell
-python -m venv .venv-app
-.\.venv-app\Scripts\Activate.ps1
-# CPU only: install matching Torch and TorchVision builds before Ultralytics
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements-app.txt
-# UTRNet code/weights and Tesseract: see the OCR sections below
-python scripts/run_app.py
+git clone https://github.com/AleenaAhmed007/Nastaliq-Document-Intelligence.git
+cd Nastaliq-Document-Intelligence
+
+git lfs install
+git fetch origin cleanup-archive-old-utrnet cursor/nastaliq-website-7787
+
+# Download the actual 181 MB checkpoint (not just a Git LFS pointer).
+git switch cleanup-archive-old-utrnet
+git lfs pull
+Copy-Item models\utrnet_ft_run1\best.pt ..\nastaliq-ft-best.pt
+
+# Switch back to the web app and put the checkpoint in its expected location.
+git switch cursor/nastaliq-website-7787
+New-Item -ItemType Directory -Force models\utrnet_ft_run1 | Out-Null
+Copy-Item ..\nastaliq-ft-best.pt models\utrnet_ft_run1\best.pt
+Remove-Item ..\nastaliq-ft-best.pt
 ```
+
+If Git switches to the remote branches correctly, `git switch cleanup-archive-old-utrnet`
+should report that it is tracking `origin/cleanup-archive-old-utrnet`. If Git
+does not create the local branch, use
+`git switch -c cleanup-archive-old-utrnet --track origin/cleanup-archive-old-utrnet`
+and the equivalent command for the app branch.
+
+Install Tesseract and make it visible to the app:
+
+```powershell
+winget install -e --id UB-Mannheim.TesseractOCR
+```
+
+Close and reopen PowerShell/VS Code, then find the executable. It is commonly
+under `C:\Program Files\Tesseract-OCR`, but an installer or winget configuration
+may place it elsewhere:
+
+```powershell
+Get-Command tesseract
+tesseract --version
+tesseract --list-langs
+```
+
+If `tesseract` is not found, add the directory containing `tesseract.exe` to
+the user `PATH`, restart the terminal, and verify again. The app detects
+Tesseract through `PATH`, and all OCR scripts need the command to be visible.
+The Urdu model may not be included by the installer. Download `eng` and `urd`
+into the installed `tessdata` directory (overwriting `eng` if present), then set
+`TESSDATA_PREFIX` to that directory:
+
+```powershell
+$tessDir = Split-Path (Get-Command tesseract).Source
+$tessData = Join-Path $tessDir "tessdata"
+
+curl.exe -L --fail `
+  "https://github.com/tesseract-ocr/tessdata_best/raw/4.1.0/eng.traineddata" `
+  -o (Join-Path $tessData "eng.traineddata")
+curl.exe -L --fail `
+  "https://github.com/tesseract-ocr/tessdata_best/raw/4.1.0/urd.traineddata" `
+  -o (Join-Path $tessData "urd.traineddata")
+
+[Environment]::SetEnvironmentVariable("TESSDATA_PREFIX", $tessData, "User")
+$env:TESSDATA_PREFIX = $tessData
+tesseract --list-langs
+```
+
+The language list must contain both `eng` and `urd`.
+
+Restore the UTRNet source code and charset (the fine-tuned checkpoint is loaded
+by the app; a separate pretrained UTRNet weight is not required):
+
+```powershell
+git clone --depth 1 `
+  https://github.com/abdur75648/UTRNet-High-Resolution-Urdu-Text-Recognition.git `
+  third_party\UTRNet
+
+Test-Path third_party\UTRNet\UrduGlyphs.txt
+Test-Path third_party\UTRNet\model.py
+```
+
+Create the app environment and install dependencies:
+
+```powershell
+py -m venv .venv-app
+& .\.venv-app\Scripts\python.exe -m pip install --upgrade pip
+& .\.venv-app\Scripts\python.exe -m pip install -r requirements-app.txt
+```
+
+Start the app:
+
+```powershell
+$tessDir = Split-Path (Get-Command tesseract).Source
+$env:Path = $tessDir + ";" + $env:Path
+$env:TESSDATA_PREFIX = Join-Path $tessDir "tessdata"
+& .\.venv-app\Scripts\python.exe scripts\run_app.py --host 127.0.0.1 --port 8002
+```
+
+Open `http://127.0.0.1:8002` and check
+`http://127.0.0.1:8002/api/health`. A working fine-tuned OCR setup reports
+`ocr: "utrnet+tesseract"`, `utrnet_weights: "fine-tuned"`, and
+`tesseract: true`. `ocr: "unavailable"` means Tesseract or the UTRNet assets
+are missing or not visible to the process.
 
 Open `http://127.0.0.1:8002`. Home, Services, How it works and About are public.
 Log in at `/login` and create an account at `/signup`.
